@@ -1,0 +1,528 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 518 Assignment 9}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Lee, Problem 14-1.  Show that covectors $\omega^1,\ldots,\omega^k$ on a
+  finite-dimensional vector space are linearly dependent if and only if
+  $\omega^1\wedge\cdots\wedge\omega^k=0$.
+  \begin{proof}
+    Suppose $\omega^1,\ldots,\omega^k$ are linearly dependent, so that there exists scalars $a_1,\ldots,a_{k-1}$ such that
+    \[
+      \omega^k=\sum_{j=1}^{k-1}a_j\omega^j.
+    \]
+    Then by multilinearity,
+    \[
+      \omega^1\wedge\cdots\wedge \omega^k
+      =\omega^1\wedge\cdots\wedge\sum_{j=1}^{k-1}a_j\omega^j
+      =\sum_{j=1}^{k-1}a_j\omega^1\wedge\cdots\wedge\omega^{k-1}\wedge \omega^j
+    \]
+    Note that for $1\leq j\leq k-1$, $\omega_j$ appears twice in
+    $\omega^1\wedge\cdots\wedge\omega^{k-1}\wedge \omega^j$, so it follows that
+    each term in the sum is zero,\footnote{
+      To see $\omega\wedge\omega=0$, write $\omega$ in terms of a dual basis
+      $\varepsilon^1,\ldots,\varepsilon^n$, and apply Lemma 14.10 and Lemma
+      14.7(a).
+    } which yields the desired result.
+
+    On the other hand, if all the $\omega^j$'s are linearly independent, then
+    they extend to a basis $\omega^1,\ldots,\omega^k,\ldots,\omega^n$ of $V^*$,
+    in which case by Propositions 14.8 and 14.11, we know that
+    $\omega^1\wedge\cdots\wedge \omega^k$ is a basis element of $\Lambda^kV^*$,
+    so it must be nonzero.
+  \end{proof}
+
+  \pagebreak
+  \item Lee, Problem 14-7. In each of the following cases, $M$ and $N$ are
+  smooth manifolds, $F:M\to N$ is a smooth map; $\omega$ is a smooth
+  differential form on $N$. In each case, compute $d\omega$ and $F^*\omega$,
+  and verify by direct computation that $F^*(d\omega)=d(F^*\omega)$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+    \item $M=N=\mathbb{R}^2$; $F(s,t)=(st,e^{t})$; $\omega=x\,dy$.
+    \begin{solution}
+      We freely use Proposition 11.20 and Lemma 14.16.
+      \[
+        d\omega=dx\wedge dy
+        \qquad\text{and}\qquad
+        F^*\omega=st\,d(e^t)=ste^t\,dt.
+      \]
+      Then
+      \[
+        F^*(d\omega)
+        =F^*(dx)\wedge F^*(dy)
+        =d(st)\wedge d(e^t)
+        =(s\,dt+t\,ds)\wedge e^t\,dt
+        =te^t\,ds\wedge dt,
+      \]
+      while on the other hand
+      \begin{align*}
+        d(F^*\omega)
+        &=d(ste^tdt)
+        =d(ste^t)\wedge dt
+        =(st\,d(e^t)+se^t\,dt+te^t\,ds)\wedge dt \\
+        &=(ste^t+se^t)\,(dt\wedge dt)+te^t\,ds\wedge dt
+        =te^t\,ds\wedge dt,
+      \end{align*}
+      as desired
+    \end{solution}
+    \item $M=\mathbb{R}^2$ and $N=\mathbb{R}^3$; 
+    $F(\theta,\varphi)
+    =\left((\cos\varphi+2)\cos\theta,(\cos\varphi+2)\sin\theta,\sin\varphi\right)$;
+    $\omega= y\,dz\wedge dx$.
+    \begin{solution}
+      It is straightforward to check that
+      \[
+        d\omega
+        =dx\wedge dy\wedge dz
+        \qquad\text{and}\qquad
+        F^*\omega
+        =(\cos\varphi+2)^2\sin^2\theta\cos\varphi\,d\theta\wedge d\varphi.
+      \]
+      Note $\mathbb{R}^2$ admits no $3$-forms, because $\mathbb{R}^2$ does not
+      admit any covariant $3$-tensors. Since $F^*(d\omega)$ and $d(F^*\omega)$
+      are both $3$-forms on $\mathbb{R}^2$, it follows they are both zero.
+    \end{solution}
+    \item $M=\{(u,v)\in\mathbb{R}^2:u^2+v^2<1\}$ and
+    $N=\mathbb{R}^3\setminus\{0\}$; $F(u,v)=\left(u,v,\sqrt{1-u^2-v^2}\right)$;
+    $\displaystyle\omega=\frac{x\, dy\wedge dz+y\,dz\wedge dx+z\,dx\wedge
+    dy}{(x^2+y^2+z^2)^{3/2}}$.
+    \begin{solution}
+      Write $\mathbf{x}=(x_1,\ldots,x_n)$, so $\omega$ is given by
+      \[
+        \omega=\sum_{j=1}^{n}\|\mathbf{x}\|^{-k}x_j\,\eta_j.
+      \]
+      where
+      \[
+        \eta_j:=(-1)^{j-1}dx_1\wedge\cdots\wedge dx_{j-1}\wedge dx_{j+1}\wedge\cdots dx_n,
+      \]
+      so $\eta_j$ is an $(n-1)$-form satisfying $d\eta_j=0$ and
+      \[
+        dx_j\wedge\eta_j=V:=dx_1\wedge\cdots\wedge dx_n.
+      \]
+      In coordinates $\mathbf{y}=(y_1,\ldots,y_{n-1})$ on
+      $M=\{\mathbf{y}\in\mathbb{R}^{n-1}:\|\mathbf{y}\|^2<1\}$, $F:M\to N$ is
+      given by
+      \[
+        F(y_1,\ldots,y_{n-1})
+        =\left(\mathbf{y},\sqrt{1-\|\mathbf{y}\|^2}\right).
+      \]
+      Write $d\mathbf{x}=(dx_1,\ldots,dx_n)$. One can easily check that
+      \[
+        d\|\mathbf{x}\|=\frac{\mathbf{x}\cdot d\mathbf{x}}{\|\mathbf{x}\|},
+      \]
+      so that in particular for $k\in\mathbb{Z}$,
+      \[
+        d\|\mathbf{x}\|^{-k}
+        =-k\|\mathbf{x}\|^{-k-1}d\|\mathbf{x}\|
+        =-k\|\mathbf{x}\|^{-k-1}\frac{\mathbf{x}\cdot d\mathbf{x}}{\|\mathbf{x}\|}
+        =-k\|\mathbf{x}\|^{-(k+2)}\,\mathbf{x}\cdot d\mathbf{x}.
+      \]
+      Then using everything above, we have
+      \begin{align*}
+        d(\|\mathbf{x}\|^{-k}x_j\,\eta_j)
+        &=d(\|\mathbf{x}\|^{-k}x_j)\wedge \eta_j \\
+        &=x_j\,d\|\mathbf{x}\|^{-k}\wedge\eta_j+\|\mathbf{x}\|^{-k}dx_j\wedge\eta_j \\
+        &=-kx_j\|\mathbf{x}\|^{-(k+2)}\sum_{\ell=1}^{n}x_\ell\,dx_\ell\wedge\eta_j+\|\mathbf{x}\|^{-k}\,V \\
+        &=\left(-kx_j^2\|\mathbf{x}\|^{-(k+2)}+\|\mathbf{x}\|^{-k}\right)\,V \\
+        &=\frac{-kx_j^2+\|\mathbf{x}\|^{2}}{\|\mathbf{x}\|^{k+2}}\,V,
+      \end{align*}
+      so that
+      \[
+        d\omega
+        =\sum_{j=1}^{n}\frac{-kx_j^2+\|\mathbf{x}\|^{2}}{\|\mathbf{x}\|^{k+2}}\,V
+        =\frac{-k\|\mathbf{x}\|^2+n\|\mathbf{x}\|^2}{\|\mathbf{x}\|^{k+2}}\,V
+        =\frac{n-k}{\|\mathbf{x}\|^k}\,V.
+      \]
+      In our case, since $n=k=3$, we have
+      \[
+        d\omega=0.
+      \]
+
+      Now, to compute $F^*\omega$, note
+      \[
+        F^*\omega
+        =\sum_{j=1}^{n}F^*(\|\mathbf{x}\|^{-k}x_j\,\eta_j)
+        =\sum_{j=1}^{n}F^*(\|\mathbf{x}\|)^{-k}\cdot F^*(x_j)\cdot F^*(\eta_j).
+      \]
+      We have
+      \begin{align*}
+        F^*(\|\mathbf{x}\|)
+        &=\left\|\left(y_1,\ldots,y_{n-1},\sqrt{1-\|\mathbf{y}\|^2}\right)\right\| \\
+        &=\sqrt{y_1^2+\cdots+y_{n-1}^2+1-\|\mathbf{y}\|^2} \\
+        &=\sqrt{\|\mathbf{y}\|^2+1-\|\mathbf{y}\|^2} \\
+        &=1.
+      \end{align*}
+      Similarly,
+      \[
+        F^*(x_j)=\begin{cases}
+          y_j & j<n \\
+          \sqrt{1-\|\mathbf{y}\|^2} & j=n.
+        \end{cases}
+      \]
+      Finally, to compute $F^*\eta_j$, first note that when $j<n$, we have
+      \begin{align*}
+        F^*(\eta_j)
+        &=(-1)^{j-1}dF^*(x_1)\wedge\cdots\wedge dF^*(x_{j-1})\wedge dF^*(x_{j+1})\wedge\cdots\wedge dF^*(x_n) \\
+        &=(-1)^{j-1}dy_1\wedge\cdots dy_{j-1}\wedge dy_{j+1}\wedge dy_{n-1}\wedge d(\sqrt{1-\|\mathbf{y}\|^2}).
+      \end{align*}
+      We have
+      \[
+        d(\sqrt{1-\|\mathbf{y}\|^2})
+        =\frac{1}{2}(1-\|\mathbf{y}\|^2)^{-1/2}(-2\|\mathbf{y}\|)\cdot d\|\mathbf{y}\|
+        =\frac{-\|\mathbf{y}\|}{\sqrt{1-\|\mathbf{y}\|^2}}\frac{\mathbf{y}\cdot d\mathbf{y}}{\|\mathbf{y}\|}
+        =\sum_{j=1}^{n-1}\frac{-y_j}{\sqrt{1-\|\mathbf{y}\|^2}}\,dy_j.
+      \]
+      Hence for $j<n$, writing $V':=dy_1\wedge\cdots\wedge dy_{n-1}$, we have
+      \begin{align*}
+        F^*(\eta_j)
+        &=(-1)^{j-1}\frac{dy_1\wedge\cdots\wedge dy_{j-1}\wedge dy_{j+1}\wedge\cdots\wedge dy_{n-1}\wedge(-y_j\,dy_j)}{\sqrt{1-\|\mathbf{y}\|^2}} \\
+        &=\frac{(-1)^{n-1}y_j}{\sqrt{1-\|\mathbf{y}\|^2}}\,V'.
+      \end{align*}
+      When $j=n$, we have
+      \[
+        F^*(\eta_n)
+        =(-1)^{n-1}dy_1\wedge\cdots\wedge dy_{n-1}=(-1)^{n-1}V'.
+      \]
+      Putting everything together, we get
+      \begin{align*}
+        F^*(\omega)
+        &=(-1)^{n-1}\left[\left(\sum_{j=1}^{n-1}\frac{y_j^2}{\sqrt{1-\|\mathbf{y}\|^2}}\right)+\sqrt{1-\|\mathbf{y}\|^2}\right]\,V' \\
+        &=(-1)^{n-1}\left[\frac{\|\mathbf{y}\|^2}{\sqrt{1-\|\mathbf{y}\|^2}}+\sqrt{1-\|\mathbf{y}\|^2}\right]\,V' \\
+        &=\frac{(-1)^{n-1}}{\sqrt{1-\|\mathbf{y}\|^2}}\,V'
+      \end{align*}
+      When $n=k=3$, writing $y_1=u$ and $y_2=v$, we get
+      \begin{align*}
+        F^*\omega
+        =\frac{du\wedge dv}{\sqrt{1-u^2-v^2}}.
+      \end{align*}
+      since both $d(F^*\omega)$ and $F^*(d\omega)$ are $3$-forms on the
+      $2$-dimensional manifold $M$, it follows they are zero, and thus equal.
+    \end{solution}
+  \end{enumerate}
+
+  \pagebreak
+  \item Lee, Problem 15-10. Let $M$ be a connected nonorientable smooth
+  manifold with or without boundary, and let $\widehat{\pi}:\widehat{M}\to M$
+  be its orientation covering. Prove that if $X$ is any oriented smooth
+  manifold with or without boundary, and $F:X\to M$ is any local
+  diffeomorphism, then there exists a unique orientation-preserving local
+  diffeomorphism $\widehat{F}:X\to \widehat{M}$ such that $\widehat{\pi}\circ
+  \widehat{F}=F$.
+  \begin{proof}
+    Fix an orientation $\mathcal{O}$ on $X$, and for each $x\in X$, write $\mathcal{O}_x$ for the induced orientation on the tangent space $T_xX$. Since $F$ is a local diffeomorphism, for each $x\in X$ we have an isomorphism of vector spaces $dF_x:T_xX\to T_{F(x)}M$. The orientation $\mathcal{O}_x$ on $T_xX$ induces an orientation $\mathcal{O}_{F(x)}$ on $T_{F(x)}M$. Define $\widehat{F}:X\to \widehat{M}$ by $\widehat{F}(x)=(x,\mathcal{O}_{F(x)})$. It is clear from our construction of $\widehat{F}$ and the construction of $\widehat{M}$ that $\widehat{\pi}\circ\widehat{F}=F$ and $\widehat{F}$ is orientation-preserving.
+
+    Now we wish to show that $\widehat{F}$ is a local diffeomorphism. Let $x\in
+    X$, then since $F$ is a local diffeomorphism we may choose a chart
+    $(U,\varphi)$ of $X$ containing $x$ such that $F(U)\subseteq M$ is open,
+    and $F|_U:U\to F(U)$ is an diffeomorphism. Since $U$ is a chart it is
+    orientable, so the diffeomorphism $F|_U:U\to F(U)$ endows $F(U)$ with an
+    orientation $\mathcal{O}$ which makes $F|_U$ orientation-preserving. Then
+    it follows by Proposition 15.40(b) that $U$ is evenly covered by
+    $\widehat{\pi}$, so there is a smooth section $s_\mathcal{O}:F(U)\to
+    \widehat{F(U)}_\mathcal{O}$, which is in fact a diffeomorphism. It then
+    follows clearly that $\widehat{F}|_U=s_\mathcal{O}\circ F|_U$, and both
+    $s_\mathcal{O}$ and $F|_U$ are diffeomorphisms by definition of the
+    orientation cover and assumption, respectively, so it follows $\widehat{F}$
+    is a local diffeomorphism near $x$, as desired.
+
+    To see that $\widehat{F}$ is unique, suppose $\widehat{F}_1$ and $\widehat{F}_2$ are two orientation-preserving local diffeomorphisms such that $\widehat{\pi}\circ\widehat{F}_1=F=\widehat{\pi}\circ\widehat{F}_2$. Let $x\in X$
+  \end{proof}
+
+  \pagebreak\item Lee, Problem 15-13 and 15-14. 
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+    \item Let $M$ be a connected smooth $1$-manifold. Show that $M$ is
+    diffeomorphic to either $\mathbb{R}$ or $S^1$, as follows:
+    \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+      \item First, do the case in which $M$ is orientable by showing that $M$
+      admits a nonvanishing smooth vector field and using Problem 9-1.
+      \begin{proof}
+        Define a vector field $X$ on $M$ by defining $X_p$ to be the unique
+        positively-oriented unit vector in $T_pM$. In other words
+
+        Tired sleepy headache
+      \end{proof}
+      \item Now let $M$ be arbitrary, and prove that $M$ is orientable by
+      showing that its universal covering manifold is diffeomorphic to
+      $\mathbb{R}$ and using the result of Problem 15-12.
+      \begin{proof}
+        
+      \end{proof}
+    \end{enumerate}
+    \item Show that every connected smooth $1$-manifold with nonempty boundary
+    is diffeomorphic to either $[0,1]$ or $[0,\infty)$.
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

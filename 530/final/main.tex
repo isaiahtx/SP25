@@ -1,0 +1,1172 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture} Then we have a functor mmF:calC\to\Grp
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{Im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Final}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+In this exam, we freely use the results of Milne's Example 2.41 on
+discriminants and integral bases of quadratic extensions of $\mathbb{Q}$
+without reference.
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\textbf{\arabic*.}}]
+  \item For $K:=\mathbb{Q}(\sqrt{p})$, determine the unique factorization of
+  $q$ in $\mathcal{O}_K$ explicitly; that is, find the factorization of
+  $q\mathcal{O}_K$ as a product of prime ideals of $\mathcal{O}_K$, and write
+  each prime ideal in terms of $(q,\alpha)$ for some explicitly described
+  $\alpha\in\mathcal{O}_K$.
+
+  \begin{solution}
+    The ideal $q\mathcal{O}_K$ has prime factorization
+    %\[
+    %  q\mathcal{O}_K=\begin{cases}
+    %    \begin{cases}
+    %      (q,\sqrt{p}+a)(q,\sqrt{p}-a) & p\not\equiv 1\bmod 4 \\
+    %      \begin{cases}
+    %        \left(q,\frac{\sqrt{p}-aq-a-q}{2}\right)\left(q,\frac{\sqrt{p}+aq+a+q}{2}\right) & q\neq 2 \\
+    %        \left(2,\frac{1+\sqrt{p}}{2}\right)\left(2,\frac{-1+\sqrt{p}}{2}\right) & q=2 \text{ and }\frac{1-p}{4}\text{ is even}
+    %      \end{cases} & p\equiv 1\bmod 4
+    %    \end{cases} & \exists a\in\mathbb{Z}:a^2\equiv p\bmod q \\
+    %    q\mathcal{O}_K & \text{else}
+    %  \end{cases}
+    %\]
+    \[
+      q\mathcal{O}_K
+      =\begin{cases}
+        (q,\sqrt{p}+a)(q,\sqrt{p}-a) & \exists a\in\mathbb{Z}:a^2\equiv p\bmod q,\ p\not\equiv 1\bmod 4 \\
+        \left(q,\frac{\sqrt{p}-aq-a-q}{2}\right)\left(q,\frac{\sqrt{p}+aq+a+q}{2}\right) & \exists a\in\mathbb{Z}:a^2\equiv p\bmod q,\ p\equiv 1\bmod 4,\ q\neq 2 \\ 
+        \left(2,\frac{1+\sqrt{p}}{2}\right)\left(2,\frac{-1+\sqrt{p}}{2}\right) & p\equiv 1\bmod 4,\ q=2,\ \frac{1-p}{4}\text{ even} \\
+        q\mathcal{O}_K & \text{else.}
+      \end{cases}
+    \]
+    Hopefully this is actually a solution to what the problem was asking; it's as explicit as I can make it.
+  \end{solution}
+  \begin{proof}
+    Write $\mathcal{O}_K=\mathbb{Z}[\omega]$, so
+    \[
+      \omega=\begin{cases}
+        \sqrt{p} & p\not\equiv 1\bmod 4 \\
+        \frac{1+\sqrt{p}}{2} & p\equiv 1\bmod 4,
+      \end{cases}
+    \]
+    and $\omega$ has minimal polynomial over $\mathbb{Q}$
+    \[
+      f=\begin{cases}
+        x^2-p & p\not\equiv 1\bmod 4\\
+        x^2-x+\frac{1-p}{4} & p\equiv 1\bmod 4.
+      \end{cases}
+    \]
+
+    Then we split into cases:
+
+    \textbf{Case 1.} First suppose $p$ is a quadratic residue mod $q$, so there
+    exists $a\in\mathbb{Z}$ with $a^2\equiv p\bmod q$, and $p\not\equiv 1\bmod
+    4$. Then we have $f=x^2-p\equiv (x-a)(x+a)\bmod q$, so that by Theorem
+    3.41, $q\mathcal{O}_K$ has prime factorization
+    \[
+      q\mathcal{O}_K=(q,\sqrt{p}+a)(q,\sqrt{p}-a).
+    \]
+
+    \textbf{Case 2.} Next suppose $a^2\equiv p\bmod q$, $p\equiv 1\bmod 4$, and
+    $q\neq 2$. Note that since $q\neq 2$, $q$ is odd. Thus
+    \[
+      b:=\frac{q+1}{2}(1+a)\in\mathbb{Z}
+      \qquad\text{and}\qquad
+      2b\equiv 1+a\bmod q.
+    \]
+    Then we have
+    \begin{align*}
+      4f
+      &=4x^2-4x+(1-p) \\
+      &\equiv 4x^2-4x+(1+a)(1-a)\bmod q \\
+      &\equiv 4x^2-4x+2b(2-2b)\bmod q \\
+      &=4(x^2-x+b(1-b)) \\
+      &=4(x-b)(x-(1-b)).
+    \end{align*}
+    Since $q$ is odd, $4=2^2$ is invertible mod $q$ (e.g.\
+    $\left(\frac{q+1}{2}\right)^2$ is an inverse), so it follows that
+    \[
+      f\equiv
+      (x-b)(x-(1-b))\bmod q.
+    \]
+    Hence it follows by Theorem 3.41 that $q\mathcal{O}_K$ has prime
+    factorization
+    \begin{align*}
+      q\mathcal{O}_K
+      &=\left(q,\frac{1+\sqrt{p}}{2}-b\right)\left(q,\frac{1+\sqrt{p}}{2}-(1-b)\right) \\
+      &=\left(q,\frac{1+\sqrt{p}}{2}-\frac{q+1}{2}(1+a)\right)\left(q,\frac{1+\sqrt{p}}{2}-1+\frac{q+1}{2}(1+a)\right) \\
+      &=\left(q,\frac{\sqrt{p}-aq-a-q}{2}\right)\left(q,\frac{\sqrt{p}+aq+a+q}{2}\right).
+    \end{align*}
+
+    \textbf{Case 3.} Now suppose $a^2\equiv p\bmod q$, $p\equiv 1\bmod 4$,
+    $q=2$, and $\frac{1-p}{4}$ is even. Then $f=x^2-x+\frac{1-p}{4}\equiv
+    x(x-1)\bmod 2$, so that by Theorem 3.41 we have that $2\mathcal{O}_K$ has
+    prime factorization
+    \[
+      2\mathcal{O}_K
+      =\left(2,\frac{1+\sqrt{p}}{2}\right)\left(2,\frac{1+\sqrt{p}}{2}-1\right)
+      =\left(2,\frac{1+\sqrt{p}}{2}\right)\left(2,\frac{-1+\sqrt{p}}{2}\right).
+    \]
+
+    \textbf{Case 4.} A careful examination yields that the only case we haven't
+    considered when ($p$ is a quadratic residue mod $q$) is when $p\equiv
+    1\bmod 4$, $q=2$, and $\frac{1-p}{4}$ is odd. In this case,
+    $f=x^2-x+\frac{1-p}{4}\equiv x^2+x+1\bmod 2$ has no roots modulo $q$, so it
+    follows that $q\mathcal{O}_K$ is prime, by Theorem 3.41.
+
+    \textbf{Case 5.} Suppose $p$ is NOT a quadratic residue mod $q$, and
+    $p\not\equiv 1\bmod 4$. Then by definition, $p$ not being a quadratic
+    residue modulo $q$ means that $f=x^2-p$ has no roots modulo $q$, so that
+    $q\mathcal{O}_K$ is prime by Theorem 3.41
+
+    \textbf{Case 6.} Suppose $p$ is NOT a quadratic residue mod $q$, and
+    $p\equiv 1\bmod 4$. Then we claim that $f=x^2-x+\frac{1-p}{4}$ has no roots
+    mod $q$ (this would imply that $f$ is irreducible mod $q$, so that
+    $q\mathcal{O}_K$ is prime by Theorem 3.41).
+
+    To that end, suppose for the sake of a contradiction that there did exist
+    some $b\in\mathbb{Z}$ with $f(b)\equiv 0\bmod q$. Then in particular, we'd
+    have
+    \[
+      (2b+1)^2-p=4f(b)\equiv 0\bmod q\implies (2b+1)^2\equiv p\bmod q,
+    \]
+    a contradiction of our assumption that $p$ is not a quadratic residue mod
+    $q$.
+  \end{proof}
+
+  \pagebreak
+  \item Let $K=\mathbb{Q}(\sqrt[3]{2})$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item How many extensions to $K$ does the archimedean absolute value
+    $|\cdot|_\infty$ of $\mathbb{Q}$ admit?
+
+    \bigskip
+
+    There are two extensions.
+
+    \begin{proof}
+      Note since $\widehat{\mathbb{Q}}=\mathbb{R}$ and $2^{1/3}\in\mathbb{R}$,
+      it follows that $\widehat{K}=\mathbb{R}$. Then $x^3-2$ is irreducible
+      over $\mathbb{Q}$ by Eisenstein's criterion and has $2^{1/3}$ as a root,
+      so by Proposition 8.1, it suffices to show that $x^3-2$ has two
+      irreducible factors in $\mathbb{R}[x]$. To see this, note that
+      \[
+        x^3-2=(x-2^{1/3})(x^2+2^{1/3}x+2^{2/3}),
+      \]
+      and $x^2+2^{1/3}+2^{2/3}$ has no real roots since its discriminant is
+      $2^{2/3}-4\cdot 2^{2/3}=2^{2/3}(-3)<0$.
+    \end{proof}
+    \item How many extensions to $K$ does the $2$-adic absolute value
+    $|\cdot|_2$ of $\mathbb{Q}$ admit?
+
+    \bigskip
+
+    \textbf{The following is a slightly modified form of my solution to Q3(2)
+    of my HW7.}
+
+    There is a single (unique) extension.
+
+    \begin{proof}
+      By Proposition 8.1, it suffices to show that $f=x^3-2$ is irreducible in
+      $\mathbb{Q}_2[x]$. Note that $f\in\mathbb{Z}_2[x]$ is Eisenstein relative
+      to the maximal ideal $(2)\leq\mathbb{Z}_2$, so by Proposition 3.53, $f$
+      is irreducible in $\mathbb{Z}_2[x]$. Then since $\mathbb{Z}_2$ is a UFD,
+      it follows by Gauss' Lemma for UFD's that $f$ remains irreducible in
+      $(\Frac\mathbb{Z}_2)[x]=\mathbb{Q}_2[x]$, as desired.
+    \end{proof}
+  \end{enumerate}
+
+  \pagebreak
+  
+  \textbf{The following two lemmas are taken from my HW8.}
+
+\begin{lemma}\label{non_archimdean_primes_are_finite}
+  Let $K/\mathbb{Q}$ be a finite extension, and let $v$ be a non-archimedean
+  prime of $K$. Then there exists a unique prime ideal
+  $\mathfrak{p}\leq\mathcal{O}_K$ such that $v$ is the prime associated to
+  $\mathfrak{p}$. Moreover:
+  \begin{itemize}
+    \item Given an absolute value $|\cdot|$ in the equivalence class $v$, we
+    have
+    \[
+      \mathfrak{p}=\{\alpha\in\mathcal{O}_K:|\alpha|<1\}.
+    \]
+    \item If $L/K$ is an extension of number fields and $w$ is a
+    non-archimedean prime of $L$ with associated prime ideal $\mathfrak{P}$
+    lying over a prime $v$ of $K$ with associated prime ideal $\mathfrak{p}$,
+    then $\mathfrak{P}\cap\mathcal{O}_K=\mathfrak{p}$.
+  \end{itemize}
+\end{lemma}
+\begin{proof}
+  In the proof that follows, we fix some representative $|\cdot|$ belonging to
+  the equivalence class $v$ of absolute values on $K$. 
+
+  First, we claim that $|\alpha|\leq 1$ when $\alpha\in\mathcal{O}_K$. To that
+  end, let $\alpha\in\mathcal{O}_K$, and write
+  $f=x^n+\sum_{i=1}^{n}a_ix^{n-i}\in\mathbb{Z}[x]$ for the minimal polynomial
+  of $\alpha$ over $\mathbb{Q}$. Note that by the non-archimedean property and
+  the fact that $|1|=1$, we have $|n|\leq|1|$ for all $n\in\mathbb{Z}$. Then it
+  follows by the non-archimedean property that
+  \[
+    |\alpha|^n
+    =\left|\sum_{i=1}^{n}a_i\alpha^{n-i}\right|
+    \leq\max_{1\leq i\leq n}|a_i||\alpha^{n-i}|
+    \leq\max_{1\leq i\leq n}|\alpha|^{n-i}
+    =\max_{1\leq j\leq n-1}|\alpha|^{n-i}.
+  \]
+  If we had $|\alpha|>1$, then this inequality would become
+  $|\alpha|^n\leq|\alpha|^{n-1}$, an impossibility. Thus indeed $|\alpha|\leq
+  1$ as desired.
+
+  Now, let $\mathfrak{p}:=\{\alpha\in\mathcal{O}_K:|\alpha|<1\}$. The set
+  $\mathfrak{p}$ is closed under addition by the non-archimedean inequality,
+  and it is closed under multiplication by elements of $\mathcal{O}_K$ since
+  every element of $\mathcal{O}_K$ has absolute value $\leq 1$, as we've just
+  shown. We further know $\mathfrak{p}$ is prime since if
+  $\alpha,\beta\in\mathcal{O}_K$ do not belong to $\mathfrak{p}$, then
+  $|\alpha|=|\beta|=1$, so that $|\alpha\beta|=|\alpha||\beta|=1$, meaning
+  $\alpha\beta\notin\mathfrak{p}$ also.
+
+  Now we claim that the prime on $K$ associated to $\mathfrak{p}$ is precisely $v$. In order to do so, it suffices to show that the absolute value $|\cdot|$ chosen above is equivalent to the absolute value $|\alpha|_\mathfrak{p}:=(1/\mathbb{N}\mathfrak{p})^{\ord_\mathfrak{p}(\alpha)}$. To see this, by Proposition 7.8 it suffices to show that given $\alpha\in K^\times$, that $|\alpha|_\mathfrak{p}<1\implies|\alpha|<1$. 
+
+  Let's show this: Fix $\alpha\in K^\times$ and suppose
+  $|\alpha|_\mathfrak{p}<1$, so $\ord_\mathfrak{p}(\alpha)\geq 1$. Note
+  $\mathfrak{p}\leq\mathcal{O}_K$ is a prime ideal in a Dedekind domain, so we
+  can write $\mathfrak{p}=(\pi)$ for some prime element
+  $\pi\in\mathcal{O}_K$. Then unravelling definitions, since
+  $\ord_\mathfrak{p}(\alpha)\geq 1$, it follows that we can write
+  $\alpha=\pi^m\frac{a}{b}$ for some $a,b\in\mathcal{O}_k\setminus\mathfrak{p}$
+  and some positive integer $m$. Note in particular that $|\pi|<1$ since
+  $\pi\in\mathfrak{p}$, and since $a,b\in\mathcal{O}_K\setminus\mathfrak{p}$,
+  we have that $|a|=|b|=1$. Thus it follows that
+  \[
+    |\alpha|=|\pi^m\tfrac{a}{b}|=|\pi|^m|a||b|^{-1}=|\pi|^m<1,
+  \]
+  as desired.
+
+  To see uniqueness, suppose $\mathfrak{p},\mathfrak{q}\leq \mathcal{O}_K$ are
+  two prime ideals associated to the same prime of $K$, so that
+  $|\cdot|_\mathfrak{p}$ and $|\cdot|_\mathfrak{q}$ are equivalent associated
+  absolute values. Write $\mathfrak{p}=(\pi)$ and $\mathfrak{q}=(\pi')$. Then
+  by Proposition 7.8 there exists some $a>0$ such that
+  $|\pi'|_\mathfrak{p}=|\pi'|_\mathfrak{q}^a=\frac{1}{(\mathbb{N}\mathfrak{q})^a}<1$. This
+  in turn implies that $\ord_\mathfrak{p}(\pi')\geq 1$, so we can write
+  $\pi'=\pi^m\frac{a}{b}$ for some positive integer $m$ and some
+  $a,b\in\mathcal{O}_K\setminus(\pi)$. In particular, we have $b\pi'\in(\pi)$,
+  and $b\notin(\pi)$ and $\pi$ is prime, so we must have $\pi'\in(\pi)$. By
+  symmetry, $\pi\in(\pi')$ also. Thus we have
+  $\mathfrak{p}=(\pi)=(\pi')=\mathfrak{q}$, as desired.
+
+  Now, suppose $L/K$ is a finite extension of number fields, and $w$ is a
+  non-archimedean prime of $L$ with associated prime ideal $\mathfrak{P}\leq
+  \mathcal{O}_L$ lying over a prime $v$ of $K$ with associated prime ideal
+  $\mathfrak{p}\leq\mathcal{O}_K$. Then we wish to show that
+  $\mathfrak{P}\cap\mathcal{O}_K=\mathfrak{p}$. To that end, recall by what we have shown that
+  \[
+    \mathfrak{P}=\{\beta\in\mathcal{O}_L:|\beta|_\mathfrak{P}<1\}
+    \qquad\text{and}\qquad
+    \mathfrak{p}=\{\alpha\in\mathcal{O}_K:|\alpha|_\mathfrak{p}<1\}.
+  \]
+  Then since $w$ (the equivalence class of $|\cdot|_\mathfrak{P}$ on $L$) lies
+  over $v$ (the equivalence class of $|\cdot|_\mathfrak{p}$ on $K$), it follows
+  that $|\cdot|_\mathfrak{P}$ restricted to $K$ is equivalent to
+  $|\cdot|_\mathfrak{p}$, so that by Proposition 7.8,
+  $|\alpha|_\mathfrak{P}<1\iff|\alpha|_\mathfrak{p}<1$ for all $\alpha\in
+  K$. Putting everything together, we have
+  \[
+    \mathfrak{P}\cap\mathcal{O}_K
+    =\{\alpha\in\mathcal{O}_K:|\alpha|_\mathfrak{P}<1\}
+    =\{\alpha\in\mathcal{O}_K:|\alpha|_\mathfrak{p}<1\}
+    =\mathfrak{p}.\qedhere
+  \]
+\end{proof}
+
+\begin{lemma}\label{completion_of_finite_Galois_extension_is_Galois}
+  Let $L/K$ be a finite Galois extension, and suppose $|\cdot|$ is an absolute value on $L$. Write $\widehat{L}$ for the completion of $L$ w.r.t.\ this absolute value, and $\widehat{K}$ for the completion of $K$ in $\widehat{L}$. Then $\widehat{L}/\widehat{K}$ is a finite Galois extension of complete valued fields.
+
+  In particular, if $L$ is the splitting field of some separable polynomial
+  $f\in K[x]$, then $\widehat{L}$ is the splitting field of $f$ over
+  $\widehat{K}$.
+\end{lemma}
+\begin{proof}
+  By the primitive element theorem, we can write $L=K[\alpha]$ for some
+  $\alpha\in L$. Since $L/K$ is normal and separable, the minimal polynomial
+  $f\in K[x]$ of $\alpha$ is separable, and $f$ splits completely over
+  $L$. Now, consider the field $F=\widehat{K}[\alpha]\subseteq\widehat{L}$. By
+  assumption, $f\in\widehat{K}[x]$ is separable, and splits completely over
+  $F$, since $F$ containins $K[\alpha]=L$ and $f$ splits completely over
+  $L$. In other words, $F$ is the splitting field of the separable polynomial
+  $f$ over $\widehat{K}$, so $F/\widehat{K}$ is Galois. Thus it suffices to
+  show that the inclusion $F\subseteq\widehat{L}$ is in fact an equality.
+
+  To that end, note we've shown that $F/\widehat{K}$ is a finite and separable
+  (in fact Galois) extension of valued fields and $\widehat{K}$ is complete, so
+  by Theorem 7.38, $F$ is complete. Then since $L\subseteq
+  F\subseteq\widehat{L}$, it follows that $\widehat{L}$, which is the
+  completion of $L$ in $\widehat{L}$, is contained in $F$, as desired.
+\end{proof}
+
+  \item Let $L/K/\mathbb{Q}$ be a tower of extensions such that both
+  $L/\mathbb{Q}$ and $K/\mathbb{Q}$ are Galois. Then by Galois theory, there is
+  a natural surjection $\rho:\Gal(L/\mathbb{Q})\to\Gal(K/\mathbb{Q})$. Let
+  $\mathfrak{P}$ be a prime of $L$, and $\mathfrak{p}$ a prime of $K$ lying
+  below $\mathfrak{P}$. Let $D_\mathfrak{P}(L/\mathbb{Q})$ and
+  $D_\mathfrak{p}(K/\mathbb{Q})$ denote the decomposition subgroups of
+  $L/\mathbb{Q}$ and $K/\mathbb{Q}$ respectively; similarly, let
+  $I_\mathfrak{P}(L/\mathbb{Q})$ and $I_\mathfrak{p}(K/\mathbb{Q})$ denote the
+  inertia subgroups of $L/\mathbb{Q}$ and $K/\mathbb{Q}$ respectively.
+
+  Prove that:
+  \[
+    \rho(D_\mathfrak{P}(L/\mathbb{Q}))=D_\mathfrak{p}(K/\mathbb{Q})
+    \qquad\text{and}\qquad
+    \rho(I_\mathfrak{P}(L/\mathbb{Q}))=I_\mathfrak{p}(K/\mathbb{Q}).
+  \]
+  \begin{proof}
+    I am following Milne's definitions, and according to his definitions the
+    decomposition \& inertia groups are NOT subgroups of the same group, so I
+    will explain how I'm interpreting it.
+    \begin{itemize}
+      \item By ``prime'' I am assuming the problem means ``place'', as in an
+      equivalence class of absolute values. Thus instead of $\mathfrak{P}$ and
+      $\mathfrak{p}$, I will write $w$ and $v$, since $w$ and $v$ might not
+      arise from an actual prime ideal (i.e., they might be infinite primes).
+      \item Milne only defines decomposition groups for \textbf{finite} Galois
+      extensions so I will prove
+      \[
+        \rho(D_w(L/\mathbb{Q}))=D_v(K/\mathbb{Q})
+      \]
+      in the case that $L/\mathbb{Q}$ and $K/\mathbb{Q}$ finite and Galois
+      extensions.
+      \item Milne only defines inertia groups for finite Galois extensions of a
+      complete non-archimedean valued field, so for the second part, I will
+      assume that $w$ and $v$ are non-archimedean, in which case they lie over
+      the $p$-adic absolute value on $\mathbb{Q}$ for some prime number $p$ by
+      Theorem 7.12. Then I will interpret
+      \[
+        I_w(L/\mathbb{Q}):=I(L_v/\mathbb{Q}_p)=\{\sigma:|\sigma\beta-\beta|_w<1\text{ whenever $\beta\in L_v$ with $|\beta|\leq 1$}\}\subseteq\Gal(L_w/\mathbb{Q}_p),
+      \]
+      (according to the definition of the inertia group given by Milne on pg.\
+      130) and similarly
+      $I_v(K/\mathbb{Q}):=I(K_v/\mathbb{Q}_p)\subseteq\Gal(K_v/\mathbb{Q}_p)$
+      (the extensions $L_w/\mathbb{Q}_p$ and $K_v/\mathbb{Q}_p$ are finite and
+      Galois by \autoref{completion_of_finite_Galois_extension_is_Galois}). I
+      will interpret $\rho:I_w(L/\mathbb{Q})\to I_v(K/\mathbb{Q})$ as follows:
+      By Galois theory, since $L_w/K_v/\mathbb{Q}_p$ is a tower such that
+      $L_w/\mathbb{Q}_p$ and $K_v/\mathbb{Q}_p$ are both finite and Galois, we
+      have a well-defined restriction map
+      $\rho:\Gal(L_w/\mathbb{Q}_p)\to\Gal(K_v/\mathbb{Q}_p)$ which is
+      surjective. Given these constructions, $\rho(I_w(L/\mathbb{Q}))$ and
+      $I_v(K/\mathbb{Q})$ are both subsets of $\Gal(K_v/\mathbb{Q}_p)$, so I
+      will show they're equal.
+    \end{itemize}
+
+    That $\rho(D_w(L/\mathbb{Q}))\subseteq D_v(K/\mathbb{Q})$ simply amounts to
+    unravelling definitions, since if $\sigma w= w$, then
+    $\rho(\sigma)v=(\sigma w)|_K=w|_K=v$. On the other hand, let $\tau\in D_v$,
+    so $\tau v=v$. By assumption, we may choose $\sigma\in\Gal(L/\mathbb{Q})$
+    such that $\sigma|_K=\rho(\sigma)=\tau$. Note from Galois theory, $L/K$ is
+    finite and Galois since $L/\mathbb{Q}$ and $K/\mathbb{Q}$ are. Then from
+    the proof of Proposition 8.10, we know that the Galois group $\Gal(L/K)$
+    acts transitively on the places of $L$, so there exists some
+    $\sigma'\in\Gal(L/K)$ such that $\sigma'\sigma w=w$, so $\sigma'\sigma\in
+    D_w(L/\mathbb{Q})$. Moreover, since $\sigma|_K=\tau$ and $\sigma'$ fixes
+    $K$, given $x\in K$, we have that
+    \[
+      \rho(\sigma'\sigma)(x)
+      =\sigma'(\sigma(x))
+      =\sigma'(\tau(x))
+      =\tau(x),
+    \]
+    so $\rho(\sigma'\sigma)=\tau$. Thus we've shown
+    $\rho(D_w(L/\mathbb{Q}))=D_v(K/\mathbb{Q})$, as desired.
+
+    Now we consider the case that $w$ and $v$ are non-archimedean, and we claim that
+    \[
+      \rho(I_w(L/\mathbb{Q}))=I_v(K/\mathbb{Q}).
+    \]
+    First, we adopt some conventions:
+    \begin{itemize}
+      \item Since $w$ and $v$ are non-archimedean, by
+      \autoref{non_archimdean_primes_are_finite}, the sets
+      $\mathfrak{P}:=\{\beta\in\mathcal{O}_L:|\beta|_w<1\}$ and
+      $\mathfrak{p}:=\{\alpha\in\mathcal{O}_K:|\alpha|_v<1\}$ are the prime
+      ideals associated to the finite primes $w$ and $v$, respectively, and
+      $\mathfrak{P}\cap\mathcal{O}_K=\mathfrak{p}$.
+      \item We write $|\cdot|_\mathfrak{P}$ for the normalized
+      $\mathfrak{P}$-adic absolute value on $L$, and $|\cdot|_\mathfrak{p}$ for
+      the normalized $\mathfrak{p}$-adic absolute value on $K$. Since
+      $|\cdot|_\mathfrak{P}\in w$ and $|\cdot|_\mathfrak{p}\in v$, by
+      Proposition 7.8 there exists some $a>0$ such that
+      \[
+        |\alpha|_\mathfrak{P}=|\alpha|_\mathfrak{p}^a
+        \qquad\text{and}\qquad
+        |\alpha|_\mathfrak{P}<1\iff|\alpha|_\mathfrak{p}<1
+        \qquad\text{for all }\alpha\in K.
+      \]
+      \item We also write $|\cdot|_\mathfrak{P}$ and $|\cdot|_\mathfrak{p}$ for
+      the unique extensions of the absolute values to $L_w=L_\mathfrak{P}$ and
+      $K_v=K_\mathfrak{p}$, respectively. It is straightforward to see that
+      $|\cdot|_\mathfrak{P}$ and $|\cdot|_\mathfrak{p}$ remain equivalent on
+      $K_\mathfrak{p}$, so in fact we have
+      \[
+        |\alpha|_\mathfrak{P}=|\alpha|_\mathfrak{p}^a
+        \qquad\text{and}\qquad
+        |\alpha|_\mathfrak{P}<1\iff|\alpha|_\mathfrak{p}<1
+        \qquad\text{for all }\alpha\in K_\mathfrak{p}.
+      \]
+      \item We write $A=\{\alpha\in K_\mathfrak{p}:|\alpha|_\mathfrak{p}\leq
+      1\}$ and $B=\{\beta\in L_\mathfrak{P}:|\beta|_\mathfrak{P}\leq 1\} $ for
+      the valuation rings of $K_v$ and $L_w$, respectively. Recall in HW6 Q2 I
+      proved that $A$ (resp.\ $B$) is the integral closure of $\mathbb{Z}_p$ in
+      $K$ (resp.\ $L$), so that in particular $\mathcal{O}_K\subseteq A$
+      (resp.\ $\mathcal{O}_L\subseteq B$).
+      \item We fix elements $\pi\in\mathcal{O}_K$ and $\Pi\in \mathcal{O}_L$
+      satisfying $\mathfrak{p}=\pi \mathcal{O}_K$ and $\mathfrak{P}=\Pi
+      \mathcal{O}_L$.
+      \item We write $k$ for the ramification index of $\mathfrak{P}$ over
+      $\mathfrak{p}\leq \mathcal{O}_K$, so that $\pi
+      \mathcal{O}_L=\Pi^k\mathcal{O}_L$. In particular, we have that $\pi$ and
+      $\Pi^k$ are associate in $\mathcal{O}_L$, say $\pi=u\Pi^k$ for some $u\in
+      \mathcal{O}_L^\times$. In particular note $u$ remains a unit in $B$, so
+      necessarily $|u|_\mathfrak{P}=1$.\footnote{
+        We claim if $x,y\in A$ are nonzero and $A$ a domain with $xA=yA$, then
+        $x$ is associate to $y$. To see this, fix $a,b\in A$ such that $x=ay$
+        and $y=ba$ (these exist because $xA=yA$). Then we have
+        \[
+          x=ay=abx\implies (1-ab)x=0.
+        \]
+        Since $B$ is a domain and $x\neq 0$, it follows that $1-ab=0$, so
+        $ab=1$, meaning $a$ and $b$ are units, as desired.
+      }
+  \end{itemize}
+
+  Now we prove the second claim. To that end, first let $\sigma\in
+  I_\mathfrak{P}(L/\mathbb{Q})\subseteq\Gal(L_w/\mathbb{Q}_p)$, so
+  $|\sigma\beta-\beta|_\mathfrak{P}<1$ for all $\beta\in L_\mathfrak{P}$ with
+  $|\beta|_\mathfrak{P}\leq 1$. In particular, given $\alpha\in K_\mathfrak{p}$
+  with $|\alpha|_\mathfrak{p}\leq 1$, we have
+  $|\alpha|_\mathfrak{P}=|\alpha|_\mathfrak{p}^a\leq 1$, so that
+  \[
+    |\rho(\sigma)\alpha-\alpha|_\mathfrak{p}=|\sigma\alpha-\alpha|_\mathfrak{P}^{1/a}<1,
+  \]
+  so $\rho(\sigma)=\sigma|_K$ belongs to $I_\mathfrak{p}(K/\mathbb{Q})$
+  also. On the other hand, let $\tau\in I_\mathfrak{p}(K/\mathbb{Q})$, so
+  $\tau:K_v\to K_v$ satisfies
+  \[
+    |\tau\alpha-\alpha|_\mathfrak{p}<1
+  \]
+  for all $\alpha\in K$ with $|\alpha|_\mathfrak{p}\leq 1$. Then we wish to show that there exists $\sigma\in I_\mathfrak{P}(L/\mathbb{Q})$ such that $\sigma|_{K_\mathfrak{p}}=\tau$. \color{red}I am stuck here.
+  \end{proof}
+
+  \pagebreak
+
+  \textbf{The following Lemma is taken without change from my HW5.}
+
+  \begin{lemma}\label{quadratic_xtnsns}
+    Let $K$ be a field with $\chr K\neq 2$. Then there is a bijection between
+    \begin{align*}
+      (K^\times/K^{\times 2})\setminus\{K^{\times 2}\}&\leftrightarrow\{\text{isomorphism classes of quadratic extensions }L/K\} \\
+      [d]&\mapsto K[\sqrt{d}].
+    \end{align*}
+  \end{lemma}
+  \begin{proof}
+    First of all, we show this correspondence is surjective. Let $L/K$ be a
+    quadratic extension. Choose some $\alpha\in L$ such that $\{1,\alpha\}$
+    forms a $K$-basis for $L$; it follows that $L=K(\alpha)$. Let
+    $f=x^2+bx+c\in K[x]$ be the minimal polynomial of $\alpha$ over $K$. Set
+    $d:=(2\alpha+b)^2$ and $\sqrt{d}:=2\alpha+b$. Note that $d\neq 0$ ---
+    otherwise we'd have $2\alpha+b=0\implies \alpha=-b/2\in K$ ($2$ is a unit
+    in $K$ because $\chr K\neq 2$), a contradiction. Moreover, we have
+    \[
+      d
+      =4\alpha^2+4\alpha b+b^2
+      =4(\alpha^2+b\alpha)+b^2
+      =-4c+b^2\in K,
+    \]
+    so $d\in K^\times$. Note that if $d$ were a perfect square in $K$, say
+    $d=e^2$ for some $e\in K^\times$, then we'd have that $2\alpha+b$ and $e$
+    are both roots of the polynomial $x^2-d= (x-e)(x+e)\in K[x]$, so we must
+    have $2\alpha+b=\pm e$, which would imply $\alpha=\frac{-b\pm e}{2}\in K$,
+    a contradiction. Clearly $K[\sqrt{d}]\subseteq K(\alpha)$ by definition,
+    and $\alpha=\frac{\sqrt{d}-b}{2}\in K[\sqrt{d}]$, so the opposite inclusion
+    holds. Thus we've shown $L=K[\sqrt{d}]$ for some $d\in K^\times\setminus
+    K^{\times 2}$, as desired.
+
+    Next we claim the correspondence is injective. To see this, suppose
+    $K[\sqrt{d}]\cong K[\sqrt{e}]$ for some $d,e\in K^\times\setminus K^{\times
+    2}$. Then we wish to show that $d/e\in K^{\times 2}$. Note that since
+    $d,e\in K^\times\setminus K^{\times 2}$, we know $\{1,\sqrt{d}\}$ forms a
+    $K$-basis for $K[\sqrt{d}]$, and $\{1,\sqrt{e}\}$ forms a $K$-basis for
+    $K[\sqrt{e}]$. Let $\varphi:K[\sqrt{d}]\to K[\sqrt{e}]$ by an isomorphism
+    of $K$-extensions, so we can write $\varphi(\sqrt{d})=a+b \sqrt{e}$. Then
+    since $\varphi$ is the identity on $K$, we have
+    \[
+      d
+      =\varphi(d)
+      =\varphi(\sqrt{d})^2
+      =a^2+b^2e+2ab \sqrt{e}
+      \implies
+      \begin{cases}
+        a^2+b^2e=d \\
+        2ab = 0.
+      \end{cases}
+    \]
+    Since $2ab=0$ and $2\neq 0$ in $K$, either $a=0$ or $b=0$. Note that $b\neq
+    0$ as otherwise we'd have $a^2=d$, a contradiction of the fact that $a\in
+    K^\times\setminus K^{\times 2}$. Thus we must have $b=0$. Then we get
+    $b^2e=d$, so $d/e=b^2\in K^{\times 2}$, as desired.
+  \end{proof}
+
+  \textbf{The following three Lemmas are taken without change from my HW11.}
+
+  \begin{lemma}\label{units_of_Qp}
+    Let $p$ be a prime, then the map
+    \[
+      \mathbb{Z}\times\mathbb{Z}_p^\times\to\mathbb{Q}_p^\times
+    \]
+    sending $(n,u)\mapsto p^nu$ is an isomorphism of (abelian) groups.
+  \end{lemma}
+  \begin{proof}
+    Clearly this map is a homomorphism; it is injective since if $p^nu=1$, then
+    \[
+      1
+      =|p^nu|_p
+      =|p^n|_p|u|_p
+      =p^{-n}
+      \implies
+      n=0
+      \implies
+      1
+      =p^0u
+      =u.
+    \]
+    To see surjectivity, let $\alpha\in\mathbb{Q}_p^\times$, and write
+    $n:=\ord_p(\alpha)$, so we can write $\alpha=p^n\frac{a}{b}$ for some
+    $a,b\in\mathbb{Z}_p\setminus p\mathbb{Z}_p$. Then it follows that
+    $u:=a/b\in\mathbb{Z}_p^\times$, so $\alpha=p^nu$ is in the image of the
+    homomorphism.
+  \end{proof}
+
+  \pagebreak
+
+  \begin{lemma}\label{p-1_root_unity}
+    Let $p$ be a prime, then $\mathbb{Q}_p$ admits a primitive
+    ${(p-1)}^\text{th}$ root of unity $\alpha\in\mathbb{Z}_p^\times$. Moreover,
+    the residue $\overline{\alpha}\in\mathbb{Z}_p/p\mathbb{Z}_p=\mathbb{F}_p$
+    is a generator of the cyclic group $\mathbb{F}_p^\times$.
+  \end{lemma}
+  \begin{proof}
+    Consider the polynomial $f:=x^{p-1}-1\in\mathbb{Z}_p[x]$, and let
+    $0<\ell<p$ such that $\ell$ generates $\mathbb{F}_p^\times$, i.e., $\ell$
+    has multiplicative order $p-1$ mod $p$. Define $h_0\in\mathbb{F}_p[x]$ by
+    \[
+      h_0
+      :=\prod_{\substack{1\leq k<p\\k\neq\ell}}(x-k)
+      =\frac{x^{p-1}-1}{x-\ell}
+    \]
+    (where the second equality is Fermat's little theorem), so we have
+    \[
+      f\equiv(x-\ell)\cdot h_0\bmod p.
+    \]
+    Clearly $x-\ell$ and $h_0$ are coprime in $\mathbb{F}_p[x]$, since they
+    share no common factors. Thus by Hensel's Lemma (Theorem 7.33), there
+    exists a monic monic polynomial $g\in\mathbb{Z}_p[x]$ dividing $f$ and
+    satisfying $g\equiv x-\ell\bmod p$. It follows that $g$ is of the form
+    $x-\alpha$ for some $\alpha\in\mathbb{Z}_p$ with $\alpha\equiv\ell\bmod p$,
+    so $\alpha=\ell+p\beta$ for some $\beta\in\mathbb{Z}_p$ and $\alpha$ is a
+    root of $f$. Moreover, $\alpha\in\mathbb{Z}_p^\times$ because
+    \[
+      |\alpha|_p=|\ell+p\beta|_p=\max(|\ell|_p,|p\beta|_p)\leq \max(1,p^{-1})=1,
+    \]
+    where we are using Milne 7.9 and the fact that $0<\ell<p$ is an
+    integer. Thus $\alpha\in\mathbb{Z}_p^\times$ satisfies $\alpha^{p-1}=1$; it
+    remains to show that $\alpha$ does not have order smaller than $p-1$. To
+    that end, let $k\geq 1$ and suppose that $\alpha^k=1$. Then by the binomial
+    formula we have
+    \[
+      1
+      =\alpha^k
+      =(\ell+p\beta)^k
+      =\sum_{j=0}^{k}{k\choose j}p^j\beta^j\ell^{k-j}
+      =\ell^k+\sum_{j=1}^{k}{k\choose j}p^j\beta^j\ell^{k-j}
+      \equiv \ell^k\bmod p.
+    \]
+    Since $\ell$ has multiplicative order $p-1$ mod $p$, it follows that $k\geq
+    p-1$, as desired.
+  \end{proof}
+
+  \begin{lemma}\label{units_in_Zp}
+    Let $p$ be a prime, define $q:=4$ if $p=2$, otherwise set $q:=p$. Let
+    $\mu\leq\mathbb{Z}_p^\times$ denote the torsion subgroup of
+    $\mathbb{Z}_p^\times$. Then $\mu$ is cyclic, and its order is $2$ if $p=2$,
+    otherwise its order is $p-1$. Moreover, we have an isomorphism of abelian
+    groups
+    \[
+      (1+q\mathbb{Z}_p)\times\mu\to\mathbb{Z}_p^\times
+    \]
+    sending $(1+x,\zeta)\mapsto(1+x)\cdot\zeta$. As an abelian group, we have
+    an isomorphism
+    \[
+      1+q\mathbb{Z}_p\cong\mathbb{Z}_p^+,
+    \]
+    so we can further write
+    \[
+      \mathbb{Z}_p^\times\cong \begin{cases}
+        \mathbb{Z}_2^+\times\mathbb{Z}/(2) & p = 2 \\
+        \mathbb{Z}_p^+\times\mathbb{Z}/(p-1) & p\text{ odd}.
+      \end{cases}
+    \]
+  \end{lemma}
+  \begin{proof}
+    By Lemma 7.25, we have a surjective ring homomorphism
+    $\mathbb{Z}_p\to\mathbb{Z}/(q)$ with kernel $q\mathbb{Z}_p$ sending
+    $\sum_{n=0}^{\infty}a_ip^i$ ($a_i\in\{0,\ldots,p-1\}$) to its residue in
+    $\mathbb{Z}/(q)\cong\mathbb{Z}_p/q\mathbb{Z}_p$. Passing to units, we get a
+    group homomorphism $\mathbb{Z}_p^\times\to(\mathbb{Z}/(q))^\times$ with
+    kernel $1+q\mathbb{Z}_p$. Moreover, it is surjective: When $p$ is odd this
+    is clear as $1,\ldots,p-1\in\mathbb{Z}_p$, and when $p=2$,
+    $(\mathbb{Z}/(q))^\times=\{1,3\}$, and $1,3\in\mathbb{Z}_2^\times$. Thus we
+    have an exact sequence of abelian groups
+    \[
+      1\to 1+q\mathbb{Z}_p\to\mathbb{Z}_p^\times\to(\mathbb{Z}/(q))^\times\to 1.
+    \]
+    We claim this sequence splits. By the splitting lemma, it suffices to show
+    that $\mathbb{Z}_p^\times\to(\mathbb{Z}/(q))^\times$ admits a section.
+
+    \textbf{Case 1.} In the case $p=2$, the map
+    $\{1,3\}=(\mathbb{Z}/(4))^\times\to\mathbb{Z}_2^\times$ sending $1\mapsto
+    1$ and $3\mapsto -1$ is a section.
+
+    \textbf{Case 2.} In the case $p$ is odd, by \autoref{p-1_root_unity}, the
+    map $\mathbb{Z}_p^\times\to\mathbb{F}_p^\times$ admits a section
+    $t:\mathbb{F}_p^\times\to\mathbb{Z}_p^\times$ which embeds
+    $\mathbb{F}_p^\times$ as the subgroup of ${(p-1)}$th roots of unity
+    (explicitly, in the notation of the proof of \autoref{p-1_root_unity}, $t$
+    is the unique map $\mathbb{F}_p^\times\to\mathbb{Z}_p^\times$ sending
+    $\ell\mapsto\alpha$). 
+
+    Hence, by the splitting lemma we have an isomorphism of groups
+    \begin{align*}
+      (1+q\mathbb{Z}_p)\times V&\xrightarrow{\sim}\mathbb{Z}_p^\times \\
+      (1+x,\zeta)&\mapsto(1+x)\cdot\zeta
+    \end{align*}
+    where $V=\{\pm 1\}$ if $p=2$, otherwise $V\cong\mathbb{Z}/(p-1)$ is the
+    subgroup of $(p-1)$th roots of unity in $\mathbb{Q}_p$. It remains to show
+    that $V=\mu$ and $1+q\mathbb{Z}_p\cong\mathbb{Z}_p^+$. Note that the latter
+    will imply the former, as $\mathbb{Z}_p^+$ is torsion free (it is an
+    additive subgroup of a characteristic zero field). To see this, note that
+    we have isomorphisms of abelian groups
+    \[
+      1+q\mathbb{Z}_p \xrightarrow{\ln}q\mathbb{Z}_p^+ \xrightarrow{\times\frac{1}{q}}\mathbb{Z}_p^+,
+    \]
+    where the first isomorphism is Neukrich Proposition 5.4 \& 5.5.\footnote{
+      Explicitly, the fact I'm citing is that $\ln:1+p^n\mathbb{Z}_p\to
+      p^n\mathbb{Z}_p$ sending
+      $1+x\mapsto\ln(1+x):=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n}$ is an
+      isomorphism of (topological) abelian groups when
+      $n>\frac{1}{p-1}$. Proving this requires a rather involved argument that
+      essentially amounts to verifying that a bunch of facts we know about
+      analysis in $\mathbb{R}$ also hold in $\mathbb{Q}_p$, so I choose to omit
+      it. Note Neukrich only sketches the relevant proof --- it may be found in
+      all its gory detail in
+      \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/infseriespadic.pdf}{these}
+      set of notes I found online, or alternatively, in the book \emph{$p$-adic
+      Numbers} by Fernando Q.\ Gouv\^ea (see pgs.\ 142 -- 149, culminating in
+      Proposition 5.7.8).
+    }
+  \end{proof}
+
+  \textbf{The following Lemma is Q1 on my HW11.}
+
+  \begin{lemma}\label{units_of_Qp_rslt}
+    $\displaystyle\mathbb{Q}_p^\times\cong \begin{cases}
+        \mathbb{Z}_p^+\times\mathbb{Z}/(p-1)\times\mathbb{Z} & p\text{ odd} \\
+        \mathbb{Z}_2^+\times\mathbb{Z}/(2)\times\mathbb{Z} & p=2.
+      \end{cases}$
+
+    More explicitly, these isomorphisms can be described as follows:
+    \begin{itemize}
+      \item In the case $p$ is odd, we can identify $\mathbb{Z}/(p-1)$ with the
+      group $\mu_{p-1}$ of $(p-1)$th roots of unity of $\mathbb{Q}_p$, and we
+      have a canonical isomorphism $\mathbb{Z}_p^+\cong 1+p\mathbb{Z}_p$, and
+      under these identifications, the isomorphism becomes
+      \begin{align*}
+        (1+p\mathbb{Z}_p)\times\mu_{p-1}\times\mathbb{Z}&\to\mathbb{Q}_p^\times \\
+        (1+x,\zeta,n)&\mapsto(1+x)\zeta p^n.
+      \end{align*}
+      In particular, $\mu_{p-1}$ is the torsion subgroup of
+      $\mathbb{Q}_p^\times$ (and also $\mathbb{Z}_p^\times$).
+      \item In the case $p=2$, we can identify $\mathbb{Z}/(2)$ with the subgroup $\{\pm 1\}\subseteq\mathbb{Z}_2^\times$, and we have a canonical isomorphism $\mathbb{Z}_2^+\cong 1+4\mathbb{Z}_2$, and under these identifications the isomorphism becomes
+      \begin{align*}
+        (1+4\mathbb{Z}_2)\times\{\pm 1\}\times\mathbb{Z}&\to\mathbb{Q}_2^\times \\
+        (1+x,\varepsilon,n)&\mapsto(1+x)\varepsilon 2^n.
+      \end{align*}
+      In particular, $\{\pm 1\}$ is the torsion subgroup of
+      $\mathbb{Q}_2^\times$ (and also $\mathbb{Z}_2^\times$).\qedhere
+    \end{itemize}
+  \end{lemma}
+  \begin{proof}
+    This is a consequence of \autoref{units_of_Qp} and \autoref{units_in_Zp}.
+  \end{proof}
+
+  \pagebreak
+
+  \textbf{The following Lemma is is Q2(a) on my HW11.}
+  \begin{lemma}\label{qpx_mod_qpx2_group}
+    \[
+      \mathbb{Q}_p^\times/\mathbb{Q}_p^{\times 2}\cong \begin{cases}
+        (\mathbb{Z}/(2))^3 & p=2 \\
+        (\mathbb{Z}/(2))^2 & p\text{ odd}.
+      \end{cases}\qedhere
+    \]
+  \end{lemma}
+  \begin{proof}
+    In the case $p=2$, by \autoref{units_of_Qp_rslt} we have that the
+    multiplicative abelian group $\mathbb{Q}_2^\times$ is isomorphic to the
+    additive abelian group
+    $\mathbb{Z}\oplus\mathbb{Z}/(2)\oplus\mathbb{Z}_2^+$, so that
+    \[
+      \mathbb{Q}_2^{\times 2}
+      \cong 2(\mathbb{Z}\oplus\mathbb{Z}/(2)\oplus\mathbb{Z}_2^+)
+      \cong 2\mathbb{Z}\oplus 0\oplus 2\mathbb{Z}_2^+.
+    \]
+    Then using the fact that quotients commute with direct sums, we have
+    \[
+      \frac{\mathbb{Q}_2^\times}{\mathbb{Q}_2^{\times 2}}
+      \cong\frac{\mathbb{Z}\oplus\mathbb{Z}/(2)\oplus 2\mathbb{Z}_2^+}{2\mathbb{Z}\oplus 2(\mathbb{Z}/(2))\oplus 2\mathbb{Z}_2^+}
+      \cong \mathbb{Z}/(2)\oplus\mathbb{Z}/(2)\oplus\mathbb{Z}_2^+/2\mathbb{Z}_2^+
+      \cong(\mathbb{Z}/(2))^3,
+    \]
+    where the final isomorphism follows by Lemma 7.25. 
+
+    Similarly, in the case $p>2$, by Q1 we have that
+    $\mathbb{Q}_p^\times\cong\mathbb{Z}\oplus\mathbb{Z}/(p-1)\oplus\mathbb{Z}_p^+$,
+    so that
+    \[
+      \frac{\mathbb{Q}_p^\times}{\mathbb{Q}_p^{\times 2}}
+      \cong\frac{\mathbb{Z}\oplus \mathbb{Z}/(p-1)\oplus\mathbb{Z}_p^+}{2\mathbb{Z}\oplus 2(\mathbb{Z}/(p-1))\oplus 2\mathbb{Z}_p^+}
+      \cong \mathbb{Z}/(2)\oplus \mathbb{Z}/(2)\oplus 0,
+      \cong(\mathbb{Z}/(2))^2,
+    \]
+    where the second isomorphism follows because $p-1$ is even, so $2$
+    generates an index $2$ subgroup of $\mathbb{Z}/(p-1)$, and because $2$ is
+    a unit in $\mathbb{Z}_p$ (because $p>2$).
+  \end{proof}
+
+  \item \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item How many quadratic extensions does $\mathbb{Q}_5$ have?
+    
+    \bigskip
+
+    There are three.
+
+    \begin{proof}
+      By \autoref{qpx_mod_qpx2_group}, we have
+      $\mathbb{Q}_5^\times/\mathbb{Q}_5^{\times
+      2}\cong(\mathbb{Z}/2\mathbb{Z})^2$, so that by
+      \autoref{quadratic_xtnsns}, there are
+      \[
+        |(\mathbb{Z}/2\mathbb{Z})^2|-1
+        =4-1
+        =3
+      \]
+      quadratic extensions of $\mathbb{Q}_5$.
+    \end{proof}
+    \item How many quadratic extensions does $\mathbb{Q}_2$ have?
+    
+    \bigskip
+
+    There are seven.
+
+    \begin{proof}
+      By \autoref{qpx_mod_qpx2_group}, we have
+      $\mathbb{Q}_2^\times/\mathbb{Q}_2^{\times
+      2}\cong(\mathbb{Z}/2\mathbb{Z})^3$, so that by
+      \autoref{quadratic_xtnsns}, there are
+      \[
+        |(\mathbb{Z}/2\mathbb{Z})^3|-1
+        =8-1
+        =7
+      \]
+      quadratic extensions of $\mathbb{Q}_2$.
+    \end{proof}
+    \item How many quadratic extensions does $\mathbb{Q}$ have?
+    
+    \bigskip
+
+    There are infinitely many.
+
+    \begin{proof}
+      By Milne Example 2.41, there are infinitely many possible discriminants
+      for quadratic extensions of $\mathbb{Q}$, and the discriminant is an
+      isomorphism-invariant (isomorphisms of number fields preserve integrality
+      since they preserve $\mathbb{Z}$, and therefore they preserve integral
+      bases, and therefore they commute with the trace map, so they preserve
+      the discriminant).
+    \end{proof}
+    \item How many quadratic extensions does $\mathbb{F}_2((t))$ have?
+    
+    \bigskip
+
+    \color{red}I think there are infinitely many.
+
+    \begin{proof}
+      \color{red}Not sure how to show.
+    \end{proof}
+  \end{enumerate}
+
+  \pagebreak
+  \begin{lemma}\label{hK=1}
+    Let $K/\mathbb{Q}$ be a number field with Minkowski bound $B_K$ and write
+    $\mathcal{O}_K=\mathbb{Z}[\alpha]$, where $\alpha$ has minimal polynomial
+    $f\in\mathbb{Z}[x]$. If the reduction of $f$ to $\mathbb{F}_p[x]$ is
+    irreducible for every prime $p\leq B_K$, then $h_K=1$.
+  \end{lemma}
+  \begin{proof}
+    Let $K$ be defined as above, and suppose it satisfies the stated
+    property. We claim that if $\mathfrak{p}\leq \mathcal{O}_K$ is a prime
+    ideal satisfying $\mathbb{N}\mathfrak{p}\leq B_K$, then
+    $\mathfrak{p}=p\mathcal{O}_K$ for some rational prime $p$.
+
+    First we claim this is sufficient to prove $h_K=1$: Note by Theorem 4.3,
+    the ideal class group of $K$ admits a set of representatives consisting of
+    integral ideals $\mathfrak{a}$ with $\mathbb{N}\mathfrak{a}\leq B_K$. Thus
+    in order to show $h_K=1$, it suffices to show that any such ideal is
+    principal, as then it would follow by definition that $h_K=1$. To that end,
+    given such an $\mathfrak{a}$, we can factor $\mathfrak{a}$ uniquely into
+    prime ideals as
+    $\mathfrak{a}=\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_g^{e_g}$, in which
+    case we have
+    \[
+      B_K
+      \geq\mathbb{N}\mathfrak{a}
+      =\mathbb{N}(\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_g^{e_g})
+      =(\mathbb{N}\mathfrak{p}_1)^{e_1}\cdots(\mathbb{N}\mathfrak{p}_g)^{e_g},
+    \]
+    where the final equality is Proposition 4.2(a). Each
+    $\mathbb{N}\mathfrak{p}_j=(\mathcal{O}_K:\mathfrak{p}_j)\geq 1$ by
+    definition, so it follows that $\mathbb{N}\mathfrak{p}_j\leq B_K$ for each
+    $1\leq j\leq g$. Hence by the claim, each $\mathfrak{p}_j$ would be
+    principal, so that
+    $\mathfrak{a}=\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_g^{e_g}$ would be
+    principal also, as desired.
+
+    Now, to see the claim, let $\mathfrak{p}\leq\mathcal{O}_K$ be a prime ideal
+    with $\mathbb{N}\mathfrak{p}\leq B_K$, and write $p$ for the rational prime
+    lying below $\mathfrak{p}$ (i.e.,
+    $\mathfrak{p}\cap\mathbb{Z}=p\mathbb{Z}$). Then we have that
+    \[
+      p
+      \leq p^{f(\mathfrak{p}/p)}
+      =|\mathbb{F}_p|^{[\mathcal{O}_K/\mathfrak{p}:\mathbb{F}_p]}
+      =|\mathcal{O}_K/\mathfrak{p}|
+      =\mathbb{N}\mathfrak{p}
+      \leq B_K,
+    \]
+    so that by assumption, $f$ is irreducible modulo $p$. Then by Theorem 3.41,
+    it follows that $p\mathcal{O}_K$ is prime, and $\mathcal{O}_K$ is a
+    Dedekind domain so in fact $p\mathcal{O}_K$ is maximal, and
+    $p\mathcal{O}_K$ is contained in the prime ideal $\mathfrak{p}$, so we must
+    have $\mathfrak{p}=p\mathcal{O}_K$, as desired. The claim has been shown.
+  \end{proof}
+
+  \item What is the class number of $\mathbb{Q}(\sqrt{-19})$?
+
+  \bigskip
+
+  The field $K=\mathbb{Q}(\sqrt{-19})$ has class number $1$.
+
+  \begin{proof}
+    Since $-19\equiv 1\bmod 4$, $\mathcal{O}_K=\mathbb{Z}[\alpha]$ where
+    $\alpha=\frac{1+\sqrt{-19}}{2}$ has minimal polynomial $f=x^2-x+5$. The
+    discriminant of $K$ is $-19$. Since $K$ is an imaginary quadratic extension, it follows that the Minkowski bound of $K$ is
+    \[
+      B_K
+      =\frac{2!}{2^2}\left(\frac{4}{\pi}\right)^1|-19|^{1/2}
+      =\frac{2}{\pi}\sqrt{19}
+      \approx 2.775.
+    \]
+    The only prime $p\leq B_K$ is $p=2$, and clearly $f=x^2-x+5\equiv
+    x^2+x+1\bmod 2$ is irreducible modulo $2$, as it is quadratic and has no
+    roots modulo $2$. Hence $h_K=1$ by \autoref{hK=1}.
+  \end{proof}
+\end{enumerate}
+
+\end{document}

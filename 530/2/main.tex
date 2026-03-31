@@ -1,0 +1,703 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 2}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Let $d$ be a square free integer that is not $0$ or $1$. Consider the
+  quadratic field $K:=\mathbb{Q}(\sqrt{d})$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item Find an element $\omega\in K$ such that $\{1,\omega\}$ is an integral
+    basis of $\mathcal{O}_K$.
+    
+    \bigskip
+
+    Define
+    \[
+      \omega:=\begin{cases}
+        \frac{1+\sqrt{d}}{2} & d\equiv 1\bmod 4 \\
+        \sqrt{d} & d\not\equiv 1\bmod 4.
+      \end{cases}
+    \]
+    Then we claim $\{1,\omega\}$ is an integral basis of $\mathcal{O}_K$.
+    \begin{proof}
+      Note that $[K:\mathbb{Q}]=2$, as $f=x^2-d$ is the minimal polynomial of
+      $\sqrt{d}$ (note $f$ is irreducible over $\mathbb{Q}$ as $f$ is quadratic
+      with no roots in $\mathbb{Q}$). Therefore, by Proposition 2.29 in the
+      textbook, $\mathcal{O}_K$ is free of rank $2$ as a $\mathbb{Z}$-module.
+
+      In the case that $d\equiv 1\bmod 4$, note that $\omega$ is integral
+      because it is a root of $x^2-x+(1-m)/4$, and $D(1,(1+\sqrt{m})/2)=m$ (
+      Example 2.35), which is a squarefree integer, so by the discussion on the
+      middle of pg.\ 38 of the textbook, $\{1,\omega\}$ is an integral basis.
+
+      On the other hand, if $d$ is equivalent to $2$ or $3$ mod $4$, then note
+      $\omega$ has minimal polynomial $f=x^2-d$, which has discriminant
+      $4d$. Then by Remark 2.25 in the textbook, we have that
+      \[
+        \disc(\mathcal{O}_K/\mathbb{Z})\cdot[\mathcal{O}_K:\mathbb{Z}[\omega]]^2
+        =4d.
+      \]
+      Stickelberger's theorem (Proposition 2.40), we know that
+      $\disc(\mathcal{O}_K/\mathbb{Z})\equiv 0$ or $1\bmod 4$. 
+
+      Suppose for the sake of a contradiction that
+      $D:=\disc(\mathcal{O}_K/\mathbb{Z})\equiv 1\bmod 4$, so there exists
+      $n\in\mathbb{Z}$ such that $D=4n+1$. Write
+      $I:=[\mathcal{O}_K:\mathbb{Z}[\omega]]$, so $I>0$ and we have
+      \[
+        4d
+        =DI^2
+        \implies
+        d
+        =\frac{(4n+1)I^2}{4}
+        =nI^2+\frac{I^2}{4}.
+        \implies
+        d-nI^2=\frac{I^2}{4}.
+      \]
+      so that $I^2$ is divisible by $4$, meaning $I$ is divisible by $2$, say
+      $I=2J$ for some $J>0$. Then we have
+      \[
+        4d=D(2J)^2=4DJ^2\implies d=DJ^2.
+      \]
+      Since $d$ is square free, this is only possible if $J=1$, so in fact
+      $d=D$. But $D\equiv 1\bmod 4$, and $d\not\equiv 1\bmod 4$, so we get the
+      desired contradiction.
+
+      Thus $\disc(\mathcal{O}_K/\mathbb{Z})\equiv 0\bmod 4$; it follows from
+      the above formula that the only factors of
+      $[\mathcal{O}_K:\mathbb{Z}[\omega]]^2$ are factors of $d$, but
+      $[\mathcal{O}_K:\mathbb{Z}[\omega]]^2$ is a square and $d$ is squarefree,
+      so we must have $[\mathcal{O}_K:\mathbb{Z}[\omega]]^2=1$, meaning
+      $\mathcal{O}_K=\mathbb{Z}[\omega]$. Hence $\{1,\omega\}$ is an integral
+      basis, as desired.
+    \end{proof}
+    \item Let $a,b\in\mathbb{Q}$, and $\alpha:=a+b \sqrt{d}$. Compute
+    $\Tr_{K/\mathbb{Q}}(\alpha)$ and $\Nm_{K/\mathbb{Q}}(\alpha)$.
+    \begin{solution}
+      Note that clearly $\{1,\sqrt{d}\}$ is a $\mathbb{Q}$-basis for $K$; in
+      terms of this basis it is straighforward to see that the
+      multiplication-by-$\alpha$ map has matrix
+      \[
+        \begin{bmatrix}
+          a & db \\
+          b & a
+        \end{bmatrix}.
+      \]
+      The trace of this matrix is $2a$, while the determinant is $a^2-db^2$.
+    \end{solution}
+    \item Compute the discriminant of the field extension
+    $K/\mathbb{Q}$. (\textit{Give your answer as an integer, not an ideal of
+    $\mathbb{Z}$}).
+    \begin{solution}
+      The discriminat is the determinant of the matrix
+      \[
+        \begin{bmatrix}
+          \Tr_{K/\mathbb{Q}}(1\cdot 1) & \Tr_{K/\mathbb{Q}}(1\cdot\sqrt{d}) \\
+          \Tr_{K/\mathbb{Q}}(1\cdot\sqrt{d}) & \Tr_{K/\mathbb{Q}}(\sqrt{d}\cdot\sqrt{d}) \\
+        \end{bmatrix}.
+      \]
+      From part (2) we know $\Tr_{K/\mathbb{Q}}(1)=2$,
+      $\Tr_{K/\mathbb{Q}}(\sqrt{d})=0$, and $\Tr_{K/\mathbb{Q}}(d)=2d$, so this
+      matrix evaluates to
+      \[
+        \begin{bmatrix}
+          2 & 0 \\
+          0 & 2d,
+        \end{bmatrix}
+      \]
+      which has determinant $4d$.
+    \end{solution}
+  \end{enumerate}
+
+  \pagebreak
+  \item Let $p$ be an odd prime. Consider the cyclotomic field
+  $L:=\mathbb{Q}(\zeta_p)$, where $\zeta_p$ is a primitive $p^\text{th}$ root
+  of unity.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item Find the minimal polynomial of $\zeta_p$, and find the degree of the
+    extension $K/\mathbb{Q}$.
+    \begin{solution}
+      See pg.\ 96 in the textbook, the degree of the extension is $p-1$ and the
+      minimal polynomial is
+      \[
+        (x^p-1)/(x-1)=x^{p-1}+x^{p-2}+\cdots+x+1.\qedhere
+     \]
+    \end{solution}
+    \item Prove that $K/\mathbb{Q}$ is Galois, with Galois group
+    $\Gal(K/\mathbb{Q})\cong(\mathbb{Z}/p\mathbb{Z})^\times$.
+    \begin{solution}
+      This is (a) on pg.\ 96 of the textbook. It is also a standard result from
+      any field theory course.
+    \end{solution}
+
+    \begin{lemma}\label{integral_1-zeta_p_ideal_generated}
+      $(1-\zeta_p)\mathcal{O}_K\cap\mathbb{Z}=p\mathbb{Z}$.
+    \end{lemma}
+    \begin{proof}
+      Note that if we write $f$ for the minimal polynomial of $\zeta_p$, then
+      the roots of $f$ are $\{\zeta_p,\zeta_p^2,\ldots,\zeta_p^{p-1}\}$, so
+      that
+      \[
+        \prod_{j=1}^{p-1}(1-\zeta_p^j)=f(1)=1^{p-1}+1^{p-2}+\cdots+1=p.
+      \]
+      Thus $1-\zeta_p$ divides $p$ in $\mathcal{O}_K$, giving
+      \[
+        p\mathbb{Z}\subseteq
+        p\mathcal{O}_K\cap\mathbb{Z}\subseteq(1-\zeta_p)\mathcal{O}_K\cap\mathbb{Z}.
+      \]
+      Note that since $p\mathbb{Z}\subseteq\mathbb{Z}$ is a maximal ideal, in
+      order to show this inclusion is an equality it suffices to show that the
+      ideal $(1-\zeta_p)\mathcal{O}_K\cap\mathbb{Z}$ is not all of
+      $\mathbb{Z}$. To see this, suppose it were false, so that
+      $1\in(1-\zeta_p)\mathcal{O}_K\cap\mathbb{Z}$, meaning
+      $1=(1-\zeta_p)\alpha$ for some $\alpha\in\mathcal{O}_K$. Then in
+      particular we'd have
+      \[
+        1
+        =N_{K/\mathbb{Q}}(1)
+        =N_{K/\mathbb{Q}}(1-\zeta_p)N_{K/\mathbb{Q}}(\alpha)
+        =\left(\prod_{j=1}^{p-1}(1-\zeta_p^j)\right)N_{K/\mathbb{Q}}(\alpha)
+        =pN_{K/\mathbb{Q}}(\alpha).
+      \]
+      By Corollary 2.21, we know that $N_{K/\mathbb{Q}}$ is an integer, so we
+      would get that $p$ divides $1$, a clear impossibility. Thus we get the
+      desired result.
+    \end{proof}
+    \item Prove that if $x\in \mathcal{O}_K$, then
+    $\Tr_{K/\mathbb{Q}}(x(1-\zeta_p))\in p\mathbb{Z}$.
+    \begin{proof}
+      Note that since $x$ and $\zeta_p$ are algebraic integers, by Corollary
+      2.21 we have that $\Tr_{K/\mathbb{Q}}(x(1-\zeta_p))\in\mathbb{Z}$. Thus
+      by \autoref{integral_1-zeta_p_ideal_generated}, it suffices to show that
+      $\Tr_{K/\mathbb{Q}}(x(1-\zeta_p))\in(1-\zeta_p)\mathcal{O}_K$.
+
+      To that end, note that by Corollary 2.20, we have that
+      \[
+        \Tr_{K/\mathbb{Q}}(x(1-\zeta_p))
+        =\sum_{j=1}^{p-1}\sigma_j(x)(1-\zeta_p^j),
+      \]
+      so it further suffices to show that
+      $1-\zeta_p^j\in(1-\zeta_p)\mathcal{O}_K$ for all $1\leq j\leq p-1$. This
+      is clear, as
+      \[
+        (1-\zeta_p)\sum_{k=0}^{j-1}\zeta_p^k=1-\zeta_p^j.\qedhere
+      \]
+    \end{proof}
+    \item Let $x=a_0+a_1\zeta_p+\cdots+a_{p-2}\zeta^{p-2}_p$ be an element in
+    $\mathcal{O}_K$. Show that
+    \[
+      \Tr_{K/\mathbb{Q}}(x(1-\zeta_p))=a_0p,
+    \]
+    and deduce that $a_0\in\mathbb{Z}$. Then repeat the argument on
+    $(x-a_0)\zeta_p^{-1}$, $(x-a_0-a_1\zeta_p)\zeta_p^{-2}$, $\ldots$. Finally
+    prove that $\mathcal{O}_k=\mathbb{Z}[\zeta_p]$.
+    \begin{solution}
+      Write $x=\sum_{k=0}^{p-2}a_k\zeta_p^k$, then we have
+      \[
+        \Tr_{K/\mathbb{Q}}(x(1-\zeta_p))
+        =\sum_{k=0}^{p-2}a_k\Tr_{K/\mathbb{Q}}(\zeta_p^k(1-\zeta_p))
+        =\sum_{k=0}^{p-2}a_k(\Tr_{K/\mathbb{Q}}(\zeta_p^k)-\Tr_{K/\mathbb{Q}}(\zeta_p^{k+1})).
+      \]
+      Note that when $k\in p\mathbb{Z}$, we have
+      \[
+        \Tr_{K/\mathbb{Q}}(\zeta_p^k)=\Tr_{K/\mathbb{Q}}(1)=p-1,
+      \]
+      while when $k\in\mathbb{Z}\setminus p\mathbb{Z}$, we have
+      \[
+        \Tr_{K/\mathbb{Q}}(\zeta_p^k)
+        =\sum_{j=1}^{p-1}(\zeta_p^k)^j
+        =\sum_{j=1}^{p-1}\zeta_p^j
+        =-1,
+      \]
+      where the last equality follows by one of Vieta's formulas. Putting
+      everything together, we get that
+      \[
+        \Tr_{K/\mathbb{Q}}(x(1-\zeta_p))
+        =a_0((p-1)-(-1))+\sum_{k=1}^{p-2}a_k((-1)-(-1))
+        =pa_0,
+      \]
+      as desired. By the previous part we know
+      $pa_0=\Tr_{K/\mathbb{Q}}(x(1-\zeta_p))\in p\mathbb{Z}$, so we can write
+      $pa_0=pm$ for some $m\in\mathbb{Z}$. It follows $a_0=m\in\mathbb{Z}$, as
+      desired.
+
+      Thus we have shown that given $x\in\mathcal{O}_K$, when written in terms
+      of the basis $\{1,\zeta_p,\ldots,\zeta_p^{p-2}\}$, the coefficient of the
+      $1$ term is an integer. Repeating the argument on
+      \[
+        (x-a_0)\zeta_p^{p-1}
+        =(x-a_0)\zeta_p^{-1}
+        =a_1+a_2\zeta_p+\cdots+a_{p-2}\zeta_p^{p-3}\in\mathcal{O}_K
+      \]
+      yields that $a_1\in\mathbb{Z}$ as well. Continuing inductively in this
+      manner yields that $a_0,\ldots,a_{p-2}\in\mathbb{Z}$, so that
+      $x\in\mathbb{Z}[\zeta_p]$. Thus we've shown
+      $\mathcal{O}_K\subseteq\mathbb{Z}[\zeta_p]$, and clearly
+      $\mathbb{Z}[\zeta_p]\subseteq\mathcal{O}_K$, so it follows
+      $\mathbb{Z}[\zeta_p]=\mathcal{O}_K$.
+    \end{solution}
+  \end{enumerate}
+
+  \pagebreak
+  \item Let $K$ be the quadratic field $\mathbb{Q}(\sqrt{-6})$ with ring of
+  integers $\mathcal{O}_K=\mathbb{Z}[\sqrt{-6}]$, and let $L:=K(\sqrt{-3})$ be
+  a quadratic extension.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item Let $\zeta_3=\frac{-1+\sqrt{-3}}{2}$. Prove if $\mathcal{O}_L$ is a
+    free $\mathcal{O}_K$-module, then $\{1,\zeta_3\}$ is an
+    $\mathcal{O}_K$-basis of $\mathcal{O}_L$.
+    \begin{proof}
+      First, we claim that $\mathcal{O}_L$ is a rank $2$
+      $\mathcal{O}_K$-module. To see this, note:
+      \begin{itemize}
+        \item The field of fractions of $\mathcal{O}_K$ is $K$ by Corollary 2.7.
+        \item $\mathcal{O}_K$ is integrally closed by Corollary 2.16.
+        \item $L/K$ is a separable extension of degree $2$: It suffices to show
+        that $x^2+3$ is the minimal polynomial of $\sqrt{-3}$ over $K$. It
+        further suffices to show $x^2+3$ is irreducible over $K$. Suppose for
+        the sake of a contradiction that $x^2+3$ was reducible, so that
+        $\sqrt{-3}\in K$. Then there exists $a,b\in\mathbb{Q}$ such that $a+b
+        \sqrt{-6}=\sqrt{-3}$. Squaring both sides yields
+        \[
+          a^2-6b^2+2ab \sqrt{-6}=-3
+          \implies \left(\frac{a^2-6b^2+3}{-2ab}\right)^2=-6,
+        \]
+        but $(a^2-6b^2+3)/(-2ab)$ is a rational number, so its square cannot be
+        negative --- we reach a contradiction.
+        \item $\mathcal{O}_L$ is the integral closure of $\mathcal{O}_K$ in $L$
+        (one inclusion is obvious, the other is given by Proposition 2.15).
+      \end{itemize}
+      Thus we may apply Proposition 2.29 to get that as a
+      $\mathcal{O}_K$-module, $\mathcal{O}_L$ has rank $2$. Now, suppose
+      $\mathcal{O}_L$ is free as an $\mathcal{O}_K$-module, say
+      $\{\beta_1,\beta_2\}$ is an $\mathcal{O}_K$-basis for
+      $\mathcal{O}_L$. Let $a_{11},a_{12},a_{21},a_{22}\in\mathcal{O}_K$ such that
+      \[
+        \begin{bmatrix}
+          1 \\
+          \zeta_3
+        \end{bmatrix}
+        =
+        \begin{bmatrix}
+          a_{11} & a_{12} \\
+          a_{21} & a_{22}
+        \end{bmatrix}\begin{bmatrix}
+          \beta_1 \\
+          \beta_2
+        \end{bmatrix}.
+      \]
+      In order to show that $\{1,\zeta_3\}$ is an $\mathcal{O}_K$-basis for
+      $\mathcal{O}_L$, it suffices to show that the matrix $(a_{ij})_{1\leq
+      i,j\leq 2}$ is invertible in $\mathcal{O}_K$.
+
+      Note clearly $L=K(\zeta_3)$ and $\zeta_3$ has minimal polynomial
+      $x^2+x+1$ with roots $\zeta_3$ and $\zeta_3^2=\frac{-1-\sqrt{-3}}{2}$,
+      which clearly is also in $K$. Hence $L$ is the splitting field of
+      $x^2+x+1$ over $K$, so it follows $L/K$ is Galois. Note there exists
+      $\sigma\in\Gal(L/K)$ sending $\zeta_3\mapsto\zeta_3^2$, which is its own
+      inverse. Since $|\Gal(L/K)|\leq[L:K]=2$, it follows that
+      $\Gal(L/K)=\{1,\sigma\}$. Then since $\sigma|_K=\id_K$, it follows that
+      \[
+        \begin{bmatrix}
+          1 \\
+          \zeta_3^2
+        \end{bmatrix}
+        =
+        \begin{bmatrix}
+          a_{11} & a_{12} \\
+          a_{21} & a_{22}
+        \end{bmatrix}
+        \begin{bmatrix}
+          \sigma(\beta_1) \\
+          \sigma(\beta_2)
+        \end{bmatrix}.
+      \]
+      Thus
+      \[
+        \begin{bmatrix}
+          a_{11} & a_{12} \\
+          a_{21} & a_{22}
+        \end{bmatrix}
+        \begin{bmatrix}
+          \beta_1 & \sigma(\beta_1) \\
+          \beta_2 & \sigma(\beta_2)
+        \end{bmatrix}
+        =
+        \begin{bmatrix}
+          1 & 1 \\
+          \zeta_3 & \zeta_3^2
+        \end{bmatrix}.
+      \]
+      Taking determinants of both sides yields
+      \[
+        (a_{11}a_{22}-a_{12}a_{21})(\beta_1\sigma(\beta_1)-\beta_2\sigma(\beta_2))
+        =\zeta_3^2-\zeta_3
+        =-\sqrt{-3}.
+      \]
+      Define
+      \[
+        x:=a_{11}a_{22}-a_{12}a_{21}
+        \qquad\text{and}\qquad
+        y:=(\beta_1\sigma(\beta_1)-\beta_2\sigma(\beta_2))^2.
+      \]
+      Clearly $x$ belongs to $\mathcal{O}_K$ since the $a_{ij}$'s do. Moreover,
+      by Corollary 2.21 applied with $A=\mathcal{O}_K$ and
+      $\beta=\beta_1,\beta_2$, we have that
+      $\Nm_{L/K}(\beta_1),\Nm_{L/K}(\beta_2)\in\mathcal{O}_K$, so that
+      \[
+        y=(\Nm_{L/K}(\beta_1)-\Nm_{L/K}(\beta_2))^2\in\mathcal{O}_K.
+      \]
+      Thus by Corollary 2.21 applied again --- this time with $A=\mathbb{Z}$,
+      $K=\mathbb{Q}$, $L=K$, and $\beta=x,y$ --- we get that
+      $n:=\Nm_{K/\mathbb{Q}}(x)$ and $m:=\Nm_{K/\mathbb{Q}}(y)$ are integers
+      satisfying.
+      \[
+        n^2m
+        =\Nm_{K/\mathbb{Q}}(x^2y)
+        =\Nm_{K/\mathbb{Q}}(-3)
+        =(-3)^2
+        =9.
+      \]
+      Thus, since $n$ divides $9$ and clearly $n\neq 9$, we must have
+      $n\in\{\pm 1,\pm 3\}$. Note that since
+      $x\in\mathcal{O}_K=\mathbb{Z}[\sqrt{-6}]$, we can write $x=a+b \sqrt{-6}$
+      for some $a,b\in\mathbb{Z}$. Then
+      \[
+        =n
+        =\Nm_{K/\mathbb{Q}}(x)
+        =(a+b \sqrt{-6})(a-b \sqrt{-6})
+        =a^2+6b^2\in\{\pm 1,\pm 3\}.
+      \]
+      Clearly this is only possible if $b=0$, and $\pm 3$ is not a square, so
+      we must have that $x=a=\pm 1$. Thus $x$ is a unit in $\mathcal{O}_K$, and
+      $x$ is the determinant of the matrix
+      \[
+        \begin{bmatrix}
+          a_{11} & a_{12} \\
+          a_{21} & a_{22}
+        \end{bmatrix},
+      \]
+      so the desired result follows.
+    \end{proof}
+    \item Prove that $\sqrt{2}\in\mathcal{O}_L$ and $\sqrt{2}$ cannot be
+    written as $a+b\zeta_3$ for $a,b\in\mathcal{O}_K$.
+    \begin{proof}
+      $\sqrt{2}=\sqrt{-6}/\sqrt{-3}$.
+
+      Suppose there existed $a,b\in\mathcal{O}_K$ such that
+      $a+b\zeta_3=\sqrt{2}$. Then there exist integers $a_1,a_2,b_1,b_2$ such
+      that $a=a_1+a_2\sqrt{-6}$ and $b=b_1+b_2\sqrt{-6}$, so that
+      \begin{align*}
+        \frac{1}{3}\sqrt{18}=\sqrt{2}
+        &=a+b\zeta_3 \\
+        &=a_1+a_2\sqrt{-6}+(b_1+b_2\sqrt{-6})\frac{-1+\sqrt{-3}}{2} \\
+        &=\left(a_1-\frac{b_1}{2}\right)+\frac{b_1}{2}\sqrt{-3}+\left(a_2-\frac{b_2}{2}\right)\sqrt{-6}+\frac{b_2}{2}\sqrt{18}.
+      \end{align*}
+      Now, note that in part (2) we proved that $x^2-3$ is the minimal
+      polynomial of $\sqrt{-3}\in L$ over $K$, so it follows that
+      $\{1,\sqrt{-3}\}$ is a $K$-basis for $L$. Since $\{1,\sqrt{-6}\}$ is a
+      $\mathbb{Q}$-basis for $K$, it follows that
+      $\{1,\sqrt{-3},\sqrt{-6},\sqrt{18}\}$ is a $\mathbb{Q}$-basis of
+      $L$. Thus the above equation yields
+      \[
+        a_1-\frac{b_1}{2}=0,
+        \qquad 
+        \frac{b_1}{2}=0,
+        \qquad
+        a_2-\frac{b_2}{2}=0,
+        \quad\text{and}\quad
+        \frac{b_2}{2}=\frac{1}{3}.
+      \]
+      Putting this together, we get that $a_1=b_1=0$, $a_2=\frac{1}{3}$, and
+      $b_2=\frac{2}{3}$, a contradiction of the fact that
+      $a_2,b_2\in\mathbb{Z}$.
+    \end{proof}
+    \item Prove that $\mathcal{O}_L$ is not a free $\mathcal{O}_K$-module.
+    \begin{proof}
+      Note that $\sqrt{2}\in\mathcal{O}_L$, as it is a root of the monic,
+      integral polynomial $x^2-2$. By part (2),
+      $\sqrt{2}\notin\mathcal{O}_K[\zeta_3]$, so we know
+      $\mathcal{O}_L\neq\mathcal{O}_K[\zeta_3]$. Thus by part (1),
+      $\mathcal{O}_L$ cannot be a free $\mathcal{O}_K$-module.
+    \end{proof}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

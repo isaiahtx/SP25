@@ -1,0 +1,623 @@
+\documentclass[openany, amssymb]{amsart}
+\usepackage{mathrsfs,comment}
+\usepackage[margin=1.3333333333in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage[all,arc,2cell]{xy}
+\usepackage{enumerate}
+
+%%%% ADDED
+
+\usepackage{thmtools}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{todonotes}
+\usepackage{tikz-3dplot}
+\usepackage{quiver}
+\usepackage{eucal}[mathcal]
+\usepackage{enumitem}
+\usepackage{subfiles}
+%\usepackage{parskip}
+
+%%%
+
+%%% hyperref stuff is taken from AGT style file
+\usepackage{hyperref}  
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+  
+%\let\fullref\autoref
+%%
+%%  \autoref is very crude.  It uses counters to distinguish environments
+%%  so that if say {lemma} uses the {theorem} counter, then autrorefs
+%%  which should come out Lemma X.Y in fact come out Theorem X.Y.  To
+%%  correct this give each its own counter eg:
+%%                 \newtheorem{theorem}{Theorem}[section]
+%%                 \newtheorem{lemma}{Lemma}[section]
+%%  and then equate the counters by commands like:
+%%                 \makeatletter
+%%                   \let\c@lemma\c@theorem
+%%                  \makeatother
+%%
+%%  To work correctly the environment name must have a corrresponding 
+%%  \XXXautorefname defined.  The following command does the job:
+%%
+%\def\makeautorefname#1#2{\expandafter\def\csname#1autorefname\endcsname{#2}}
+%%
+%%  Some standard autorefnames.  If the environment name for an autoref 
+%%  you need is not listed below, add a similar line to your TeX file:
+%%  
+%%\makeautorefname{equation}{Equation}%
+%\def\equationautorefname~#1\null{(#1)\null}
+%\makeautorefname{footnote}{footnote}%
+%\makeautorefname{item}{item}%
+%\makeautorefname{figure}{Figure}%
+%\makeautorefname{table}{Table}%
+%\makeautorefname{part}{Part}%
+%\makeautorefname{appendix}{Appendix}%
+%\makeautorefname{chapter}{Chapter}%
+%\makeautorefname{section}{Section}%
+%\makeautorefname{subsection}{Section}%
+%\makeautorefname{subsubsection}{Section}%
+%\makeautorefname{theorem}{Theorem}%
+%\makeautorefname{thm}{Theorem}%
+%\makeautorefname{cor}{Corollary}%
+%\makeautorefname{lem}{Lemma}%
+%\makeautorefname{prop}{Proposition}%
+%\makeautorefname{pro}{Property}
+%\makeautorefname{conj}{Conjecture}%
+%\makeautorefname{defn}{Definition}%
+%\makeautorefname{notn}{Notation}
+%\makeautorefname{notns}{Notations}
+%\makeautorefname{rem}{Remark}%
+%\makeautorefname{quest}{Question}%
+%\makeautorefname{exmp}{Example}%
+%\makeautorefname{ax}{Axiom}%
+%\makeautorefname{claim}{Claim}%
+%\makeautorefname{ass}{Assumption}%
+%\makeautorefname{asss}{Assumptions}%
+%\makeautorefname{con}{Construction}%
+%\makeautorefname{prob}{Problem}%
+%\makeautorefname{warn}{Warning}%
+%\makeautorefname{obs}{Observation}%
+%\makeautorefname{conv}{Convention}%
+%
+%
+%%
+%%                  *** End of hyperref stuff ***
+%
+%%theoremstyle{plain} --- default
+%\newtheorem{thm}{Theorem}[section]
+%\newtheorem{cor}{Corollary}[section]
+%\newtheorem{prop}{Proposition}[section]
+%\newtheorem{lem}{Lemma}[section]
+%\newtheorem{prob}{Problem}[section]
+%\newtheorem{conj}{Conjecture}[section]
+%%\newtheorem{ass}{Assumption}[section]
+%%\newtheorem{asses}{Assumptions}[section]
+%
+%\theoremstyle{definition}
+%\newtheorem{defn}{Definition}[section]
+%\newtheorem{ass}{Assumption}[section]
+%\newtheorem{asss}{Assumptions}[section]
+%\newtheorem{ax}{Axiom}[section]
+%\newtheorem{con}{Construction}[section]
+%\newtheorem{exmp}{Example}[section]
+%\newtheorem{notn}{Notation}[section]
+%\newtheorem{notns}{Notations}[section]
+%\newtheorem{pro}{Property}[section]
+%\newtheorem{quest}{Question}[section]
+%\newtheorem{rem}{Remark}[section]
+%\newtheorem{warn}{Warning}[section]
+%\newtheorem{sch}{Scholium}[section]
+%\newtheorem{obs}{Observation}[section]
+%\newtheorem{conv}{Convention}[section]
+%
+%%%%% hack to get fullref working correctly
+%\makeatletter
+%\let\c@obs=\c@thm
+%\let\c@cor=\c@thm
+%\let\c@prop=\c@thm
+%\let\c@lem=\c@thm
+%\let\c@prob=\c@thm
+%\let\c@con=\c@thm
+%\let\c@conj=\c@thm
+%\let\c@defn=\c@thm
+%\let\c@notn=\c@thm
+%\let\c@notns=\c@thm
+%\let\c@exmp=\c@thm
+%\let\c@ax=\c@thm
+%\let\c@pro=\c@thm
+%\let\c@ass=\c@thm
+%\let\c@warn=\c@thm
+%\let\c@rem=\c@thm
+%\let\c@sch=\c@thm
+%\let\c@equation\c@thm
+%\numberwithin{equation}{section}
+%\makeatother
+
+%% theorems in usual style --- italicised text, bold header
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thm*}{Theorem}
+\newcommand{\mf}{\mathfrak}
+
+%% theorems in `definition' style --- regular text, bold header
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{discussion}[theorem]{Discussion}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+\usepackage[nameinlink]{cleveref}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\sk}{sk}
+%\DeclareMathOperator{\Pr}{Pr}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Zero}{Zero}
+\DeclareMathOperator*{\ord}{ord}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator{\length}{length}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{{\mathcal{T}\mathrm{op}}}
+\newcommand{\Cat}{{\mathcal{C}\mathrm{at}}}
+\newcommand{\Set}{{\mathcal{S}\mathrm{et}}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\DeclareMathOperator{\Log}{Log}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\scA}{\mathscr A}
+\newcommand{\scB}{\mathscr B}
+\newcommand{\scC}{\mathscr C}
+\newcommand{\scD}{\mathscr D}
+\newcommand{\scE}{\mathscr E}
+\newcommand{\scF}{\mathscr F}
+\newcommand{\scG}{\mathscr G}
+\newcommand{\scH}{\mathscr H}
+\newcommand{\scI}{\mathscr I}
+\newcommand{\scJ}{\mathscr J}
+\newcommand{\scK}{\mathscr K}
+\newcommand{\scL}{\mathscr L}
+\newcommand{\scM}{\mathscr M}
+\newcommand{\scN}{\mathscr N}
+\newcommand{\scO}{\mathscr O}
+\newcommand{\scP}{\mathscr P}
+\newcommand{\scQ}{\mathscr Q}
+\newcommand{\scR}{\mathscr R}
+\newcommand{\scS}{\mathscr S}
+\newcommand{\scT}{\mathscr T}
+\newcommand{\scU}{\mathscr U}
+\newcommand{\scV}{\mathscr V}
+\newcommand{\scW}{\mathscr W}
+\newcommand{\scX}{\mathscr X}
+\newcommand{\scY}{\mathscr Y}
+\newcommand{\scZ}{\mathscr Z}
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\dz}{\,\mathrm dz}
+\newcommand{\dw}{\,\mathrm dw}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Har}{Har}
+\DeclareMathOperator{\Subhar}{Subhar}
+\DeclareMathOperator{\Suphar}{Suphar}
+\DeclareMathOperator{\Hol}{Hol}
+
+%\bibliographystyle{plain}
+
+%--------Meta Data: Fill in your info------
+\title{MATH 527 Lecture 5}
+\date{Monday January 31, 2024}
+
+\author{Isaiah Dailey}
+
+\begin{document}
+
+\maketitle
+
+Recall from last time that an $\infty$-category is a simplicial set
+$\mathcal{C}$ such that
+\[
+  \Hom_{\Set_\Delta}(\Delta^n,C)\to\Hom_{\Set_\Delta}(\Lambda^n_k,C)
+\]
+is surjective for all inner horns $\Lambda^n_k$ (so $0<k<n$). Moreover, we
+showed that if these maps are all bijective, rather than just surjective, then
+$\mathcal{C}$ is (isomorphic to) the nerve of some category.
+
+\begin{definition}
+  Let $\mathrm{Op}:\Delta\to\Delta$ denote the functor which is the identity on
+  objects, and sends morphisms $\alpha:[n]\to[m]$ to the operator
+  $\mathrm{Op}(\alpha):[n]\to[m]$ defined by
+  \[
+    \mathrm{Op}(\alpha)(k)=m-\alpha(n-k).
+  \]
+  One can show that $\mathrm{Op}$ is an isomorphism of $\Delta$, in fact, it is
+  its own inverse.
+\end{definition}
+
+\begin{definition}
+  Given a simplicial set $X:\Delta^\op\to\Set$, the \emph{opposite} of $X$ is the simplicial set $X^\op$ defined to be the composition
+  \[
+    X^\op:\Delta^\op 
+    \xrightarrow{\mathrm{Op}}\Delta^\op
+    \xrightarrow{X}\Set.
+  \]
+\end{definition}
+
+\begin{exercise}
+  Prove that:
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+    \item $(\Delta^n)^\op=\Delta^n$;
+    \item $(\Lambda^n_k)^\op=\Lambda^n_{n-k}$;
+    \item $N(\mathcal{C})^\op\cong N(\mathcal{C}^\op)$.
+  \end{enumerate}
+\end{exercise}
+
+\section{The homotopy category of a simplicial set}
+
+\begin{definition}
+  Given a simplicial set $X$, its \emph{homotopy category} is a category $hX$,
+  equipped with a map $\gamma:X\to N(hX)$ satisfying the following universal
+  property: Given a category $\mathcal{D}$ and a simplicial map $f:X\to
+  N(\mathcal{D})$, there exists a \textbf{unique} factorization of $f$ as
+  $\overline{f}\circ\gamma$ for some simplicial map $\overline{f}:N(hX)\to
+  N(\mathcal{D})$.
+  \[\begin{tikzcd}
+    X & {N(hX)} \\
+    {N(\mathcal D)}
+    \arrow["\gamma", from=1-1, to=1-2]
+    \arrow["f"', from=1-1, to=2-1]
+    \arrow["{\exists!\overline f}"', dashed, from=2-1, to=1-2]
+  \end{tikzcd}\]
+\end{definition}
+
+\begin{proposition}
+  Given a simplicial set $X$, its homotopy category $hX$ always exists and is
+  defined up to unique isomorphism. Moreover, there functor
+  $h:\Set_\Delta\to\Cat$ sending $X\mapsto hX$ is left adjoint to the nerve
+  functor $N:\Cat\to\Set_\Delta$.
+\end{proposition}
+
+Unravelling the data of the adjunction, for every simplicial set $X$ and
+category $\mathcal{C}$, we have bijections
+\[
+  \Hom_\Cat(hX,\mathcal{C})\xrightarrow{\sim}\Hom_{\Set_\Delta}(X,N(\mathcal{C}))
+\]
+sending a functor $F:hX\to\mathcal{C}$ to the composition $N(F)\circ\gamma$.
+
+\begin{notation}
+  Given a monoid $M$, write $BM$ for the category with a single object, single
+  homset $M$, and composition given by multiplication.
+\end{notation}
+
+\begin{example}
+  Let $X=\Delta^1/\partial\Delta^1$. This is the ``simplicial circle''; it has
+  only two nondegenerate cells --- one in dimension $0$ and another in
+  dimension $1$.
+
+  A simplicial map $X\to N(\mathcal{C})$ is the data of an endomorphism in
+  $\mathcal{C}$, i.e., a morphism $f:d\to d$. Then one can check that
+  $hX=N(B\mathbb{N})$ (where here the monoid operation on
+  $\mathbb{N}=\{0,1,2,\ldots\}$ is given by addition).
+\end{example}
+
+We have characterized the homotopy category of a simplicial set and asserted
+they exist; now we would like to give an explicit construction of the homotopy
+category of an $\infty$-category. First, we give some notation.
+
+\section{$\infty$-categories are $\infty$-categories}
+
+In what follows, let $\mathcal{C}$ be an $\infty$-category. We refer to
+elements of $\mathcal{C}_0$ as \emph{objects} of $\mathcal{C}$, and elements of
+$\mathcal{C}_1$ as ($1$-)\emph{morphisms} of $\mathcal{C}$. Given
+$f\in\mathcal{C}_1$, we write $f:x\to y$ to mean $f\langle
+0\rangle=x\in\mathcal{C}_0$ and $f\langle 1\rangle=y\in\mathcal{C}_0$.
+
+\begin{definition}
+  Define an equivalence relation on $\mathcal{C}_1$ as follows: Given
+  $f,g\in\mathcal{C}_1$, we say $f$ is \emph{homotopy equivalent} to $g$, and
+  write $f\sim g$, if $f,g:x\to y$ and there exists some $\sigma\in C_2$ such
+  that $\sigma\langle 0,1\rangle=f,$, $\sigma\langle 0,2\rangle =g$, and
+  $\sigma\langle 1,2\rangle=\id_y$.
+\end{definition}
+
+\begin{example}
+  Given $f,g\in N(\mathcal{C})_1$, $f\sim g$ if and only if $f=g$.
+\end{example}
+
+\begin{example}
+  In the $\infty$-category $\Sing(T)$, morphisms are paths in $T$, and they are
+  homotopy equivalent if and only if they are path-homotopic as paths.
+\end{example}
+
+\begin{example}\phantom a
+  \begin{itemize}
+    \item Given $f\in\mathcal{C}_1$, the $2$-simplex $f\langle 0,1,1\rangle$
+    witnesses $f\sim f$.
+    \item Given $f\sim g$ and $f\sim h$, we have a diagram of the following form:
+    \[\begin{tikzcd}
+      &&& y \\
+      x && y \\
+      &&& y
+      \arrow["{\id_y}"{description}, curve={height=6pt}, from=1-4, to=2-3]
+      \arrow["{\id_y}", curve={height=-6pt}, from=1-4, to=3-4]
+      \arrow["g", curve={height=-12pt}, from=2-1, to=1-4]
+      \arrow["f", from=2-1, to=2-3]
+      \arrow["h"', curve={height=12pt}, from=2-1, to=3-4]
+      \arrow["{\id_y}"{description}, curve={height=6pt}, from=2-3, to=3-4]
+    \end{tikzcd}\]
+    The left two regions can be filled in with a $2$-simplex since $f\sim g$
+    and $f\sim h$; the right $2$-simplex is $y\langle 0,0,0,\rangle$.
+    \item \color{red} Symmetry TODO
+  \end{itemize}
+\end{example}
+
+\begin{notation}
+  Given $f\in\mathcal{C}_1$, we write $[f]$ to denote the homotopy equivalence
+  class of $f$.
+\end{notation}
+
+\begin{definition}
+  Given $f:x\to y$, $g:y\to z$, and $h:x\to z$ in $\mathcal{C}_1$, we say $h$ is \textbf{a} \emph{composite} of $(f,g)$ if there exists $\sigma\in \mathcal{C}_2$ such that $\sigma\langle 0,1\rangle =f$, $\sigma\langle 1,2\rangle=g$, and $\sigma\langle 0,2\rangle =h$:
+  \[\begin{tikzcd}[sep=tiny]
+    && y \\
+    \\
+    x &&&& z
+    \arrow["g", curve={height=-6pt}, from=1-3, to=3-5]
+    \arrow["f", curve={height=-6pt}, from=3-1, to=1-3]
+    \arrow["h"', curve={height=6pt}, from=3-1, to=3-5]
+  \end{tikzcd}\]
+\end{definition}
+
+\begin{proposition}
+  Compositions exist: Given $f:x\to y$ and $g:y\to z$ in $\mathcal{C}_1$, they
+  can be encoded as the data of a simplicial map
+  $\Lambda^2_1\to\mathcal{C}$. Then any extension of this map to a simplicial
+  map $\sigma:\Delta^2\to\mathcal{C}$ yields a composition (namely,
+  $\sigma\langle 0,2\rangle$ is a composition of $f$ and $g$).
+\end{proposition}
+
+\begin{remark}
+  Let $f,f':x\to y$, $g,g':y\to z$, $u:z\to w$, and $h,h':x\to z$ in $\mathcal{C}_1$.
+  \begin{itemize}
+    \item $f$ is a composite of $x \xrightarrow{\id_x}x \xrightarrow{f}y$;
+    \item $f$ is a composite of $x \xrightarrow{f}y \xrightarrow{\id_y}y$;
+    \item If $h$ is a composite of $(f,g)$, $h'$ is a composite of $(f,g')$,
+    and $g\sim g'$, then $h\sim h'$:
+    \[\begin{tikzcd}
+      &&& z \\
+      x && y \\
+      &&& z
+      \arrow["{\id_z}", curve={height=-6pt}, from=1-4, to=3-4]
+      \arrow["h", curve={height=-12pt}, from=2-1, to=1-4]
+      \arrow["f", from=2-1, to=2-3]
+      \arrow["{h'}"', curve={height=12pt}, from=2-1, to=3-4]
+      \arrow["g"{description}, curve={height=-6pt}, from=2-3, to=1-4]
+      \arrow["{g'}"{description}, curve={height=6pt}, from=2-3, to=3-4]
+    \end{tikzcd}\]
+    \item If $h$ is a composite of $(f,g)$, $h'$ is a composite of $(f',g)$,
+    and $f\sim f'$, then $h\sim h'$.
+    \item If $h$ is a composite of $(f,g)$ and $h\sim h'$, then $h'$ is also
+    a composite of $(f,g)$.
+    \item By the above bullet points, composition is well-defined as a map on
+    homotopy classes of morphisms in $\mathcal{C}$. Moreover, this operation is
+    associatve: $[u]\circ([g]\circ[f])=([u]\circ[g])\circ[f]$.
+  \end{itemize}
+\end{remark}
+
+\begin{definition}
+  Given an $\infty$-category $\mathcal{C}$, define a category $h\mathcal{C}$
+  whose objects are elements of $\mathcal{C}_0$, whose morphisms are homotopy
+  classes of morphisms in $\mathcal{C}_1$, and whose composition rule is that
+  constructed above.
+\end{definition}
+
+\begin{proposition}
+  $h\mathcal{C}$ is ``the'' homotopy category of $\mathcal{C}$.
+\end{proposition}
+
+\begin{example}
+  Given a category $\mathcal{C}$, $hN(\mathcal{C})=\mathcal{C}$.
+\end{example}
+
+\begin{example}
+  The category $h(\Sing(T))$ is also called the \emph{fundamental groupoid} of
+  $T$, and is denoted $\Pi_1(T)$. Its objects are points in $T$, and morphisms
+  $x\to y$ are path homotopy classes of paths $x\rightsquigarrow y$.
+\end{example}
+
+\begin{definition}
+  A morphism $f\in\mathcal{C}_1$ is an \emph{isomorphism} if $[f]$ is an
+  isomorphism in $h(\mathcal{C})$, i.e., if there exists $g:y\to x$ such that
+  $\id_y$ is a composition of $f\circ g$ and $\id_x$ is a composition of
+  $g\circ f$.
+\end{definition}
+
+\begin{definition}
+  An $\infty$-category $\mathcal{C}$ is said to be an \emph{$\infty$-groupoid}
+  if every morphism in $\mathcal{C}$ is an isomorphism.
+\end{definition}
+
+\begin{exercise}
+  Every Kan complex is an $\infty$-groupoid.
+\end{exercise}
+
+\begin{definition}
+  Given an $\infty$-category $\mathcal{C}$, let
+  $\mathcal{C}^{\simeq}\subseteq\mathcal{C}$ be the subcomplex of $\mathcal{C}$
+  defined as follows: An $n$-simplex $\sigma\in\mathcal{C}_n$ belongs to
+  $(\mathcal{C}^\simeq)_n$ if every edge of $\sigma$ is an iso, i.e., if
+  $\sigma\langle i,j\rangle$ is an isomorphism for all $0\leq i\leq j\leq
+  n$. We call $\mathcal{C}^{\simeq}$ the \emph{core} of $\mathcal{C}$.
+\end{definition}
+
+\begin{exercise}
+  $\mathcal{C}^\simeq$ is an $\infty$-groupoid.
+\end{exercise}
+
+\end{document}

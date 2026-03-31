@@ -1,0 +1,555 @@
+\documentclass[openany, amssymb]{amsart}
+\usepackage{mathrsfs,comment}
+\usepackage[margin=1.3333333333in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage[all,arc,2cell]{xy}
+\usepackage{enumerate}
+
+%%%% ADDED
+
+\usepackage{thmtools}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{todonotes}
+\usepackage{tikz-3dplot}
+\usepackage{quiver}
+\usepackage{eucal}[mathcal]
+\usepackage{enumitem}
+\usepackage{subfiles}
+%\usepackage{parskip}
+
+%%%
+
+%%% hyperref stuff is taken from AGT style file
+\usepackage{hyperref}  
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+  
+%\let\fullref\autoref
+%%
+%%  \autoref is very crude.  It uses counters to distinguish environments
+%%  so that if say {lemma} uses the {theorem} counter, then autrorefs
+%%  which should come out Lemma X.Y in fact come out Theorem X.Y.  To
+%%  correct this give each its own counter eg:
+%%                 \newtheorem{theorem}{Theorem}[section]
+%%                 \newtheorem{lemma}{Lemma}[section]
+%%  and then equate the counters by commands like:
+%%                 \makeatletter
+%%                   \let\c@lemma\c@theorem
+%%                  \makeatother
+%%
+%%  To work correctly the environment name must have a corrresponding 
+%%  \XXXautorefname defined.  The following command does the job:
+%%
+%\def\makeautorefname#1#2{\expandafter\def\csname#1autorefname\endcsname{#2}}
+%%
+%%  Some standard autorefnames.  If the environment name for an autoref 
+%%  you need is not listed below, add a similar line to your TeX file:
+%%  
+%%\makeautorefname{equation}{Equation}%
+%\def\equationautorefname~#1\null{(#1)\null}
+%\makeautorefname{footnote}{footnote}%
+%\makeautorefname{item}{item}%
+%\makeautorefname{figure}{Figure}%
+%\makeautorefname{table}{Table}%
+%\makeautorefname{part}{Part}%
+%\makeautorefname{appendix}{Appendix}%
+%\makeautorefname{chapter}{Chapter}%
+%\makeautorefname{section}{Section}%
+%\makeautorefname{subsection}{Section}%
+%\makeautorefname{subsubsection}{Section}%
+%\makeautorefname{theorem}{Theorem}%
+%\makeautorefname{thm}{Theorem}%
+%\makeautorefname{cor}{Corollary}%
+%\makeautorefname{lem}{Lemma}%
+%\makeautorefname{prop}{Proposition}%
+%\makeautorefname{pro}{Property}
+%\makeautorefname{conj}{Conjecture}%
+%\makeautorefname{defn}{Definition}%
+%\makeautorefname{notn}{Notation}
+%\makeautorefname{notns}{Notations}
+%\makeautorefname{rem}{Remark}%
+%\makeautorefname{quest}{Question}%
+%\makeautorefname{exmp}{Example}%
+%\makeautorefname{ax}{Axiom}%
+%\makeautorefname{claim}{Claim}%
+%\makeautorefname{ass}{Assumption}%
+%\makeautorefname{asss}{Assumptions}%
+%\makeautorefname{con}{Construction}%
+%\makeautorefname{prob}{Problem}%
+%\makeautorefname{warn}{Warning}%
+%\makeautorefname{obs}{Observation}%
+%\makeautorefname{conv}{Convention}%
+%
+%
+%%
+%%                  *** End of hyperref stuff ***
+%
+%%theoremstyle{plain} --- default
+%\newtheorem{thm}{Theorem}[section]
+%\newtheorem{cor}{Corollary}[section]
+%\newtheorem{prop}{Proposition}[section]
+%\newtheorem{lem}{Lemma}[section]
+%\newtheorem{prob}{Problem}[section]
+%\newtheorem{conj}{Conjecture}[section]
+%%\newtheorem{ass}{Assumption}[section]
+%%\newtheorem{asses}{Assumptions}[section]
+%
+%\theoremstyle{definition}
+%\newtheorem{defn}{Definition}[section]
+%\newtheorem{ass}{Assumption}[section]
+%\newtheorem{asss}{Assumptions}[section]
+%\newtheorem{ax}{Axiom}[section]
+%\newtheorem{con}{Construction}[section]
+%\newtheorem{exmp}{Example}[section]
+%\newtheorem{notn}{Notation}[section]
+%\newtheorem{notns}{Notations}[section]
+%\newtheorem{pro}{Property}[section]
+%\newtheorem{quest}{Question}[section]
+%\newtheorem{rem}{Remark}[section]
+%\newtheorem{warn}{Warning}[section]
+%\newtheorem{sch}{Scholium}[section]
+%\newtheorem{obs}{Observation}[section]
+%\newtheorem{conv}{Convention}[section]
+%
+%%%%% hack to get fullref working correctly
+%\makeatletter
+%\let\c@obs=\c@thm
+%\let\c@cor=\c@thm
+%\let\c@prop=\c@thm
+%\let\c@lem=\c@thm
+%\let\c@prob=\c@thm
+%\let\c@con=\c@thm
+%\let\c@conj=\c@thm
+%\let\c@defn=\c@thm
+%\let\c@notn=\c@thm
+%\let\c@notns=\c@thm
+%\let\c@exmp=\c@thm
+%\let\c@ax=\c@thm
+%\let\c@pro=\c@thm
+%\let\c@ass=\c@thm
+%\let\c@warn=\c@thm
+%\let\c@rem=\c@thm
+%\let\c@sch=\c@thm
+%\let\c@equation\c@thm
+%\numberwithin{equation}{section}
+%\makeatother
+
+%% theorems in usual style --- italicised text, bold header
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thm*}{Theorem}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\git}{\mathbin{
+  \mathchoice{/\mkern-6mu/}% \displaystyle
+    {/\mkern-6mu/}% \textstyle
+    {/\mkern-5mu/}% \scriptstyle
+    {/\mkern-5mu/}}}% \scriptscriptstyle
+
+%% theorems in `definition' style --- regular text, bold header
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{discussion}[theorem]{Discussion}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+\usepackage[nameinlink]{cleveref}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\sk}{sk}
+\DeclareMathOperator{\Ob}{Ob}
+%\DeclareMathOperator{\Pr}{Pr}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Zero}{Zero}
+\DeclareMathOperator*{\ord}{ord}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator{\length}{length}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{{\mathcal{T}\mathrm{op}}}
+\newcommand{\Cat}{{\mathcal{C}\mathrm{at}}}
+\newcommand{\qCat}{{\mathrm{q}\mathcal{C}\mathrm{at}}}
+\newcommand{\Set}{{\mathcal{S}\mathrm{et}}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\DeclareMathOperator{\Log}{Log}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\scA}{\mathscr A}
+\newcommand{\scB}{\mathscr B}
+\newcommand{\scC}{\mathscr C}
+\newcommand{\scD}{\mathscr D}
+\newcommand{\scE}{\mathscr E}
+\newcommand{\scF}{\mathscr F}
+\newcommand{\scG}{\mathscr G}
+\newcommand{\scH}{\mathscr H}
+\newcommand{\scI}{\mathscr I}
+\newcommand{\scJ}{\mathscr J}
+\newcommand{\scK}{\mathscr K}
+\newcommand{\scL}{\mathscr L}
+\newcommand{\scM}{\mathscr M}
+\newcommand{\scN}{\mathscr N}
+\newcommand{\scO}{\mathscr O}
+\newcommand{\scP}{\mathscr P}
+\newcommand{\scQ}{\mathscr Q}
+\newcommand{\scR}{\mathscr R}
+\newcommand{\scS}{\mathscr S}
+\newcommand{\scT}{\mathscr T}
+\newcommand{\scU}{\mathscr U}
+\newcommand{\scV}{\mathscr V}
+\newcommand{\scW}{\mathscr W}
+\newcommand{\scX}{\mathscr X}
+\newcommand{\scY}{\mathscr Y}
+\newcommand{\scZ}{\mathscr Z}
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\dz}{\,\mathrm dz}
+\newcommand{\dw}{\,\mathrm dw}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Har}{Har}
+\DeclareMathOperator{\Subhar}{Subhar}
+\DeclareMathOperator{\Suphar}{Suphar}
+\DeclareMathOperator{\Hol}{Hol}
+
+%\bibliographystyle{plain}
+
+%--------Meta Data: Fill in your info------
+\title{MATH 527 Lecture 17}
+\date{Monday February 28, 2024}
+
+\author{Isaiah Dailey}
+
+\begin{document}
+
+\maketitle
+
+Recall from last time: If $F:\mathcal{C}\to\Set$ is a simplicial map
+(identifying $\Set$ with its nerve), then we get a simplicial map
+$\int_\mathcal{C}F\to\mathcal{C}$, which is a left covering. In fact, this
+yields a bijective correspondence
+\[
+  \{\mathcal{C}\xrightarrow{F}\Set\}
+  \leftrightarrow
+  \{\text{left coverings }E\to\mathcal{C}\}.
+\]
+Note that if $F=\id_\Set$, then $\int_\Set F=\Set_{*}$ is the category of
+pointed sets, and the corresponding map $\pi:\Set_*\to\Set$ is the obvious
+functor forgetting the basepoint. This is the universal left covering: For any
+essentially small left covering map $p:E\to\mathcal{C}$,\footnote{
+  A left covering map $p:E\to\mathcal{C}$ is \emph{essentially small} if, for
+  every cell $\sigma\in\mathcal{C}_n$, the pullback
+  $p^*\sigma:=\Delta^n\,{^\sigma}\times_{\mathcal{C}}E$ is isomorphic to a small
+  simplicial set.
+} there exists a pullback square
+\[\begin{tikzcd}
+	E & {\Set_*} \\
+	{\mathcal{C}} & \Set
+	\arrow[from=1-1, to=1-2]
+	\arrow["p"', from=1-1, to=2-1]
+	\arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+	\arrow["\pi", from=1-2, to=2-2]
+	\arrow["F"', from=2-1, to=2-2]
+\end{tikzcd}\]
+
+\section{(co)Cartesian edges}
+
+Fix a simplicial map $p:E\to\mathcal{C}$, and let $f:x\to y$ be a $1$-cell in
+$E$. We say $f$ is a \emph{$p$-cocartesian edge} if every lifting problem of
+the following form with $n\geq 0$ has a lift.
+\[\begin{tikzcd}[sep=small]
+	{\langle01\rangle} && f \\
+	{\Lambda^n_0} && E \\
+	\\
+	{\Delta^n} && {\mathcal{C}}
+	\arrow[maps to, from=1-1, to=1-3]
+	\arrow[from=2-1, to=2-3]
+	\arrow[from=2-1, to=4-1]
+	\arrow["p", from=2-3, to=4-3]
+	\arrow[from=4-1, to=4-3]
+\end{tikzcd}\]
+Similarly, $f$ is said to be a \emph{$p$-Cartesian edge} if every lifting
+problem of the following form with $n\geq 2$ has a lift.
+\[\begin{tikzcd}[sep=small]
+	{\langle n-1,n\rangle} && f \\
+	{\Lambda^n_n} && E \\
+	\\
+	{\Delta^n} && {\mathcal{C}}
+	\arrow[maps to, from=1-1, to=1-3]
+	\arrow[from=2-1, to=2-3]
+	\arrow[from=2-1, to=4-1]
+	\arrow["p", from=2-3, to=4-3]
+	\arrow[from=4-1, to=4-3]
+\end{tikzcd}\]
+
+\begin{exercise}
+  Given a $1$-cell $f:x\to y$ in $E$, write $f:\Delta^1\to E$ and
+  $x:\Delta^0\to E$. Then $f$ is $p$-coCartesian iff the projection
+  \[
+    E_{f/}\to E_{x/}\times_{\mathcal{C}_{p(x)/}}\mathcal{C}_{p(f)/}
+  \]
+  is a trivial fibration.
+\end{exercise}
+
+\begin{example}
+ If $p:\mathcal{C}\to\Delta^0$ with $\mathcal{C}$ an $\infty$-category, then
+ $f:x\to y$ in $\mathcal{C}$ is $p$-coCartesian/$p$-Cartesian iff $f$ is an
+ isomorphism in $\mathcal{C}$ (by Joyal extension).
+\end{example}
+
+\begin{example}
+  If $p:E\to\mathcal{C}$ is an inner fibration of $\infty$-categories, then for
+  $(f:x\to y)\in E_1$ such that $p(f)$ is an isomorphism in $\mathcal{C}$, we
+  have that $f$ is $p$-Cartesian iff $f$ is $p$-coCartesian iff $f$ is an
+  isomorphism in $E$. In parricular, all isomorphisms in $E$ are
+  $p$-coCartesian/$p$-Cartesian.
+\end{example}
+
+\begin{example}
+  If $p:E\to\mathcal{C}$ is a left fibration, then every $1$-cell in $E$ is
+  $p$-coCartesian. If $p$ is a right fibration, then every edge in $E$ is
+  $p$-Cartesian.
+\end{example}
+
+\begin{proposition}
+  Let $p:E\to\mathcal{C}$ be a functor between ordinary categories, then a
+  morphism $f:x\to y$ in $E$ is $p$-cocartesian iff in every lifting problem of
+  the form
+    \[\begin{tikzcd}[sep=small]
+    {(0\to 1)} && f \\
+    {\Lambda^2_0} && E \\
+    \\
+    {\Delta^2} && {\mathcal{C}}
+    \arrow[maps to, from=1-1, to=1-3]
+    \arrow[from=2-1, to=2-3]
+    \arrow[from=2-1, to=4-1]
+    \arrow["p", from=2-3, to=4-3]
+    \arrow[from=4-1, to=4-3]
+  \end{tikzcd}\]
+  admits a \textbf{unique} lift.
+\end{proposition}
+\begin{proof}
+  Omitted.
+\end{proof}
+
+\begin{corollary}
+  If $p:E\to C$ is a functor between (ordinary) categories, then $(f:x\to y)\in
+  E_1$ is $p$-coCartesian iff for all objects $e\in E_0$, the following diagram
+  is a pullback diagram of sets
+  \[\begin{tikzcd}
+    {E(y,e)} & {E(x,e)} \\
+    {\mathcal{C}(\overline y,\overline e)} & {\mathcal{C}(\overline x,\overline e)}
+    \arrow["{-\circ f}", from=1-1, to=1-2]
+    \arrow["p"', from=1-1, to=2-1]
+    \arrow["p", from=1-2, to=2-2]
+    \arrow["{-\circ\overline f}", from=2-1, to=2-2]
+  \end{tikzcd}\]
+  where $\overline{y}=p(y)$, $\overline{x}=p(x)$, $\overline{e}=p(e)$, and
+  $\overline{f}=p(f)$.
+\end{corollary}
+
+As a consequence, we get that if $p:E\to\mathcal{C}$ is a functor between
+(ordinary) categories, and $f,g$ are composable $p$-coCartesian edges in $E$,
+then so is $f\circ g$. Moreover, $g$ is $p$-coCartesian if $f$ and $f\circ g$
+are.
+
+\begin{definition}
+  Given a simplicial map $p:E\to\mathcal{C}$, let $E_{x/}^{p-\mathrm{coCart}}$
+  be the full sub-$\infty$-category of $E_{x/}$ spanned by those vertices
+  ($1$-cells in $E$ with source $x$) are $p$-coCartesian edges in $E$.
+\end{definition}
+
+Using the join-(co)slice adjunction, one can prove the following additional
+reformulation of $p$-coCartesian morphisms:
+\begin{remark}
+  If $p:E\to\mathcal{C}$ is a simplicial map, then $(f:x\to y)\in E_1$ is
+  $p$-coCartesian iff every lifting problem of the following form for $n\geq 1$
+  admits a lift:
+  \[\begin{tikzcd}[sep=small]
+    {\{0\}} && f \\
+    {\partial\Delta^n} && {E_{x/}} \\
+    \\
+    {\Delta^n} && {\mathcal{C}_{/p(x)}}
+    \arrow[maps to, from=1-1, to=1-3]
+    \arrow[from=2-1, to=2-3]
+    \arrow[from=2-1, to=4-1]
+    \arrow["p", from=2-3, to=4-3]
+    \arrow[from=4-1, to=4-3]
+  \end{tikzcd}\]
+  In other words, the map $E_{/x}^{p-\mathrm{coCart}}\to\mathcal{C}_{p(x)/}$ is
+  almost a trivial fibration, it is provided the following diagram has a lift:
+  \[\begin{tikzcd}
+    {\underline P} & {E_{/x}^{p-\mathrm{coCart}}} \\
+    {\{\overline f\}} & {\mathcal{C}_{/p(x)}}
+    \arrow[from=1-1, to=1-2]
+    \arrow[from=1-1, to=2-1]
+    \arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+    \arrow[from=1-2, to=2-2]
+    \arrow[from=2-1, to=2-2]
+\end{tikzcd}\]
+\end{remark}
+
+\end{document}

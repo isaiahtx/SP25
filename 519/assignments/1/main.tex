@@ -1,0 +1,713 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 519 Assignment 1}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+I'm sorry I didn't make much progress on 3 and 4. I massively underestimated
+how long this homework would take me.
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Let $M=S^n\subseteq\mathbb{R}^{n+1}$ be the unit sphere equippd with
+  the round metric $g_{S^n}$, i.e., the Riemannian metric induced from the
+  usual metric $g_0$ in $\mathbb{R}^{n+1}$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item Express the metric $g_{S^n}$ in the charts obtained by stereographic
+    projection along the north and south poles
+    \begin{align*}
+      U_+ = S^n\setminus\{(0,\ldots,0,1)\},
+      &\qquad
+      \phi_+(x^1,\ldots,x^{n+1})=\left(\frac{x^1}{1-x^{n+1}},\cdots,\frac{x^n}{1-x^{n+1}}\right) \\
+      U_- = S^n\setminus\{(0,\ldots,0,-1)\},
+      &\qquad
+      \phi_-(x^1,\ldots,x^{n+1})=\left(\frac{x^1}{1+x^{n+1}},\cdots,\frac{x^n}{1+x^{n+1}}\right);
+    \end{align*}
+    \begin{solution}
+      First, it is straightforward to note that $\phi_+$ has inverse
+      $\phi_+^{-1}:\mathbb{R}^n\to U_+$ given by
+      \[
+        \phi_+^{-1}(y)=\frac{(2y,|y|^2-1)}{|y|^2+1}.
+      \]
+      Then expressed in these coordinates, $g_{S^n}=(\phi_+^{-1})^*g_0$. Let's
+      compute this. Writing $S:=\sum_{j=1}^{n}y^j\,dy^j$, we have
+      \begin{align*}
+        \sum_{i=1}^{n+1}(dx^i)^2
+        &=\sum_{i=1}^{n}\left(d\left(\frac{2y^i}{|y|^2+1}\right)\right)^2+\left(d\left(\frac{|y|^2-1}{|y|^2+1}\right)\right)^2 \\
+        &=\sum_{i=1}^{n}\left(\frac{2}{|y|^2+1}\,dy^i-\frac{4y^i}{(|y|^2+1)^2}\sum_{j=1}^{n}y^j\,dy^j\right)^2+\left(\frac{4}{(|y|^2+1)^2}\sum_{j=1}^{n}y^j\,dy^j\right)^2 \\
+        &=\sum_{i=1}^{n}\left[\frac{4}{(|y|^2+1)^2}(dy^i)^2-\frac{16y^i}{(|y|^2+1)^3}\sum_{j=1}^{n}y^j\,dy^j\,dy^i+\frac{16(y^i)^2}{(|y|^2+1)^4}\left(\sum_{j=1}^{n}y^j\,dy^j\right)^2\right] \\
+        &\color{white}=\color{black}+\frac{16}{(|y|^2+1)^4}\left(\sum_{j=1}^{n}y^j\,dy^j\right)^2 \\
+        &\overset{(\ast)}=\sum_{i=1}^{n}\frac{4}{(|y|^2+1)^2}(dy^i)^2-\frac{16}{(|y|^2+1)^3}S^2+\frac{16}{(|y|^2+1)^4}|y|^2S^2+\frac{16}{(|y|^2+1)^4}S^2 \\
+        &=\sum_{i=1}^{n}\frac{4}{(|y|^2+1)^2}(dy^i)^2-\frac{16}{(|y|^2+1)^4}(|y|^2+1)S^2+\frac{16}{(|y|^2+1)^4}(|y|^2+1)S^2 \\
+        &=\sum_{i=1}^{n}\frac{4}{(|y|^2+1)^2}(dy^i)^2,
+      \end{align*}
+      where $(\ast)$ denotes where we used the fact that
+      \[
+        \sum_{1\leq i,j\leq n}y^iy^j\,dy^idy^j=S^2.
+      \]
+      Thus we've shown
+      \[
+        g_{S^n}=\frac{4}{(|y|^2+1)^2}\sum_{i=1}^{n}(dy^i)^2\qquad\text{on }U_+.
+      \]
+      A similar argument using that $\phi_-^{-1}$ has inverse
+      \[
+        \phi_-^{-1}(y)=\frac{(2y,1-|y|^2)}{|y|^2+1}
+      \]
+      yields that
+      \[
+        (\phi_-^{-1})^*g_0=\frac{4}{(|y|^2+1)^2}\sum_{i=1}^{n}(dy^i)^2\qquad\text{on }U_-.\qedhere
+      \]
+    \end{solution}
+    \item Show that there exists a unique Riemannian metric
+    $g_{\mathbb{R}\mathbb{P}^n}$ on the real projective space
+    $\mathbb{R}\mathbb{P}^n$ such that:
+    \[
+      g_{S^n}=p^*g_{\mathbb{R}\mathbb{P}^n},
+    \]
+    where $p:S^n\to\mathbb{R}\mathbb{P}^n$ denotes the quotient map.
+    \begin{proof}
+      Recall that $p:S^n\to\mathbb{R}\mathbb{P}^n$ is a local diffeomorphism,
+      so the desired statement holds locally: Given a point $z\in
+      \mathbb{R}\mathbb{P}^n$, there exists some open set $V\ni z$, some $y\in
+      p^{-1}(z)$, and an open neighborhood $U$ of $y$ such that $p|_U:U\to V$
+      is a diffeomorphism with inverse $(p|_U)^{-1}:V\to U$. Then define
+      $(p|_U)_*g:=((p|_U)^{-1})^*g$, this is a Riemannian metric on $V$ because
+      it is obtained by pulling back a Riemannian metric along a
+      diffeomorphism.
+
+      In order to show that this yields a well-defined global Riemannian metric
+      on $\mathbb{R}\mathbb{P}^n$, suppose we are given some
+      $z\in\mathbb{R}\mathbb{P}^n$, two open neighborhoods $V,V'\ni z$, two
+      choices $y,y'\in p^{-1}(z)$, and two open neighborhoods $U\ni y$ and
+      $U'\ni y'$ such that $p|_U:U\to V$ and $p|_U:U'\to V'$ are
+      diffeomorphisms, say with inverses $q:V\to U$ and $q':V'\to U'$. To that
+      end, let $z'\in V\cap V'$. By definition, $(q^*g)_{z'}=g_{q(z')}$ and
+      $((q')^*g)_{z'}={g'}_{q'(z')}$, so it suffices to show that
+      $g_{q(z')}={g'}_{q'(z')}$. To that end, note by construction
+      $p(q(z'))=p(q'(z'))$, so that $q(z'),q'(z')\in p^{-1}(z')$, meaning
+      $q(z')=\pm q'(z')$. Thus it further suffices to show that given $y,y'\in
+      S^n$ with $y=\pm y'$, that $g_y=g_{y'}$. But this is clear by the
+      explicit description we gave above of $g$ in the stereographic coordinate
+      charts.
+    \end{proof}
+    \item Express the metric $g_{\mathbb{R}\mathbb{P}^n}$ in a homogeneous chart:
+    \[
+      U_i=\{[x^1:\cdots:x^{n+1}]:x^i\neq 0\},
+      \quad
+      \phi_i([x^1:\cdots:x^{n+1}])=\left(\frac{x^1}{x^i},\ldots,\frac{x^{n+1}}{x^i}\right).
+    \]
+    \begin{solution}
+      Let $1\leq j\leq n+1$, then by how we constructed the metric, in order to
+      express $g_{\mathbb{R}\mathbb{P}^n}$ in homogeneous coordinates on $U_j$,
+      it suffices to find an open set $V_j\subseteq S^n$, contained in a
+      coordinate chart, such that $p|_{V_j}\to U_j$ is a diffeomorphism, with
+      inverse $q:U_j\to {V_j}$. Then $g_{\mathbb{R}\mathbb{P}^n}|_V$ will be
+      given in local coordinates as $\widetilde{q}^*g_{S^n}$ where
+      $\widetilde{q}$ denotes the local coordinate representation of
+      $q|_{V_j}$.
+
+      \textbf{Case 1.} First suppose $j\neq n+1$, and set ${V_j}= U_+\cap
+      \{x\in\mathbb{R}^{n+1}:x^j>0\}$. Then we claim $p|_{V_j}\to {V_j}$ is a
+      diffeomorphism. To see this, note that written in local coordinates,
+      $p|_{V_j}$ is a map $\{y\in\mathbb{R}^n:y^j>0\}\to\mathbb{R}^n$ sending
+      $y$ to
+      \[
+        \frac{1}{2y^j}(2y^1,\ldots,\widehat{2y^j},\ldots,2y^n,|y|^2-1).
+      \]
+      It is straightforward to see that
+      $\widetilde{q}:\mathbb{R}^n\to\{y\in\mathbb{R}^n:y^j>0\}$ given by
+      \[
+        \widetilde{q}(z)
+        =\frac{(z^1,\ldots,z^{j-1},1,z^j,\ldots,z^{n-1})}{\sqrt{|z|^2+1}-z^n}
+      \]
+      is an inverse, and it is clearly smooth (the denominator could only be
+      nonpositive if we had $|z|^2+1\leq(z^n)^2$, but clearly $|z|^2+1$ is
+      strictly greater than $(z^n)^2$). Thus in local coordinates
+      $z=(z^1,\ldots,z^n)$ on $U_j$ (so $z^i=x^i/x^j$ if $i<j$, and
+      $z^i=x^{i+1}/x^j$ if $i\geq j$), by the above parts, we have that on
+      $g_{\mathbb{R}\mathbb{P}^n}$ is given by
+      \begin{align*}
+        \widetilde{q}^*\left(\frac{4}{(|y|^2+1)^2}\right.
+        &\left.\sum_{i=1}^{n}(dy^i)^2\right) \\
+        &=\frac{4}{(|\widetilde{q}(z)|^2+1)^2}\left(d\left(\frac{1}{\sqrt{|z|^2+1}-z^n}\right)^2+\sum_{i=1}^{n-1}d \left(\frac{z^i}{\sqrt{|z|^2+1}-z^n}\right)^2\right).
+      \end{align*}
+      Note that
+      \begin{align*}
+        |\widetilde{q}(z)|^2+1
+        &=\frac{|z|^2+1-(z^n)^2}{(\sqrt{|z|^2+1}-z^n)^2}+1 \\
+        &=\frac{(\sqrt{|z|^2+1}-z^n)(\sqrt{|z|^2+1}+z^n)}{(\sqrt{|z|^2+1}-z^n)^2}+1 \\
+        &=\frac{\sqrt{|z|^2+1}+z^n}{\sqrt{|z|^2+1}-z^n}+1 \\
+        &=\frac{2\sqrt{|z|^2+1}}{\sqrt{|z|^2+1}-z^n},
+      \end{align*}
+      so that
+      \[
+        \frac{4}{(|\widetilde{q}(z)|^2+1)^2}
+        =\frac{(\sqrt{|z|^2+1}-z^n)^2}{|z|^2+1}.
+      \]
+      Thus, in coordinates , $g_{\mathbb{R}\mathbb{P}^n}$
+      is given by
+      \[
+        \frac{(\sqrt{|z|^2+1}-z^n)^2}{|z|^2+1}\left(d\left(\frac{1}{\sqrt{|z|^2+1}-z^n}\right)^2+\sum_{i=1}^{n-1}d \left(\frac{z^i}{\sqrt{|z|^2+1}-z^n}\right)^2\right).
+      \]
+      Write
+      \[
+        h:=\frac{1}{\sqrt{|z|^2+1}-z^n},
+      \]
+      then note that by the Liebniz rule, we have
+      \[
+        d \left(\frac{z^i}{\sqrt{|z|^2+1}-z^n}\right)^2
+        =(d(z^ih))^2
+        =(h\,dz^i+z^i\,d(h))^2
+        =h^2(dz^i)^2+hz^i\,dz^id(h)+(z^i)^2(d(h))^2.
+      \]
+      Moreover,
+      \[
+        d(h)=\frac{1}{(\sqrt{|z|^2+1}-z^n)^2}\,dz^n-\frac{1}{(\sqrt{|z|^2+1}-z^n)^2\sqrt{|z|^2+1}}\sum_{k=1}^{n}z^k\,dz^k
+      \]
+      It follows $g_{\mathbb{R}\mathbb{P}^n}$ is further given by
+      \begin{align*}
+        &\frac{(\sqrt{|z|^2+1}-z^n)^2}{|z|^2+1}\left((d(h))^2+\sum_{i=1}^{n-1}\left[h^2(dz^i)^2+hz^i\,dz^id(h)+(z^i)^2(d(h))^2\right]\right) \\
+        &=\frac{(\sqrt{|z|^2+1}-z^n)^2}{|z|^2+1}\left((|z|^2+1-(z^n)^2)(d(h))^2+\sum_{i=1}^{n-1}\left[h^2(dz^i)^2+hz^i\,dz^id(h)\right]\right).
+      \end{align*}
+      Now I could expand this more, but this is already a lot so I'm stopping
+      here.
+
+      \textbf{Case 2.} In the case $j=n+1$, let
+      $V_{n+1}:=U_+\cap\{x\in\mathbb{R}^{n+1}:x^{n+1}<0\}$. One can directly
+      check that $\phi_+(V_{n+1})=\{y\in\mathbb{R}^n:|y|<1\}$, and
+      $p|_{V_{n+1}}:V_{n+1}\to U_{n+1}$ is a diffeomorphism with coordinate
+      representation $\{y\in\mathbb{R}^n:|y|<1\}\to \mathbb{R}^n$ sending
+      \[
+        y\mapsto\frac{2y}{|y|^2-1},
+      \]
+      with inverse map $\widetilde{q}:\mathbb{R}^n\to\{y\in\mathbb{R}^n:|y|<1\}$ given by
+      \[
+        \widetilde{q}(z)
+        =\frac{-1}{\sqrt{|z|^2+1}+1}z.
+      \]
+      Thus in the coordinates $(z^1,\ldots,z^n)$ on $U_{n+1}$ (so $z^i=x^i/x^{n+1}$), we have
+      \begin{equation}\label{eq1}
+        g_{\mathbb{R}\mathbb{P}^n}
+        =\widetilde{q}^*\left(\frac{4}{(|y|^2+1)^2}\sum_{i=1}^{n}(dy^i)^2\right)
+        =\frac{4}{(|\widetilde{q}(z)|^2+1)^2}\sum_{i=1}^{n}\left(d\left(\frac{-z^i}{\sqrt{|z|^2+1}+1}\right)\right)^2.
+      \end{equation}
+      One can check that $|\phi_+(x)|^2=\frac{1+x^{n+1}}{1-x^{n+1}}$ and
+      $\widetilde{q}(z)=\phi_+\left(-\frac{(z,1)}{\sqrt{|z|^2+1}}\right)$, so
+      it follows that
+      \begin{equation*}
+        |\widetilde{q}(z)|^2+1
+        =\frac{\sqrt{|z|^2+1}-1}{\sqrt{|z|^2+1}+1}+1
+        =\frac{2\sqrt{|z|^2+1}}{\sqrt{|z|^2+1}+1}
+        \implies
+        \frac{4}{(|\widetilde{q}(z)|^2+1)^2}
+        =\frac{(\sqrt{|z|^2+1}+1)^2}{|z|^2+1},
+      \end{equation*}
+      and
+      \[
+        d\left(\frac{-z^i}{\sqrt{|z|^2+1}+1}\right)
+        =\frac{-1}{\sqrt{|z|^2+1}}\,dz^i-\frac{1}{(\sqrt{|z|^2+1}+1)^2\sqrt{|z|^2+1}}\sum_{k=1}^{n}z^k\,dz^k.
+      \]
+      Together these two equations can be used to simplify \eqref{eq1}, but
+      I'll leave it here for now.
+    \end{solution}
+  \end{enumerate}
+
+  \pagebreak
+  \item Consider the open unit disk $D=\{(x,y)\in\mathbb{R}^2:x^2+y^2<1\}$
+  equipped with the hyperbolic metric:
+  \[
+   g_\mathbb{H}
+   =\frac{dx^2+dy^2}{(1-x^2-y^2)^2}.
+  \]
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item Show that if $\gamma$ is any curve joining $0$ to $x\in D$, then:
+    \[
+      L(\gamma)\geq L(\gamma_0),
+    \]
+    where $\gamma_0(t)=tx$, $t\in[0,1]$.
+    \begin{proof}
+      In what follows, we write $|\cdot|$ for the standard Euclidean norm on
+      $\mathbb{R}^n$. Let $\gamma:[a,b]\to D$ be a curve such that
+      $\gamma(a)=0$ and $\gamma(b)=x$. Then it is straightforward to see that
+      \[
+        L(\gamma)=\int_{a}^{b}\frac{|\dot\gamma(t)|}{1-|\gamma(t)|^2}\,dt.
+      \]
+      In particular,
+      \[
+        L(\gamma_0)
+        =\int_{0}^{1}\frac{|x|}{1-|x|^2t^2}\,dt
+        =\frac{1}{2}\ln\frac{1+|x|}{1-|x|}.
+      \]
+      (To see the last equality, one can directly check that for $|x|\in[0,1]$,
+      $\frac{1}{2}\ln\frac{1+t|x|}{1-t|x|}$ is an antiderivative of
+      $\frac{|x|}{1-|x|^2t^2}$.) Now, a straightforward exercise in calculus
+      yields
+      \begin{equation*}
+        \frac{d}{dt}\left(\frac{1}{2}\ln\frac{1+|\gamma(t)|}{1-|\gamma(t)|}\right)
+        =\frac{\gamma(t)\cdot\dot\gamma(t)}{(1-|\gamma(t)|)^2|\gamma(t)|}
+        \leq\frac{|\gamma(t)||\dot\gamma(t)|}{(1-|\gamma(t)|)^2|\gamma(t)|}
+        =\frac{|\dot\gamma(t)|}{1-|\gamma(t)|^2},
+      \end{equation*}
+      where the inequality is the Cauchy-Schwarz inequality. Integrating both
+      sides over $[a,b]$ and applying the fundamental theorem of calculus
+      yields
+      \[
+        L(\gamma_0)
+        =\frac{1}{2}\ln\frac{1+|x|}{1-|x|}
+        \leq\int_a^b\frac{|\dot\gamma(t)|}{1-|\gamma(t)|^2}
+        =L(\gamma).\qedhere
+      \]
+    \end{proof}
+    \item Show that the transformation $\phi:D^2\to D^2$ given in complex
+    coordinates by
+    \[
+      \phi_{a,b}(z)=\frac{az+b}{\overline{b}z+\overline{a}}\quad (|a|^2-|b|^2=1),
+    \]
+    is an isometry of $(D,g_{\mathbb{H}})$;
+    \begin{proof}
+      It is straightforward to see that if $|a|^2-|b|^2=1$, then
+      $|-\overline{a}|^2-|b|^2=1$, and $\phi_{a,b}$ and
+      $\phi_{-\overline{a},b}$ are mutually inverse. Moreover, $\phi_{a,b}$ is
+      clearly smooth, so it suffices to show that $\phi$ preserves the metric.
+
+      To that end, note if we work in complex coordinates, writing $dz=dx+idy$, then
+      \[
+        g_\mathbb{H}
+        =\frac{|dz|^2}{(1-|z|^2)^2},
+      \]
+      so the pullback is given by
+      \[
+        \phi^*g_\mathbb{H}
+        =\frac{|d\phi(z)|^2}{(1-|\phi(z)|^2)^2}.
+        =\frac{|\phi'(z)\,dz|^2}{(1-|\phi(z)|^2)^2}.
+      \]
+      Computing yields that
+      \[
+        \phi'(z)
+        =\frac{(\overline{b}z+\overline{a})a-(az+b)\overline{b}}{(\overline{b}z+\overline{a})^2}
+        =\frac{a\overline{b}z+|a|^2-a\overline{b}z-|b|^2}{(\overline{b}z+\overline{a})^2}
+        \overset{(\ast)}=\frac{1}{(\overline{b}z+\overline{a})^2}
+      \]
+      and
+      \begin{align*}
+        1-|\phi(z)|^2
+        &=1-\frac{(az+b)(\overline{a}\overline{z}+\overline{b})}{|\overline{b}z+\overline{a}|^2} \\
+        &=\frac{(\overline{b}z+\overline{a})(b \overline{z}+a)-(az+b)(\overline{a}\overline{z}+\overline{b})}{|\overline{b}z+\overline{a}|^2} \\
+        &=\frac{|bz|^2+a\overline{b}z+\overline{a}bz+|a|^2-|az|^2-a\overline{b}z-\overline{a}bz-|b|^2}{|\overline{b}z+\overline{a}|^2} \\
+        &\overset{(\ast)}=\frac{(|b|^2-|a|^2)|z|^2+(|a|^2-|b|^2)}{|\overline{b}z+\overline{a}|^2} \\
+        &=\frac{1-|z|^2}{|\overline{b}z+\overline{a}|^2},
+      \end{align*}
+      where each occurrence of $(\ast)$ denotes where we used that
+      $|a|^2-|b|^2=1$. Putting everything together, we get that
+      \[
+        \phi^*g_\mathbb{H}
+        =\frac{|dz|^2}{|\overline{b}z+\overline{a}|^4}\cdot \frac{|\overline{b}z+\overline{a}|^4}{(1-|z|^2)^2}
+        =g_{\mathbb{H}}.\qedhere
+      \]
+    \end{proof}
+    \item Use the previous two items to deduce that the geodesics for
+    $g_\mathbb{H}$ are circles perpendicular to the boundary $\partial D$.
+    \begin{proof}
+      Let $z,w\in D$; set
+      \[
+        a:=\frac{1}{\sqrt{1-|z|^2}}
+        \qquad\text{and}\qquad
+        b:=\frac{-z}{\sqrt{1-|z|^2}}.
+      \]
+      Note that clearly $|a|^2-|b|^2=1$ and $z=-b/a$, so that
+      $\phi_{a,b}(z)=0$. Then we know that the straight line
+      $\gamma(t)=t\gamma(w)$ for $t\in[0,1]$ going from $0$ to $\gamma(w)$ is a
+      geodesic, and $\phi_{a,b}^{-1}=\phi_{-a,b}$ is an isometry of $D$, so
+      that $\widetilde{\gamma}:=\phi_{a,b}^{-1}(\gamma)=\phi_{-a,b}(t\phi(w))$
+      is a geodesic from $z$ to $w$. Note that by doing a lot of simplifying,
+      one can obtain that
+      \[
+        \widetilde{\gamma}(t)=\frac{t(w-z)-|z|^2w+z}{t(\overline{z}w-|z|^2)-\overline{z}w+1}.
+      \]
+      I ran out of time so I am not exactly sure how to find the equation of
+      the circle this cuts out, but it is clear it is a circle, as this Desmos
+      link I made shows:
+      \href{https://www.desmos.com/calculator/nwkfbelin8}{link}.
+    \end{proof}
+  \end{enumerate}
+
+  \pagebreak
+  \item A Lie algebra $\mathfrak{g}$ is said to be of \emph{compact type} if it
+  admits an inner product $(\cdot,\cdot)$ which is ad-invariant, i.e.,
+  satisfying
+  \[
+    ([X,Y],Z)+(Y,[X,Z])=0\quad (X,Y,Z\in\mathfrak{g}).
+  \]
+  Show that a connected Lie group $G$ has Lie algebra of compact type iff it
+  has a Riemannian metric invariant under left translations, right
+  translations, and inversion.
+  \begin{proof}
+    In what follows, write $F$ for the smooth map $G\times G\to G$ sending
+    $(g,h)\mapsto g^{-1}h$, and given $g\in G$, write $F_g$ for the smooth map
+    $G\to G$ sending $h\mapsto F(g,h)=g^{-1}h$. Given smooth coordinates
+    $(x^i,U)$ on a manifold $M$, we write $\{\partial_{x^i}|_p\}$ for the
+    induced basis of $T_pM$, so that in particular given a smooth function $f$
+    on $U$, $\partial_{x^i}|_pf$ denotes the partial derivative of $f$ at $p$
+    w.r.t.\ the $j^\text{th}$ coordinate function.
+
+    First suppose that $G$ is a Lie group with Lie algebra $\mathfrak{g}$ of
+    compact type, so $\mathfrak{g}\subseteq\mathfrak{X}(M)$ admits an
+    ad-invariant inner product $(\cdot,\cdot)_e$. Then given $g\in G$ with
+    inverse $h$, define an inner product $(\cdot,\cdot)_g$ on $T_gG$ by the
+    formula
+    \[
+      (v,w)_g=((dF_g)_gv,(dF_g)_gw)_e.
+    \]
+    Clearly this is an inner product on $T_gG$ because $(dF_g)_g:T_gG\to T_eG$
+    is an isomorphism (with inverse $((dF_g)^{-1})_e=(dF_{g^{-1}})_e:T_eG\to
+    T_gG$). It remains to show that this inner product varies smoothly in
+    coordinate charts. To that end, pick $g_0\in G$ and smooth coordinates
+    $((x^i),U_0)$ near $g_0$. Note in particular that
+    $((x_1^1,\ldots,x_1^n,x_2^1,\ldots,x_2^n),U_0\times U_0)$ are smooth
+    coordinates near $(g_0,g_0)\in G\times G$, where $x_k^j:U_0\times
+    U_0\to\mathbb{R}$ is the composition
+    \[
+      U_0\times U_0 \xrightarrow{\pi_k}U_0 \xrightarrow{x^j}\mathbb{R}.
+    \]
+    Then by smoothness of $G$ and the definition of the product topology, we
+    may further assume WLOG that $U_0$ is small enough so that there exists
+    some smooth chart $((y^i),V)$ near $e\in G$ such that $F(U_0\times
+    U_0)\subseteq V$. Note $U_0$ has the property that given $g,h\in U_0$,
+    $F(g,h)=gh^{-1}\in V$. In particular, $F_g(U_0)\subseteq V$ for all $g\in
+    U_0$.
+
+    Now, given $1\leq i,j\leq n$, we have that the $(i,j)^\text{th}$ coordinate
+    function of the tensor is given by
+    \begin{align*}
+      (\partial_{x^i}|_g,\partial_{x^j}|_g)_g
+      &=((dF_g)_g\partial_{x^i}|_g,(dF_g)_g\partial_{x^j}|_g)_e \\
+      &=\left(\sum_{k=1}^{n}\partial_{x^i}|_g(F_g)^k\cdot\partial_{y^k}|_e,\sum_{k=1}^{n}\partial_{x^j}|_g(F_g)^k\cdot\partial_{y^k}|_e\right)_e \\
+      &=\sum_{1\leq k,\ell\leq n}\partial_{x^i}|_g(F_g)^k\partial_{x^j}|_g(F_g)^k(\partial_{y^k}|_e,\partial_{y^\ell}|_e)_e.
+    \end{align*}
+    Thus it suffices to show that the assignment $U_0\to\mathbb{R}$ sending
+    \[
+      g\mapsto \partial_{x^i}|_g(F_g)^k
+    \]
+    is smooth for all $1\leq i,k\leq n$. This is clear, as by unravelling
+    definitions one can directly check that
+    \[
+      \partial_{x^i}|_g(F_g)^k=\partial_{x_2^i}|_{(g,g)}F^k,
+    \]
+    and the latter is smooth because $F$ is a smooth function. Thus we've constructed a Riemannian metric on $G$. To see it is invariant under left translation, note that given $g,h\in G$ and $v,w\in T_hG$, we have
+    \[
+      ((dL_g)_h(v),(dF_g)_h(w))_{gh}
+      =((dF_{gh})_{gh}(dL_g)_h(v),(dF_{gh})_{gh}(dL_g)_h(w))_e.
+    \]
+    Now, one can directly check that $F_{gh}\circ L_g=F_h$, so we further have
+    \[
+      ((dL_g)_h(v),(dF_g)_h(w))_{gh}
+      =((dF_h)_h(v),(dF_h)_h(w))_e
+      =(v,w)_h,
+    \]
+    as desired. Thus the metric is left-invariant. I am stuck here.
+
+    On the other hand, if $g$ is a Riemannian metric that is invariant, then we can define an inner product on $\mathfrak{g}$ by 
+  \end{proof}
+
+  \pagebreak
+  \item An affine connection $\nabla$ on a manifold $M$ is invariant under a
+  diffeomorphism $\Phi:M\to M$ (or $\Phi$ is an affine transformation if)
+  \[
+    \Phi_*(\nabla_XY)=\nabla_{\Phi_*X}\Phi_*Y,\quad\forall X,Y\in\mathfrak{X}(M).
+  \]
+  If $G$ is a Lie group with exponential map $\exp:\mathfrak{g}\to G$, consider
+  the unique connection satisfying
+  \[
+    \nabla_XY:=\tfrac{1}{2}[X,Y],\quad\forall X,Y\in\mathfrak{g}.
+  \]
+  We saw in class that this connection is torsion free. Show that:
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item $\nabla$ is the unique torsion free connection on $G$ which is
+    invariant under left translations, right translations, and inversion;
+    \begin{proof}
+      Suppose $\nabla'$ is some other connection that is torsion free and
+      invariant.
+    \end{proof}
+    \item For $X,Y\in\mathfrak{g}=T_eG$, parallel transport of $Y$ along the
+    curve $\gamma(t)=\exp(tX)$ is given by
+    \[
+      \tau_\gamma(Y)=dL_{\exp(X/2)}dR_{\exp(X/2)}Y;
+    \]
+    \item The geodesics through the unit $e\in G$ take the form
+    $\gamma(t)=\exp(tX)$;
+    \item The exponential maps for $\nabla$ and for $G$ agree:
+    $\exp^\nabla=\exp$.
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

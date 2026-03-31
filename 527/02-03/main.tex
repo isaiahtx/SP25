@@ -1,0 +1,617 @@
+\documentclass[openany, amssymb]{amsart}
+\usepackage{mathrsfs,comment}
+\usepackage[margin=1.3333333333in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage[all,arc,2cell]{xy}
+\usepackage{enumerate}
+
+%%%% ADDED
+
+\usepackage{thmtools}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{todonotes}
+\usepackage{tikz-3dplot}
+\usepackage{quiver}
+\usepackage{eucal}[mathcal]
+\usepackage{enumitem}
+\usepackage{subfiles}
+%\usepackage{parskip}
+
+%%%
+
+%%% hyperref stuff is taken from AGT style file
+\usepackage{hyperref}  
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+  
+%\let\fullref\autoref
+%%
+%%  \autoref is very crude.  It uses counters to distinguish environments
+%%  so that if say {lemma} uses the {theorem} counter, then autrorefs
+%%  which should come out Lemma X.Y in fact come out Theorem X.Y.  To
+%%  correct this give each its own counter eg:
+%%                 \newtheorem{theorem}{Theorem}[section]
+%%                 \newtheorem{lemma}{Lemma}[section]
+%%  and then equate the counters by commands like:
+%%                 \makeatletter
+%%                   \let\c@lemma\c@theorem
+%%                  \makeatother
+%%
+%%  To work correctly the environment name must have a corrresponding 
+%%  \XXXautorefname defined.  The following command does the job:
+%%
+%\def\makeautorefname#1#2{\expandafter\def\csname#1autorefname\endcsname{#2}}
+%%
+%%  Some standard autorefnames.  If the environment name for an autoref 
+%%  you need is not listed below, add a similar line to your TeX file:
+%%  
+%%\makeautorefname{equation}{Equation}%
+%\def\equationautorefname~#1\null{(#1)\null}
+%\makeautorefname{footnote}{footnote}%
+%\makeautorefname{item}{item}%
+%\makeautorefname{figure}{Figure}%
+%\makeautorefname{table}{Table}%
+%\makeautorefname{part}{Part}%
+%\makeautorefname{appendix}{Appendix}%
+%\makeautorefname{chapter}{Chapter}%
+%\makeautorefname{section}{Section}%
+%\makeautorefname{subsection}{Section}%
+%\makeautorefname{subsubsection}{Section}%
+%\makeautorefname{theorem}{Theorem}%
+%\makeautorefname{thm}{Theorem}%
+%\makeautorefname{cor}{Corollary}%
+%\makeautorefname{lem}{Lemma}%
+%\makeautorefname{prop}{Proposition}%
+%\makeautorefname{pro}{Property}
+%\makeautorefname{conj}{Conjecture}%
+%\makeautorefname{defn}{Definition}%
+%\makeautorefname{notn}{Notation}
+%\makeautorefname{notns}{Notations}
+%\makeautorefname{rem}{Remark}%
+%\makeautorefname{quest}{Question}%
+%\makeautorefname{exmp}{Example}%
+%\makeautorefname{ax}{Axiom}%
+%\makeautorefname{claim}{Claim}%
+%\makeautorefname{ass}{Assumption}%
+%\makeautorefname{asss}{Assumptions}%
+%\makeautorefname{con}{Construction}%
+%\makeautorefname{prob}{Problem}%
+%\makeautorefname{warn}{Warning}%
+%\makeautorefname{obs}{Observation}%
+%\makeautorefname{conv}{Convention}%
+%
+%
+%%
+%%                  *** End of hyperref stuff ***
+%
+%%theoremstyle{plain} --- default
+%\newtheorem{thm}{Theorem}[section]
+%\newtheorem{cor}{Corollary}[section]
+%\newtheorem{prop}{Proposition}[section]
+%\newtheorem{lem}{Lemma}[section]
+%\newtheorem{prob}{Problem}[section]
+%\newtheorem{conj}{Conjecture}[section]
+%%\newtheorem{ass}{Assumption}[section]
+%%\newtheorem{asses}{Assumptions}[section]
+%
+%\theoremstyle{definition}
+%\newtheorem{defn}{Definition}[section]
+%\newtheorem{ass}{Assumption}[section]
+%\newtheorem{asss}{Assumptions}[section]
+%\newtheorem{ax}{Axiom}[section]
+%\newtheorem{con}{Construction}[section]
+%\newtheorem{exmp}{Example}[section]
+%\newtheorem{notn}{Notation}[section]
+%\newtheorem{notns}{Notations}[section]
+%\newtheorem{pro}{Property}[section]
+%\newtheorem{quest}{Question}[section]
+%\newtheorem{rem}{Remark}[section]
+%\newtheorem{warn}{Warning}[section]
+%\newtheorem{sch}{Scholium}[section]
+%\newtheorem{obs}{Observation}[section]
+%\newtheorem{conv}{Convention}[section]
+%
+%%%%% hack to get fullref working correctly
+%\makeatletter
+%\let\c@obs=\c@thm
+%\let\c@cor=\c@thm
+%\let\c@prop=\c@thm
+%\let\c@lem=\c@thm
+%\let\c@prob=\c@thm
+%\let\c@con=\c@thm
+%\let\c@conj=\c@thm
+%\let\c@defn=\c@thm
+%\let\c@notn=\c@thm
+%\let\c@notns=\c@thm
+%\let\c@exmp=\c@thm
+%\let\c@ax=\c@thm
+%\let\c@pro=\c@thm
+%\let\c@ass=\c@thm
+%\let\c@warn=\c@thm
+%\let\c@rem=\c@thm
+%\let\c@sch=\c@thm
+%\let\c@equation\c@thm
+%\numberwithin{equation}{section}
+%\makeatother
+
+%% theorems in usual style --- italicised text, bold header
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thm*}{Theorem}
+\newcommand{\mf}{\mathfrak}
+
+%% theorems in `definition' style --- regular text, bold header
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{discussion}[theorem]{Discussion}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+\usepackage[nameinlink]{cleveref}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\sk}{sk}
+%\DeclareMathOperator{\Pr}{Pr}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Zero}{Zero}
+\DeclareMathOperator*{\ord}{ord}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator{\length}{length}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{{\mathcal{T}\mathrm{op}}}
+\newcommand{\Cat}{{\mathcal{C}\mathrm{at}}}
+\newcommand{\Set}{{\mathcal{S}\mathrm{et}}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\DeclareMathOperator{\Log}{Log}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\scA}{\mathscr A}
+\newcommand{\scB}{\mathscr B}
+\newcommand{\scC}{\mathscr C}
+\newcommand{\scD}{\mathscr D}
+\newcommand{\scE}{\mathscr E}
+\newcommand{\scF}{\mathscr F}
+\newcommand{\scG}{\mathscr G}
+\newcommand{\scH}{\mathscr H}
+\newcommand{\scI}{\mathscr I}
+\newcommand{\scJ}{\mathscr J}
+\newcommand{\scK}{\mathscr K}
+\newcommand{\scL}{\mathscr L}
+\newcommand{\scM}{\mathscr M}
+\newcommand{\scN}{\mathscr N}
+\newcommand{\scO}{\mathscr O}
+\newcommand{\scP}{\mathscr P}
+\newcommand{\scQ}{\mathscr Q}
+\newcommand{\scR}{\mathscr R}
+\newcommand{\scS}{\mathscr S}
+\newcommand{\scT}{\mathscr T}
+\newcommand{\scU}{\mathscr U}
+\newcommand{\scV}{\mathscr V}
+\newcommand{\scW}{\mathscr W}
+\newcommand{\scX}{\mathscr X}
+\newcommand{\scY}{\mathscr Y}
+\newcommand{\scZ}{\mathscr Z}
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\dz}{\,\mathrm dz}
+\newcommand{\dw}{\,\mathrm dw}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Har}{Har}
+\DeclareMathOperator{\Subhar}{Subhar}
+\DeclareMathOperator{\Suphar}{Suphar}
+\DeclareMathOperator{\Hol}{Hol}
+
+%\bibliographystyle{plain}
+
+%--------Meta Data: Fill in your info------
+\title{MATH 527 Lecture 6}
+\date{Monday February 3, 2024}
+
+\author{Isaiah Dailey}
+
+\begin{document}
+
+\maketitle
+
+Recall from last time, given an $\infty$-category $\mathcal{C}$, we constructed
+its homotopy category $h\mathcal{C}$, which is equipped with a canonical
+simplicial map $\gamma:\mathcal{C}\to N(h\mathcal{C})$ satisfying a universal
+property. Moreover, we characterized homsets in the category $h\mathcal{C}$ as
+a set of equivalence classes of elements in $\mathcal{C}_1$. We used this to
+define:
+\begin{itemize}
+  \item \emph{isomorphisms} in an $\infty$-category.
+  \item The \emph{core} $\mathcal{C}^\simeq$ of an $\infty$-category
+  $\mathcal{C}$.
+\end{itemize}
+
+\begin{definition}
+  Let $X$ be a simplicial set, then define $\pi_0X\in\Set$ to be the colimit of
+  $X$, viewed as a functor $\Delta^\op\to\Set$.
+\end{definition}
+
+\begin{exercise}
+  Given a simplicial set $X$, $\pi_0X\simeq X_0/\sim$, where $\sim$ is the
+  equivalence relation on $X_0$ generated by $x\sim y$ if there exists $e\in
+  X_1$ with $e\langle 0\rangle=x$ and $e\langle 1\rangle=y$.
+\end{exercise}
+
+\begin{remark}
+  If $\mathcal{C}$ is an infinity category, then $\pi_0(\mathcal{C}^\simeq)$ is
+  the set of isomorphism classes of objects in $\mathcal{C}$.
+\end{remark}
+
+\begin{remark}
+  $\pi_0(\Sing(T))$ is the set of path components of $T$.
+\end{remark}
+
+\section{Functors between $\infty$-categories}
+
+\begin{definition}
+  Given $\infty$-categories $\mathcal{C}$ and $\mathcal{D}$, a
+  \emph{($\infty$-)functor} between $\mathcal{C}$ and $\mathcal{D}$ is simply a
+  simplicial map $\mathcal{C}\to\mathcal{D}$.
+\end{definition}
+
+Recall if $\mathcal{C}$ and $\mathcal{D}$ are ordinary categories, then we may
+form the \emph{functor category} $\Fun(\mathcal{C}),\mathcal{D})$ (also denoted
+$\mathcal{D}^\mathcal{C}$) whose objects are functors
+$\mathcal{C}\to\mathcal{D}$, and whose morphisms are natural transformations of
+functors. In a similar way, we would like a way to associate a \emph{functor
+$\infty$-category} between two $\infty$-categories $\mathcal{C}$ and
+$\mathcal{D}$. First, let's recall the definition of a natural transformation:
+
+\begin{definition}
+  Given (ordinary) categories $\mathcal{C}$ and $\mathcal{D}$ and functors $f,f':\mathcal{C}\to\mathcal{D}$, a \emph{natural transformation} $\alpha:f\Rightarrow f'$ between $f$ and $f'$ is the data of a morphism $\alpha(c):f(c)\to f'(c)$ in $\mathcal{D}$ for all objects $c$ in $\mathcal{C}$, such that for all morphisms $\gamma:c\to c'$ in $\mathcal{C}$, the following diagram commutes in $\mathcal{D}$
+  \[\begin{tikzcd}
+    {f(c)} & {f'(c)} \\
+    {f(c')} & {f'(c')}
+    \arrow["{\alpha(c)}", from=1-1, to=1-2]
+    \arrow["{f(\gamma)}"', from=1-1, to=2-1]
+    \arrow["{f'(\gamma)}", from=1-2, to=2-2]
+    \arrow["{\alpha(c')}"', from=2-1, to=2-2]
+  \end{tikzcd}\]
+\end{definition}
+
+\begin{remark}
+  A natural transformation is the same thing as a functor $\widetilde{\alpha}:[1]\times\mathcal{C}\to\mathcal{D}$.
+\end{remark}
+
+\begin{remark}
+  Given categories $\mathcal{C}$ and $\mathcal{D}$,
+  $N(\Fun(\mathcal{C},\mathcal{D}))_n$ is in canonical bijection with the set
+  of functors $[n]\times\mathcal{C}\to\mathcal{D}$.
+\end{remark}
+
+\begin{definition}
+  Given simplicial sets $\mathcal{C}$ and $\mathcal{D}$ (e.g.,
+  $\infty$-categories), we define the \emph{function complex}
+  $\Fun(\mathcal{C},\mathcal{D})\in\Set_\Delta$ to be the simplicial set
+  defined by
+  \[
+    \Fun(\mathcal{C},\mathcal{D})_\bullet:=\Hom_{\Set_\Delta}(\Delta^\bullet\times\mathcal{C},\mathcal{D})
+  \]
+  (where here $\Delta^\bullet:\Delta\to\Set_\Delta$ is the canonical functor
+  sending $[n]\mapsto\Delta^n$).
+\end{definition}
+
+The function complex has the following key property: Given a simplicial set
+$X$, $\Fun(X,-)$ is right adjoing to the functor $X\times-$. More explicitly, given simplicial sets $K$, $X$, and $Y$, there is a canonical bijection
+\[
+  \Hom_{\Set_\Delta}(K,\Fun(X,Y))
+  \xrightarrow{\cong}\Hom_{\Set_\Delta}(K\times X,\Fun(Y)).
+\]
+
+\begin{exercise}
+  Given a simplicial set $X$, there is a functor
+  $\Fun(-,X):\Set_\Delta^\op\to\Set_\Delta$ sending $Y$ to $\Fun(Y,X)$, and it
+  sends limits in $\Set_\Delta^\op$ (i.e., colimits in $\Set_\Delta$) to limits
+  in $\Set_\Delta$.
+\end{exercise}
+
+\begin{exercise}
+  Verify that there is a canonical isomorphism $\Fun(\emptyset,X)\cong X$ for all
+  simplicial sets $X$.
+\end{exercise}
+
+\begin{remark}
+  Note that $\Delta^n\cong N([n])$; from this we know that if $\mathcal{C}$ and $\mathcal{D}$ are ordinary categories, then
+  \[
+    N(\Fun(\mathcal{C},\mathcal{D}))\simeq\Fun(N\mathcal{C},N\mathcal{D}).
+  \]
+\end{remark}
+
+A natural question one might ask is:
+
+\begin{question}
+  Is $\Fun(\mathcal{C},\mathcal{D})$ an $\infty$-category?
+\end{question}
+
+The answer is as follows:
+
+\begin{theorem}\label{function_complex_inf_cat}
+  If $\mathcal{C}$ is a simplicial set and $\mathcal{D}$ is an
+  $\infty$-category, then $\Fun(\mathcal{C},\mathcal{D})$ is an
+  $\infty$-category.
+\end{theorem}
+
+Before giving a proof sketch of \eqref{function_complex_inf_cat}, we need the
+following definition:
+
+\begin{definition}
+  A map $p:X\to Y$ of simplicial sets is an \emph{inner fibration} if it has the right lifting property against the collection of inner horn inclusions. 
+
+  In other words, $p$ is an inner fibration if, for every commutative square
+  \[\begin{tikzcd}
+    {\Lambda^k_n} & X \\
+    {\Delta^k} & Y
+    \arrow["u", from=1-1, to=1-2]
+    \arrow["j"', hook, from=1-1, to=2-1]
+    \arrow["f", from=1-2, to=2-2]
+    \arrow["v", from=2-1, to=2-2]
+  \end{tikzcd}\]
+  with $0<i<k$, there exists $s:\Delta^n\to X$ such that $s\circ j=u$ and
+  $p\circ s=v$.
+\end{definition}
+
+\begin{remark}
+  An simplicial set $X$ is an $\infty$-category if and only if the terminal map
+  $X\to\ast$ is an inner fibration.
+\end{remark}
+
+\begin{remark}
+  If $F:\mathcal{C}\to\mathcal{D}$ is any functor between (ordinary)
+  categories, then $NF:N\mathcal{C}\to N\mathcal{D}$ is an inner fibration, and
+  in fact, $NF$ has the \emph{unique} right lifting property against inner horn
+  inclusions.
+\end{remark}
+
+\begin{lemma}
+  The class of inner fibrations of simplicial sets is closed under
+  products and (transfinite) composition.
+\end{lemma}
+\begin{proof}
+  This follows more generally from the fact that any class of morphisms
+  characterized by a lifting property is closed under products and
+  (transfinite) composition.
+\end{proof}
+
+\begin{corollary}
+  If $\mathcal{C}$ is an $\infty$-category and $f:X\to \mathcal{C}$ is an inner
+  fibration of simplicial sets, then $X$ is also an $\infty$-category also.
+\end{corollary}
+
+\begin{lemma}
+  If $K$ is a simplicial set and $\mathcal{C}$ is an $\infty$-category, then
+  the simplicial maps
+  \[
+    \Fun(\sk_nK,\mathcal{C})\to\Fun(\sk_{n-1}K,\mathcal{C})
+  \]
+  (induced by the inclusions $\sk_{n-1}K\hookrightarrow\sk_nK$) is an inner
+  fibration of simplicial sets. In particular, $\Fun(\sk_nK,\mathcal{C})$ is an
+  $\infty$-category for all $n\geq -1$ (using the fact that
+  $\Fun(\sk_{-1}K,\mathcal{C})=\Fun(\emptyset,\mathcal{C})\cong \mathcal{C}$).
+\end{lemma}
+\begin{proof}
+  Recall we have pushout diagrams
+  \[\begin{tikzcd}
+    {\coprod_{\alpha\in K_n^\mathrm{nd}}\partial\Delta^n} & {\sk_{n-1}K} \\
+    {\coprod_{\alpha\in K_n^\mathrm{nd}}\Delta^n} & {\sk_{n}K}
+    \arrow[from=1-1, to=1-2]
+    \arrow[hook, from=1-1, to=2-1]
+    \arrow["{q_n}", from=1-2, to=2-2]
+    \arrow[from=2-1, to=2-2]
+  \end{tikzcd}\]
+  Then applying the functor $\Fun(-,\mathcal{C})$ yields the pullback square
+  \[\begin{tikzcd}[row sep=small]
+    {\Fun(\sk_{n}K,\mathcal{C})} & {\prod_{\alpha\in K_n^\mathrm{nd}}\Fun(\Delta^n,\mathcal{C})} \\
+    \\
+    {\Fun(\sk_{n-1}K,\mathcal{C})} & {\prod_{\alpha\in K_n^\mathrm{nd}}\Fun(\partial\Delta^n,\mathcal{C})}
+    \arrow[from=1-1, to=1-2]
+    \arrow["{\Fun(q_n,\mathcal{C})}"', from=1-1, to=3-1]
+    \arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=3-2]
+    \arrow[from=1-2, to=3-2]
+    \arrow[from=3-1, to=3-2]
+  \end{tikzcd}\]
+  One can check directly that if the map on the right is an inner fibration, so
+  is the map on the left. Thus, using the fact that the class of inner
+  fibrations is closed under products, we've reduced the proof to the case
+  $K=\Delta^n$, i.e., to showing that the restriction map
+  $\Fun(\Delta^n,\mathcal{C})\to\Fun(\partial\Delta^n,\mathcal{C})$ is an inner
+  fibration. In other words, we need to show that any lifting lifting problem
+  in $\Set_\Delta$ of the following form has a lift:
+  \[\begin{tikzcd}
+    {\Lambda^k_i} & {\Fun(\Delta^n,\mathcal{C})} \\
+    {\Delta^k} & {\Fun(\partial\Delta^n,\mathcal{C})}
+    \arrow[from=1-1, to=1-2]
+    \arrow[from=1-1, to=2-1]
+    \arrow[from=1-2, to=2-2]
+    \arrow[from=2-1, to=2-2]
+  \end{tikzcd}\]
+  This requires a nitty gritty combinatorial argument, which I choose to omit.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{function_complex_inf_cat}]
+  Apply the above lemma and the fact that the class of inner fibrations is
+  closed under transfinite composition.
+\end{proof}
+
+\section{An aside}
+
+Let's think about what the category $\Fun(\Delta^1,\mathcal{C})$ looks
+like. Clearly $\Fun(\Delta^1,\mathcal{C})_0$ is in canonical bijection with
+$\mathcal{C}_1$. Moreover, $\Fun(\Delta^1,\mathcal{C})_1$ is in canonical
+bijection with
+\[
+  \Hom_{\Set_\Delta}(N([1]\times[1]),\mathcal{C})\cong\Hom_\Cat([1]\times[1],h\mathcal{C}),
+\]
+i.e., the data of a commutative diagram in $h\mathcal{C}$.
+
+\end{document}

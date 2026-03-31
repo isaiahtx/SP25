@@ -1,0 +1,893 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 5}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Consider the ring $A:=\mathbb{F}_q[\tfrac{1}{t}]$ in the function field
+  $K:=\mathbb{F}_q(t)$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item Prove that $K$ is the field of fractions of $A$.
+    \begin{proof}
+      Clearly $K$ is a field containing $\Frac A$. On the other hand, let $x\in
+      K^\times$, then it suffices to show that there exists some nonzero $d\in
+      A$ such that $dx\in A$. Since $x\neq 0$, we can write $x=f/g$ for some
+      $f,g\in B=\mathbb{F}_q[t]$, say $n=\deg f$ and $m=\deg g$. Define
+      $d:=t^{-(n+m)}g$, and note $d$ is nonzero because $g$ and $t^{-(n+m)}$
+      are, and clearly $d\in A=\mathbb{F}_q[\frac{1}{t}]$. Then we have
+      $dx=t^{-(n+m)}f\in A$, as desired.
+    \end{proof}
+    \item Prove that $A$ is a Dedekind domain and a PID.
+    \begin{proof}
+      Write $B:=\mathbb{F}_q[t]$, then note we have an obvious isomorphism of
+      $\mathbb{F}_q$-algebras $B\to A$ sending $t\mapsto\frac{1}{t}$ (it is
+      straightforward to check that this map is a ring morphism which is both
+      injective and surjective). $B$ is known to be a PID (in fact, it is a
+      Euclidean domain as it has a division algorithm), and in particular, a
+      Dedekind domain. Thus $A$ is a PID and a Dedekind domain also, as
+      desired.
+    \end{proof}
+    \item Recall that in class, we introduced an absolute value
+    $|\cdot|_\infty$ on $K$ defined by
+    \[
+      |x|_\infty:=q^{\deg(f)-\deg(g)}
+    \]
+    where $f$ and $g$ are in the polynomial ring $B:=\mathbb{F}_q[t]$ such that
+    $x=f/g$. Let $\mathfrak{m}$ be the prime ideal of $A$ generated by
+    $\tfrac{1}{t}$. Prove that
+    \[
+      |\cdot|_\infty=|\cdot|_\mathfrak{m}
+    \]
+    as absolute values on $K$.
+    \begin{proof}
+      Note that clearly since $\frac{1}{t}$ generates $\mathfrak{m}$,
+      $\frac{1}{t}$ generates the maximal ideal $\mathfrak{m}A_\mathfrak{m}$ of
+      the DVR $A_\mathfrak{m}$.
+
+      Since $|\cdot|_\infty$ and $|\cdot|_\mathfrak{m}$ are both absolute
+      values, they agree at $0$. Now, choose some nonzero $x=f/g\in K$, so
+      $f,g\neq 0$. Unravelling definitions it suffices to show that
+      \[
+        |A/\mathfrak{m}|^{-v_\mathfrak{m}(x)}=q^{\deg f-\deg g}.
+      \]
+      Note $A/\mathfrak{m}=\mathbb{F}_q$, meaning $|A/\mathfrak{m}|=q$, so it
+      further suffices to show that $v_\mathfrak{m}(x)=\deg g-\deg f$, i.e.,
+      that we can write
+      \[
+        \frac{f}{g}=u\left(\frac{1}{t}\right)^{\deg g-\deg f}
+      \]
+      for some unit $u\in A_\mathfrak{m}$. This holds if and only if
+      \[
+        u
+        :=t^{\deg g-\deg f}\frac{f}{g}
+        =\frac{t^{-\deg f}f}{t^{-\deg g}g}
+      \]
+      is a unit in $A_\mathfrak{m}$. Note that both $t^{-\deg f}f$ and
+      $t^{-\deg g}g$ are elements of $A$ with nonzero constant terms, i.e.,
+      they both belong to $A\setminus\mathfrak{m}$, and therefore become units
+      in $A_\mathfrak{m}$. Hence $u$ is a quotient of units in
+      $A_\mathfrak{m}$, so $u$ itself is a unit in $A_\mathfrak{m}$, as
+      desired.
+    \end{proof}
+    \item Given a nonzero prime ideal $\mathfrak{p}$ of $A$ that is not
+    $\mathfrak{m}$ defined above, prove that there exists a nonzero prime ideal
+    $\mathfrak{q}$ of $B$ such that
+    \[
+      |\cdot|_\mathfrak{p}=|\cdot|_\mathfrak{q}
+    \]
+    as absolute values on $K$.
+    \begin{proof}
+      Suppose $\mathfrak{p}\leq A$ is a nonzero prime that is not equal to
+      $\mathfrak{m}=\frac{1}{t}A$. Since $A$ is a PID we can write
+      $\mathfrak{p}=\pi A$ for some prime element $\pi\in A$. Let $n=\deg \pi$,
+      so $n>0$, and define $\widetilde{\pi}:=t^n\pi$. Note that
+      $\widetilde{\pi}\in B$. Write $\mathfrak{q}:=\widetilde{\pi}B\leq B$. We
+      make the following claims:
+      \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+        \item $\widetilde{\pi}$ is a prime element of $B$, i.e., $\mathfrak{q}$
+        is a prime ideal of $B$.
+        \item $|A/\mathfrak{p}|=|B/\mathfrak{q}|$.
+        \item $t^k\in A\setminus\mathfrak{p}$ for all $k\leq 0$, in particular,
+        $t^m$ is a unit in $A_\mathfrak{p}$ for all $m\in\mathbb{Z}$.
+        \item $t^k\in B\setminus\mathfrak{q}$ for all $k\geq 0$, in particular,
+        $t^m$ is a unit in $B_\mathfrak{q}$ for all $m\in\mathbb{Z}$.
+        \item $v_\mathfrak{q}(\pi)=1$.
+        \item If $f\in A\setminus \mathfrak{p}$, then $t^{\deg f}f\in
+        B\setminus\mathfrak{q}$.
+        \item $(A_\mathfrak{p})^\times\subseteq (B_\mathfrak{q})^\times$, and
+        in particular, $v_\mathfrak{q}(u)=0$ for all units
+        $u\in(A_\mathfrak{p})^\times$.
+      \end{enumerate}
+      First, suppose the above statements were true and let $x\in
+      K^\times$. Write $m:=v_\mathfrak{p}(x)$, so that $x=\pi^mu$ for some unit
+      $u\in A_\mathfrak{p}$. Then since $v_\mathfrak{q}:K^\times\to\mathbb{Z}$
+      is a homomorphism, we have
+      \[
+        v_\mathfrak{q}(x)
+        =v_\mathfrak{q}(\pi^mu)
+        =m\cdot v_\mathfrak{q}(\pi)+v_\mathfrak{q}(u)
+        \overset{(\ast)}=m
+        =v_\mathfrak{p}(x),
+      \]
+      where the equality marked $(\ast)$ follows by items (e) and (g)
+      above. Then since $|A/\mathfrak{p}|=|B/\mathfrak{q}|$ (item (b)), it
+      further follows that $|x|_\mathfrak{p}=|x|_\mathfrak{q}$, as desired. Now
+      it remains to prove each claim.
+
+      \textbf{Claim (a).} Since $B$ is a PID, in order to show that
+      $\widetilde{\pi}$ is prime in $B$, it suffices to show that
+      $\widetilde{\pi}$ is irreducible in $B$. Suppose for the sake of a
+      contradiction that $\widetilde{\pi}$ were reducible, so we could write
+      $\widetilde{\pi}=fg$ for some non-units $f,g\in B$. In particular, $\deg
+      f,\deg g>0$ and $\deg f+\deg g=\deg\widetilde{\pi}=n$, so that
+      \[
+        \pi
+        =t^{-n}\widetilde{\pi}
+        =t^{-\deg f}f\cdot t^{-\deg g}g.
+      \]
+      The elements $t^{-\deg f}f,t^{-\deg g}g\in A$ have nonzero degree, and
+      are therefore not units in $A$. Thus we reach a contradiction of
+      primality of $\pi$, as desired.
+
+      \textbf{Claim (b).} By claim (a), $\widetilde{\pi}\in B=\mathbb{F}_q[t]$
+      is an irreducible degree $n$ polynomial, so that
+      $|B/\mathfrak{q}|=p^n$. Thus it remains to show that
+      $|A/\mathfrak{p}|=p^n$. To see this, recall we have an isomorphism of
+      $\mathbb{F}_q$-algebras $\sigma:A\to B$ sending $\frac{1}{t}\mapsto
+      t$. Thus, it follows that
+      \[
+        |A/\mathfrak{p}|
+        =|B/\sigma(\mathfrak{p})|
+        =|B/(\sigma(\pi))|.
+      \]
+      Note that $\sigma(\pi)$ is prime in $B$ because $\pi$ is prime in $A$ and
+      $\sigma$ is an isomorphism $A\to B$. Moreover, clearly since $\deg
+      \pi=n$, $\deg\sigma(\pi)=n$. Thus the desired result follows.
+
+      \textbf{Claim (c).} Clearly $t^0=1\notin\mathfrak{p}$. Now suppose for
+      the sake of a contradiction that some positive power of $\frac{1}{t}$
+      belonged to $\mathfrak{p}$. Then by primality of $\mathfrak{p}$, it
+      follows that $\frac{1}{t}\in\mathfrak{p}$, so
+      $\mathfrak{m}=\frac{1}{t}A\subseteq\mathfrak{p}$. By maximality of
+      $\mathfrak{m}$ and primality of $\mathfrak{p}$, we get
+      $\mathfrak{p}=\mathfrak{m}$, a contradiction.
+
+      \textbf{Claim (d).} Clearly $t^0=1\notin\mathfrak{q}$. Now suppose for
+      the sake of a contradiction that some positive power of $t$ belonged to
+      $\mathfrak{q}$. By primality of $\widetilde{\pi}$ (claim (a)), it would
+      follow that $t\in\mathfrak{q}$, so we can write $t=\widetilde{\pi}b$ for
+      some $b\in B$. Write $\widetilde{b}:=t^{-\deg b}b$ and $\ell=1-n-\deg
+      b$. Note that $\widetilde{b}\in A$ and $\ell\leq 0$ since $n>0$ and $\deg
+      b\geq 0$. Then since $\widetilde{\pi}=t^n\pi$, we'd have that
+      \[
+        t=t^n\pi b
+        \implies t^\ell=\pi\widetilde{b}\in\pi A=\mathfrak{p}.
+      \]
+      By claim (c), this is an impossibility; we reach the desired
+      contradiction.
+
+      \textbf{Claim (e).} We have $\pi=\widetilde{\pi}t^{-n}$, $t^{-n}$ is a
+      unit in $B_\mathfrak{q}$ (claim (d)), and $\widetilde{\pi}$ is a
+      uniformizer for the DVR $B_\mathfrak{q}$, so $v_\mathfrak{q}(\pi)=1$, as
+      desired.
+
+      \textbf{Claim (f).} Let $f\in A\setminus\mathfrak{p}$, then we wish to
+      show that $t^{\deg f}\in B\setminus\mathfrak{q}$. Clearly $t^{\deg f}f\in
+      B$; suppose for the sake of a contradiction that $t^{\deg f}f\in
+      \mathfrak{q}=\widetilde{\pi}B$, so that we can write $t^{\deg
+      f}f=\widetilde{\pi}b$ for some $b\in B$. Write $\widetilde{b}:=t^{-\deg
+      b}b$ and $\ell=\deg f-n-\deg b$. Note that $\widetilde{b}\in A$, and
+      since $\widetilde{\pi}=t^n\pi$, we have
+      \[
+        t^{\deg f}f=t^n\pi b
+        \implies t^\ell f=\pi\widetilde{b}\in\pi A=\mathfrak{p}.
+      \]
+      \begin{itemize}[noitemsep]
+        \item If $\ell\leq 0$, then we have $t^\ell,f\in A$ and $t^\ell
+        f\in\mathfrak{p}$. But $t^\ell\not\in\mathfrak{p}$ by claim (c), and
+        $f\notin\mathfrak{p}$ by assumption, so we reach a contradiction of
+        primality of $\mathfrak{p}$. 
+        \item On the other hand, if $\ell >0$, then we have
+        \[
+          f=\pi\widetilde{b}t^{-\ell}\in\pi A=\mathfrak{p},
+        \]
+        a contradiction.
+      \end{itemize}
+
+      \textbf{Claim (g).} Let $u\in(A_\mathfrak{p})^\times$, then we wish to
+      show that $u\in (B_\mathfrak{q})^\times$. Since
+      $u\in(A_\mathfrak{p})^\times$, we can write $u=\frac{f}{g}$ for some
+      $f,g\in A\setminus\mathfrak{p}$. Then note that
+      \[
+        u=t^{\deg g-\deg f}\frac{t^{\deg f}f}{t^{\deg g}g}.
+      \]
+      By claim (d), $t^{\deg g-\deg f}$ is a unit in $B_{\mathfrak{q}}$, and by
+      claim (f), $t^{\deg f}f$ and $t^{\deg g}g$ are units in
+      $B_{\mathfrak{q}}$, so it follows $u$ is a unit in $B_{\mathfrak{q}}$ as
+      well, as desired.
+    \end{proof}
+  \end{enumerate}
+
+  \pagebreak
+  \begin{lemma}\label{quadratic_xtnsns}
+    Let $K$ be a field with $\chr K\neq 2$. Then there is a bijection between
+    \begin{align*}
+      (K^\times/K^{\times 2})\setminus\{K^{\times 2}\}&\leftrightarrow\{\text{isomorphism classes of quadratic extensions }L/K\} \\
+      [d]&\mapsto K[\sqrt{d}].
+    \end{align*}
+  \end{lemma}
+  \begin{proof}
+    First of all, we show this correspondence is surjective. Let $L/K$ be a
+    quadratic extension. Choose some $\alpha\in L$ such that $\{1,\alpha\}$
+    forms a $K$-basis for $L$; it follows that $L=K(\alpha)$. Let
+    $f=x^2+bx+c\in K[x]$ be the minimal polynomial of $\alpha$ over $K$. Set
+    $d:=(2\alpha+b)^2$ and $\sqrt{d}:=2\alpha+b$. Note that $d\neq 0$ ---
+    otherwise we'd have $2\alpha+b=0\implies \alpha=-b/2\in K$ ($2$ is a unit
+    in $K$ because $\chr K\neq 2$), a contradiction. Moreover, we have
+    \[
+      d
+      =4\alpha^2+4\alpha b+b^2
+      =4(\alpha^2+b\alpha)+b^2
+      =-4c+b^2\in K,
+    \]
+    so $d\in K^\times$. Note that if $d$ were a perfect square in $K$, say
+    $d=e^2$ for some $e\in K^\times$, then we'd have that $2\alpha+b$ and $e$
+    are both roots of the polynomial $x^2-d= (x-e)(x+e)\in K[x]$, so we must
+    have $2\alpha+b=\pm e$, which would imply $\alpha=\frac{-b\pm e}{2}\in K$,
+    a contradiction. Clearly $K[\sqrt{d}]\subseteq K(\alpha)$ by definition,
+    and $\alpha=\frac{\sqrt{d}-b}{2}\in K[\sqrt{d}]$, so the opposite inclusion
+    holds. Thus we've shown $L=K[\sqrt{d}]$ for some $d\in K^\times\setminus
+    K^{\times 2}$, as desired.
+
+    Next we claim the correspondence is injective. To see this, suppose
+    $K[\sqrt{d}]\cong K[\sqrt{e}]$ for some $d,e\in K^\times\setminus K^{\times
+    2}$. Then we wish to show that $d/e\in K^{\times 2}$. Note that since
+    $d,e\in K^\times\setminus K^{\times 2}$, we know $\{1,\sqrt{d}\}$ forms a
+    $K$-basis for $K[\sqrt{d}]$, and $\{1,\sqrt{e}\}$ forms a $K$-basis for
+    $K[\sqrt{e}]$. Let $\varphi:K[\sqrt{d}]\to K[\sqrt{e}]$ by an isomorphism
+    of $K$-extensions, so we can write $\varphi(\sqrt{d})=a+b \sqrt{e}$. Then
+    since $\varphi$ is the identity on $K$, we have
+    \[
+      d
+      =\varphi(d)
+      =\varphi(\sqrt{d})^2
+      =a^2+b^2e+2ab \sqrt{e}
+      \implies
+      \begin{cases}
+        a^2+b^2e=d \\
+        2ab = 0.
+      \end{cases}
+    \]
+    Since $2ab=0$ and $2\neq 0$ in $K$, either $a=0$ or $b=0$. Note that $b\neq
+    0$ as otherwise we'd have $a^2=d$, a contradiction of the fact that $a\in
+    K^\times\setminus K^{\times 2}$. Thus we must have $b=0$. Then we get
+    $b^2e=d$, so $d/e=b^2\in K^{\times 2}$, as desired.
+  \end{proof}
+
+  \begin{lemma}\label{squares_in_Q_2}
+    If $\zeta\in\mathbb{Q}_2^\times$, then $\zeta$ is a square (an element of
+    $\mathbb{Q}_2^{\times 2}$) if and only if $\zeta=2^nu$ where
+    $n\in\mathbb{Z}$ is even and $u\in\mathbb{Z}_2^\times$ satisfies $u\equiv
+    1\bmod 8$.
+  \end{lemma}
+  \begin{proof}
+    First suppose $n\in\mathbb{Z}$ is even and $u\in\mathbb{Z}_2^\times$ satisfies $u\equiv 1\bmod 8$ in $\mathbb{Z}_2$. Then we claim $\zeta:=2^nu\in\mathbb{Q}_2^{\times 2}$. We apply Theorem 7.32 (Newton's lemma) with $f(x)=x^2-u$ and $a_0=1$: Since $u\equiv 1\bmod 8$ in $\mathbb{Z}_2$, we can write $u=1+8b$ for some $b\in\mathbb{Z}_2$. Then we have
+    \[
+      |f(a_0)|_2
+      =|-8b|_2
+      =|8|_2|b|_2
+      \leq \frac{1}{8},
+    \]
+    where the last inequality follows because $b\in\mathbb{Z}_2$, so $|b|_2\leq
+    1$. Moreover, we have
+    \[
+      |f'(a_0)|_2
+      =|2|_2
+      =\frac{1}{2},
+    \]
+    so indeed $|f(a_0)|_2<|f'(a_0)|_2^2$, so by the Theorem, $f$ has a root in
+    $\mathbb{Z}_2$, i.e., $u$ is a square in $\mathbb{Z}_2$, as desired, say
+    $u=a^2$ for some $a\in\mathbb{Z}_2$. Then clearly $\zeta=(2^{n/2}a)^2$ is a
+    square in $\mathbb{Q}_2^\times$, as desired.
+
+    On the other hand, suppose $\zeta\in\mathbb{Q}_2^\times$ is a square, say
+    $\zeta=\xi^2$, and write $\zeta=2^nu$ and $\xi=2^mv$ for some
+    $n,m\in\mathbb{Z}$ and $u,v\in\mathbb{Z}_2^\times$, so
+    $2^{2m}v^2=2^nu$. Then
+    \[
+      \frac{1}{2m}
+      =|2^{2m}v^2|_2
+      =|2^nu|_2:wq
+      =\frac{1}{n},
+    \]
+    so we get $n=2m$ is even, as desired. Then $2^nv^2=2^nu$ implies that
+    $u=v^2$ is a square in $\mathbb{Z}_2^\times$. Now, we wish to show that
+    $u\equiv 1\bmod 8$. This is clear: Since $u=v^2$, passing to
+    $\mathbb{Z}_2/(8)=\mathbb{Z}/8\mathbb{Z}$, we get that $u\equiv v^2\bmod
+    8$. One can directly check that the only square in $\mathbb{Z}/8\mathbb{Z}$
+    is $1$, so we must have that $u\equiv 1\bmod 8$, as desired.
+  \end{proof}
+
+  \begin{lemma}\label{z2xmz2x2x12cqx2mq2x2}
+    There is a bijection
+    \[
+      \varphi:\mathbb{Z}_2^\times/\mathbb{Z}_2^{\times 2}\times\{1,2\} \xrightarrow{\cong}\mathbb{Q}^\times_2/\mathbb{Q}_2^{\times 2}
+    \]
+    sending $([a],n)$ to $[na]$.
+  \end{lemma}
+  \begin{proof}
+    To see this is well-defined, suppose $a,b\in\mathbb{Z}_2^\times$ represent
+    the same coset in $\mathbb{Z}_2^\times/\mathbb{Z}_2^{\times 2}$, i.e.,
+    $a/b$ is a square in $\mathbb{Z}_2^\times$, say $a/b=u^2$. Then clearly
+    $[a]=[b]$ as $a/b\in\mathbb{Q}_2^{\times 2}$, and $[2a]=[2b]$ as
+    $2a/2b=a/b=u^2$ is a square also.
+
+    Next we show injectivity. Suppose $a,b\in \mathbb{Z}_2^\times$. First of
+    all, we claim $\varphi([a],1)\neq\varphi([b],2)$ in
+    $\mathbb{Q}_2^\times/\mathbb{Q}_2^{\times 2}$. Indeed, suppose for the sake
+    of a contradiction this held, so $a/2b=c^2$ for some
+    $c\in\mathbb{Q}_2^\times$. Then $a=2bc^2$. Taking absolute values yields
+    \[
+      1=|a|_2=|2bc^2|_2=|2|_2|b|_2|c|_2^2=\frac{1}{2}|c|_2^2\implies |c|_2^2=2,
+    \]
+    but this is impossible, as the only nonzero values achieved by $|\cdot|_2$
+    are the values $2^n$ for $n\in\mathbb{Z}$, and $\sqrt{2}$ is not one of
+    these values. Now, suppose $\varphi([a],n)=\varphi([b],n)$, where
+    $n\in\{1,2\}$. Then it follows that $\frac{a}{b}=\frac{na}{nb}$ is a square
+    in $\mathbb{Q}_2^\times$, say $a/b=c^2$. Then note 
+    \[
+      |c|_2^2=|a/b|_2=1\implies |c|_2=1\implies c\in\mathbb{Z}^\times_2,
+    \]
+    so in fact $a$ and $b$ represent the same coset in
+    $\mathbb{Z}_2^\times/\mathbb{Z}_2^{\times 2}$, as desired.
+
+    Finally, we show surjectivity. Let $\zeta\in\mathbb{Q}_2^\times$, so we can
+    write $\zeta=2^nu$ for some $n\in\mathbb{Z}$. Let $m:=2$ if $n$ is odd, and
+    let $m:=1$ if $n$ is even. Then as cosets in
+    $\mathbb{Q}_2^\times/\mathbb{Q}_2^{\times 2}$, it is clear that
+    $\varphi([u],m)\defeq [mu]=[\zeta]$, because $\zeta/mu$ is an even power of
+    $2$, and therefore belongs to $\mathbb{Q}_2^{\times 2}$.
+  \end{proof}
+
+  \begin{lemma}\label{Z2xmZ2x2_Z8}
+    There is an isomorphism of groups
+    \[
+      \mathbb{Z}_2^\times/\mathbb{Z}_2^{\times 2}
+      \xrightarrow{\cong}(\mathbb{Z}/8\mathbb{Z})^\times
+    \]
+    sending $[u]$ to the image of $u$ in
+    $\mathbb{Z}_2/(8)=\mathbb{Z}/8\mathbb{Z}$. Moreover, the elements $1,3,5,7$
+    are representatives of the cosets of
+    $\mathbb{Z}_2^\times/\mathbb{Z}_2^{\times 2}$.
+  \end{lemma}
+  \begin{proof}
+    The quotient map $\mathbb{Z}_2\to\mathbb{Z}_2/(8)=\mathbb{Z}/8\mathbb{Z}$
+    is a ring homomorphism, so taking units we get a homomorphism of groups
+    $\varphi:\mathbb{Z}_2^\times\to(\mathbb{Z}/8\mathbb{Z})^\times$. By
+    \autoref{squares_in_Q_2}, the kernel of this homomorphism is the subgroup
+    $\mathbb{Z}_2^{\times 2}$, so by the first isomorphism theorem it suffices
+    to show that $\varphi$ is surjective.
+
+    Note every even element of $\mathbb{Z}/8\mathbb{Z}$ is a zero divisor
+    (since $4a\equiv 0\bmod 8$ if $a$ is even), so no even element of
+    $\mathbb{Z}/8\mathbb{Z}$ is a unit. One can check that $1,3,5,7$ are all
+    units, as $1\cdot 1=1$, $3\cdot 3=9\equiv 1\bmod 8$, $5\cdot 5=25\equiv
+    1\bmod 8$, and $7\cdot 7=49\equiv 1\bmod 8$. Since $3$, $5$, and $7$ are
+    all integers coprime to $2$, we have that $|3|_2=|5|_2=|7|_2=1$. Hence
+    $1,3,5,7\in\mathbb{Z}_2^\times$, so $\varphi$ is surjective, as desired.
+  \end{proof}
+
+  \item Milne Problem 7-5. Find all quadratic extensions of $\mathbb{Q}_2$.
+
+  \bigskip
+
+  They are $\mathbb{Q}[\sqrt{d}]$ for $d=2,3,5,6,7,10,14$.
+  \begin{solution}
+    By the above lemmas, we have bijections
+    \begin{align*}
+      \{1,3,5,7\}\times\{1,2\}\setminus\{(1,1)\}
+      &\cong\mathbb{Z}_2^\times/\mathbb{Z}_2^{\times 2}\times\{1,2\} \setminus\{(\mathbb{Z}_2^{\times 2},1)\}
+      & (\text{\autoref{Z2xmZ2x2_Z8}})\\
+      &\cong\mathbb{Q}_2^\times/\mathbb{Q}_2^{\times 2} \setminus\{\mathbb{Q}_2^{\times 2}\}
+      &(\text{\autoref{z2xmz2x2x12cqx2mq2x2}}) \\
+      &\cong\{\text{isomorphism classes of quadratic extensions }L/\mathbb{Q}_2\}
+      &(\text{\autoref{quadratic_xtnsns}})
+    \end{align*}
+    sending $(a,b)\mapsto\mathbb{Q}_2[\sqrt{ab}]$, so the desired result
+    follows.
+  \end{solution}
+
+  \pagebreak
+  \begin{lemma}\label{cyclotomic_qp_extension_degree}
+    Let $n$ be a positive integer coprime to a prime $p$, and let $\zeta_n$ be
+    a primitive $n^{\text{th}}$ root of unity in some algebraic closure of
+    $\mathbb{Q}_p$. Then $[\mathbb{Q}_p(\zeta_n):\mathbb{Q}_p]=k$, where $k$ is
+    the smallest positive integer satisfying $p^k-1\equiv 0\bmod n$.
+  \end{lemma}
+  \begin{proof}
+    Note the extension $L/\mathbb{Q}_p$ is finite, and separable, because
+    $L/\mathbb{Q}_p$ is a characteristic zero extension. Thus by Theorem 7.38,
+    $|\cdot|_p$ extends uniquely to a complete, discrete absolute value
+    $|\cdot|_p$ on $L$. Let $A:=\{\alpha\in L:|\alpha|_p\leq 1\}$ be the
+    valuation ring of $L$, with unique maximal ideal $\mathfrak{m}:=\{\alpha\in
+    L:|\alpha|_p<1\}$ (Proposition 7.6). Write $\kappa:=A/\mathfrak{m}$ for the
+    residue field of $L$. Note clearly $\mathbb{Z}_p\subseteq A$ and
+    $p\in\mathfrak{m}$, so it follows that
+    $\kappa\supseteq\mathbb{Z}_p/(p)=\mathbb{F}_p$ (the last equality is Lemma
+    7.25).
+
+    Let $f\in\mathbb{Q}_p[x]$ be the minimal polynomial of $\zeta_n$ over
+    $\mathbb{Q}_p$; note that $f$ divides
+    \[
+      x^n-1=\prod_{j=0}^{n}(x-\zeta_n^j).
+    \]
+    Thus the coefficients of $f$ are sums of products of powers of
+    $\zeta_n$. Since
+    \[
+      |\zeta_n|^n_p=|\zeta_n^n|_p=|1|_p=1
+    \]
+    and $\mathbb{R}_{>0}$ is torsion free, it follows that $|\zeta_n|_p=1$, so
+    $\zeta_n\in A$. Hence $f\in A[x]\cap\mathbb{Q}_p[x]=\mathbb{Z}_p[x]$. Write
+    $\overline{f}=f\bmod p$ for the residue of $f$ in
+    $\mathbb{Z}_p/(p)=\mathbb{F}_p$, and write
+    $\overline{\zeta}_n=\zeta\bmod\mathfrak{m}$ for the residue of $\zeta_n$ in
+    $\kappa$. We claim that:
+    \begin{enumerate}[label={(\alph*)}]
+      \item $\overline{\zeta}_n$ is a primitive $n^\text{th}$ root of unity in
+      $\kappa$.
+      \item $\overline{f}$ is the minimal polynomial of $\overline{\zeta}_n$
+      over $\mathbb{F}_p$.
+    \end{enumerate}
+    Supposing these were true, we would be done: By claim (a),
+    $\overline{\zeta}_n$ is algebraic over $\mathbb{F}_p$, so it lives in some
+    finite extension of $\mathbb{F}_p$. Recall that a finite extension
+    $F/\mathbb{F}_p$ of degree $k$ is a field of order $p^k$ for some $k>0$, in
+    which case the elements of $F$ are precisely the roots of $x^{p^k}-x$. Thus
+    $[\mathbb{F}_p(\overline{\zeta}_n):\mathbb{F}_p]$ is precisely the smallest
+    integer $k>0$ such that
+    \[
+      \overline{\zeta}_n^{p^k}-\overline{\zeta}_n=0
+      \iff \overline{\zeta}_n^{p^k-1}=1
+      \iff p^k-1\equiv 0\bmod n,
+    \]
+    where the last $\iff $ follows by claim (a). Then by claim (b),
+    $\deg\overline{f}=[\mathbb{F}_p(\overline{\zeta}_n):\mathbb{F}_p]$, and
+    clearly $[L:\mathbb{Q}_p]=\deg f=\deg \overline{f}$ since $f$ is the
+    minimal polynomial of $\zeta_n$, so the Lemma would be proven. It remains
+    to prove the claims.
+
+    \textbf{Claim (a).} Clearly $\overline{\zeta}_n^n=1$, since
+    $\zeta_n^n=1$. Then in order to show $\overline{\zeta}_n$ is a primitive
+    $n^\text{th}$ root of unity in $\kappa$, it suffices to show that
+    $\overline{\zeta}_n^d\neq 1$ for all $0<d<n$. Unravelling definitions, it
+    further suffices to show that $1-\zeta^n_d\notin\mathfrak{m}$, which holds
+    if and only if $1-\zeta^n_d$ is a unit in $A$. To that end, note that since
+    $n$ and $p$ are coprime, $|n|_p=1$, so $n$ is a unit in $A$, meaning
+    $1/n\in A$. Then writing
+    \[
+      g
+      =x^{n-1}+x^{n-2}+\cdots+x+1
+      =\frac{x^n-1}{x-1}
+      =\prod_{j=1}^{n-1}(x-\zeta_n^d),
+    \]
+    note we have
+    \begin{equation}\label{unit_eqn}
+      (1-\zeta_n^d)\cdot\frac{1}{n}\prod_{\substack{1\leq j<n\\j\neq d}}(1-\zeta_n^j)
+      =\frac{1}{n}g(1)
+      =\frac{1}{n}n
+      =1,
+    \end{equation}
+    so indeed $1-\zeta_n^d$ is a unit in $A$, as desired.
+
+    \textbf{Claim (b).} Clearly $\overline{f}$ is monic and satisfies
+    $\overline{f}(\overline{\zeta}_n)=f(\zeta_n)=0\bmod\mathfrak{m}$. It
+    remains to show $\overline{f}$ is irreducible in $\mathbb{F}_p[x]$. Suppose
+    for the sake of a contradiction that $\overline{f}$ factored as
+    $\overline{f}=gh$ for some (monic, WLOG) nonconstant $g,h\in
+    \mathbb{F}_p[x]$. Note that $\overline{f}$ is separable. This is because it
+    divides $x^n-1$, and $x^n-1$ is separable because its derivative is $nx$,
+    which is nonzero because $n$ is coprime to $p$. Then we claim $g$ and $h$
+    are coprime in $\mathbb{F}_p[x]$. If this were not the case, then $g$ and
+    $h$ would share some common nonconstant factor, meaning $g$ and $h$ would
+    share a root --- a contradiction of the fact that $\overline{f}=gh$ is
+    separable, and therefore has no multiple roots. Thus by Hensel's lemma, the
+    factorizationt $\overline{f}=gh$ would lift to a factorization of $f$ in
+    $\mathbb{Z}_p[x]$, a contradiction of the fact that $f$ is irreducible over
+    $\mathbb{Q}_p[x]$.
+%
+%    Now we wish to show claim (2). To that end, first we claim that $L/K$ is
+%    unramified. Write $e$ for the ramification index of $L/K$, and note that by
+%    Corollary 7.42, we have
+%    \[
+%      \deg\overline{f}
+%      =[L:\mathbb{Q}_p]
+%      =e[\kappa:\mathbb{F}_p]
+%      \geq e[\mathbb{F}_p(\overline{\zeta}_n):\mathbb{F}_p]
+%      =e \deg\overline{f},
+%    \]
+%    which, since $e\geq 1$, is only possible if $e=1$, as desired. 
+%    Note we've also shown that $\kappa=\mathbb{F}_p(\overline{\zeta}_n)$.
+%
+%    Now, by Proposition 7.50, we have an isomorphism
+%    $\Gal(L/\mathbb{Q}_p)\to\Gal(\mathbb{F}_p(\overline{\zeta}_n)/\mathbb{F}_p)$. Explicitly,
+%    from the proof of Proposition 7.50, we know that this isomorphism is
+%    constructed as follows: Elements of $\Gal(L/\mathbb{Q}_p)$ preserve $A$ and
+%    $\mathfrak{m}$, so we get a map
+%    $\Gal(L/\mathbb{Q}_p)\to\Gal(\kappa/\mathbb{F}_p)$, this map turns out to
+%    be an isomorphism.
+%
+%    Since $[\kappa:\mathbb{F}_p]=k$, a standard result from Galois theory tells
+%    us that $\Gal(\kappa/\mathbb{F}_p)$ is cyclic of order $k$, generated by
+%    the Frobenius automorphism sending $a\mapsto a^p$. Thus, in order to show
+%    claim (2), it suffices to show that the automorphism
+%    $\sigma:\zeta_n\mapsto\zeta_n^p$ in $\Gal(L/\mathbb{Q}_p)$ determines the
+%    Frobenius automorphism on $\kappa$, i.e., that given $a\in A$, that
+%    $\sigma(a)\equiv a^p\bmod\mathfrak{m}$. This is clear, as
+%    $\sigma(\zeta_n)\equiv \zeta_n^p\bmod\mathfrak{m}$, clearly, and the
+%    residue $\overline{\zeta}_n$ generates $\kappa$ as a ring, and the
+%    Frobenius map is a ring homomorphism, so the desired result follows.
+  \end{proof}
+
+  \begin{lemma}\label{log_pn}
+    Fix a prime $p$, and for each positive integer coprime to $n$, define
+    $\alpha(n)$ to be the smallest positive integer such that
+    $p^{\alpha(n)}-1\equiv 0\bmod n$. Then $\alpha(n)>\log_p(n)$.
+  \end{lemma}
+  \begin{proof}
+    Because $p>1$ and $\alpha(n)>0$, we have $p^{\alpha(n)}-1>0$, so
+    \[
+      p^{\alpha(n)}-1\equiv 0\bmod n
+      \implies p^{\alpha(n)}-1\geq n
+      \implies p^{\alpha(n)}>n
+      \implies \alpha(n)>\log_p(n).\qedhere
+    \]
+  \end{proof}
+
+  \item Milne Problem 7-7. Fix an algebraic closure $\mathbb{Q}^\al_p$ of
+  $\mathbb{Q}_p$, and for each $n$ prime to $p$, let $\zeta_n$ be a primitive
+  $n^\text{th}$ root of $1$. Show that a finite extension $K$ of $\mathbb{Q}_p$
+  can contain only finitely many $\zeta_n$'s. Deduce that the Cauchy sequence
+  $\sum\zeta_np^n$ does not converge to an element of $\mathbb{Q}^\al_p$.
+  \begin{proof}
+    Let $\alpha(n)$ be defined as in \autoref{log_pn}, then by
+    \autoref{cyclotomic_qp_extension_degree}, if $K$ is a finite extension of
+    $\mathbb{Q}_p$ and $\zeta_n\in K$, then we must have
+    $[K:\mathbb{Q}_p]>\log_p(n)$, so $K$ can only contain finitely many
+    $\zeta_n$'s.
+
+    Now, suppose for the sake of a contradiction that $\sum\zeta_np^n$
+    converged to some $\beta\in\mathbb{Q}_p^\al $, so $K:=\mathbb{Q}_p[\beta]$
+    is a finite extension of $\mathbb{Q}_p$. Let
+    $\beta_t:=\sum_{n=1}^{t}\zeta_np^n$. Then we claim $\beta_t\in K$. This
+    would clearly imply $\zeta_n\in K$ for all $n$ ($\zeta_n$ is equal to
+    $\beta_n$ minus all the smaller $\beta_t$'s, divided by $p^n$), yielding
+    the desired contradiction.
+
+    It remains to show $\beta_t\in K$. In what follows, write $|\cdot|_p$ for
+    the unique extension of the $p$-adic absolute value on $\mathbb{Q}_p$ to
+    $K$ (Theorem 7.38). By Krasner's lemma, it suffices to show that $\beta_t$
+    is further from its conjugates than it is from $\beta$. Let
+    $\sigma\in\Gal(K/\mathbb{Q}_p)$ be an automorphism not fixing $\beta_t$;
+    $\sigma$ must send each $\zeta_n$ to another root of $x^n-1$, i.e., to some
+    power of $\zeta_n$. Thus we can write
+    \[
+      \sigma\beta_t=\sum\zeta_n^{d_n}p^n,
+    \]
+    where each $d_n\in \{1,\ldots,n\}$, and at least one of the $d_n$'s is not
+    $1$. Then we have
+    \[
+      \left|\sigma\beta_t-\beta_t\right|_p
+      =\left|\sum(\zeta_n^{d_n}-\zeta_n)p^n\right|_p
+      =\left|\sum(\zeta_n^{d_n-1}-1)\zeta_np^{n}\right|_p.
+    \]
+    Note that 
+    \[
+      |\zeta_n|_p^n=|\zeta_n^n|_p=|1|_p=1\implies|\zeta_n|_p=1,
+    \]
+    so $\zeta_n$ is a unit in the valuation ring $A$ of $K$. Moreover, if
+    $\zeta_n^{d_n-1}\neq 1$ (so $d_n-1\notin n\mathbb{Z}$), then by Equation
+    \eqref{unit_eqn}, $\zeta_n^{d_n-1}-1$ is also a unit in the valuation ring
+    $K$ of $A$ (because $1/n\in K$ when $n$ is coprime to $p$), so
+    $|\zeta_n^{d_n-1}-1|_p=1$, also. Thus for each $n$ coprime to $p$, we have
+    \[
+      |(\zeta_n^{d_n-1}-1)\zeta_np^n|_p=\begin{cases}
+        0 & d_n\equiv 1\bmod n \\
+        p^{-n} & \text{else}.
+      \end{cases}
+    \]
+    Thus, by the discussion on pg.\ 109, it follows that
+    \[
+      |\sigma\beta_t-\beta_t|_p
+      =\max\{p^{-n}:n\leq t,\,d_n\not\equiv 1\bmod n\}
+      \geq p^{-t}.
+    \]
+    Thus we have
+    \[
+      |\beta-\beta_t|_p
+      =\left|\sum_{n>t}\zeta_np^n\right|_p
+      \leq\max\{|\zeta_np^n|:n>t\}
+      =p^{-t+1}
+      <p^{-t}
+      \leq|\sigma\beta_t-\beta_t|_p.\qedhere
+    \]
+  \end{proof}
+\end{enumerate}
+
+\end{document}

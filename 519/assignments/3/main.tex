@@ -1,0 +1,763 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 519 Assignment 3}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Let $(M,g)$ be a compact, oriented, Riemannian manifold. A form
+  $0\neq\omega\in\Omega^k(M)$. is called an eigenfunction of the
+  Beltrami-Laplace operator $\Delta$ with eigenvalue $\lambda\in\mathbb{R}$ if:
+  \[
+    \Delta\omega=\lambda\omega.
+  \]
+  For a fixed eigenvalue $\lambda$ the corresponding eigenfunctions form a
+  subspace $E_\lambda^k\subseteq\Omega^k(M)$. Show that:
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item The eigenvalues of the Laplacian are all nonnegative.
+    \begin{proof}
+      Suppose $\omega\in\Omega^k(M)$ is an eigenfunction of $\Delta$ with
+      eigenvalue $\lambda\in\mathbb{R}$. Then we have
+      \[
+        \lambda\|\omega\|^2
+        =(\lambda\omega,\omega)
+        =(\Delta\omega,\omega)
+        =( dd^*\omega,\omega)+( d^*d\omega,\omega)
+        =\|d^*\omega\|^2+\|d\omega\|^2
+        \geq 0.
+      \]
+      Since $\omega\neq 0$ we know that $\|\omega\|^2>0$, so it follows that
+      necessarily $\lambda\geq 0$ also.
+    \end{proof}
+    \item The eigenspaces $E_\lambda^k$ are finite-dimensional.
+    \begin{proof}
+      Suppose for the sake of a contradiction that $E_{\lambda}^k$ was
+      infinite-dimensional for some $\lambda\geq 0$ and some $k$. Thus there
+      would exist some sequence $(\alpha_n)$ in $E^\lambda_k$ such that any
+      finite subset of the sequence is linearly independent. By Gram-Schmidt,
+      we can take this sequence to be orthonormal, so that $(
+      \alpha_n,\alpha_m)=\delta_{n,m}$. In particular, we have
+      \[
+        \|\alpha_n\|=1
+        \qquad\text{and}\qquad
+        \|\Delta\alpha_n\|=\|\lambda\alpha_n\|=\lambda\|\alpha_n\|=\lambda
+        \quad\text{for all }n.
+      \]
+      Thus by a theorem stated in Lecture 18, there exists a subsequence
+      $(\alpha_{n_k})$ which is Cauchy. But note by assumption given $n\neq
+      m\geq 1$, we have
+      \[
+        \|\alpha_n-\alpha_m\|^2
+        =\|\alpha_n\|^2+\|\alpha_m\|^2-2(\alpha_n,\alpha_m)
+        =\|\alpha_n\|^2+\|\alpha_m\|^2
+        =2,
+      \]
+      so it is impossible for $(\alpha_n)$ to admit a Cauchy subsequence. Hence
+      we reach a contradiction, as desired.
+    \end{proof}
+    \item The eigenspaces $E^k_\lambda$ and $E^k_{\lambda'}$ are orthogonal if
+    $\lambda\neq\lambda'$.
+    \begin{proof}
+      Let $\alpha\in E_\lambda^k$ and $\beta\in E_{\lambda'}^k$ where
+      $\lambda\neq\lambda'$. Then since $\Delta$ is self-adjoint, we have
+      \[
+        (\Delta\alpha,\Delta\beta)
+        =(\alpha,\Delta^2\beta)
+        =(\alpha,(\lambda')^2\beta)
+        =(\lambda')^2(\alpha,\beta)
+      \]
+      and
+      \[
+        (\Delta\alpha,\Delta\beta)
+        =(\Delta^2\alpha,\beta)
+        =(\lambda^2\alpha,\beta)
+        =\lambda^2(\alpha,\beta)
+      \]
+      Thus it follows
+      \[
+        (\lambda^2-(\lambda')^2)(\alpha,\beta)=0.
+      \]
+      Since $\lambda,\lambda'\geq 0$ and $\lambda\neq \lambda'$, it follows
+      that $\lambda^2-(\lambda')^2\neq 0$, so we must have $(\alpha,\beta)=0$,
+      as desired.
+    \end{proof}
+  \end{enumerate}
+
+  \pagebreak
+  \begin{lemma}\label{left-invariant-form-extension}
+    Let $G$ be a Lie group and $f\in\Lambda^kT_e^*G$, then there exists a
+    unique left-invariant element $\omega\in\Omega^k(G)$ such that
+    $\omega_e=f$.
+  \end{lemma}
+  \begin{proof}
+    By left-invariance, given $g\in G$ and $v_1,\ldots,v_k\in T_gG$, we must have
+    \begin{align*}
+      \omega_g(v_1,\ldots,v_k)
+      &=((L_{g^{-1}})^*\omega)_g(v_1,\ldots,v_k) \\
+      &=\omega_e((dL_{g^{-1}})_g(v_1),\ldots,(dL_{g^{-1}})_g(v_k)) \\
+      &=f((dL_{g^{-1}})_g(v_1),\ldots,(dL_{g^{-1}})_g(v_k)).
+    \end{align*}
+    Thus $\omega$ is indeed uniquely determined. Moreover each $\omega_g$ is
+    alternating and multilinear, since $f$ is alternating and multilinear, and
+    $(dL_{g^{-1}})_g$ is linear. Thus $g\mapsto\omega_g$ is a rough $k$-form,
+    to see it is smooth, let $X_1,\ldots,X_k$ be smooth vector fields on $G$,
+    then it suffices to show that the assignment
+    \[
+      g\mapsto\omega_g(X_1(g),\ldots,X_k(g))
+    \]
+    is smooth as a function $G\to\mathbb{R}$. Unravelling definitions, this map factors as
+    \[
+      G \xrightarrow{(X_1,\ldots,X_k)}(TG)^k \xrightarrow{\Phi^k}(T_eG)^k \xrightarrow{f}\mathbb{R},
+    \]
+    where $\Phi:TG\to T_eG$ sends $v\in T_gG$ to $(dL_{g^{-1}})_g(v)$. Hence it
+    suffices to show that $\Phi$ is smooth (here $T_eG$ is a vector space, so
+    it has a canonical smooth manifold structure). To see this, note that by
+    picking a basis for $T_eG$ and using the identification $T_eG\cong\Lie(G)$,
+    we get a global frame for $G$, yielding compatible diffeomorphisms $TG\cong
+    G\times\mathbb{R}^n$ and $T_e\cong \mathbb{R}$. Then under these
+    diffeomorphisms, it can be seen that $\Phi$ is precisely the projection
+    $G\times\mathbb{R}^n\twoheadrightarrow\mathbb{R}^n$, which is smooth, as
+    desired.
+
+    It remains to show that $\omega$ is left-invariant. To that end, let
+    $g,h\in G$ and $v_1,\ldots,v_k\in T_hG$. Then unravelling definitions and
+    using that $L_{(gh)^{-1}}\circ L_g=L_{h^{-1}g^{-1}}\circ L_g=L_{h^{-1}}$,
+    we have
+    \begin{align*}
+      ((L_g)^*\omega)_h(v_1,\ldots,v_k)
+      &=\omega_{gh}((dL_g)_h(v_1),\ldots,(dL_g)_h(v_k)) \\
+      &=f((dL_{(gh)^{-1}})_{gh}(dL_g)_h(v_1),\ldots,(dL_{(gh)^{-1}})_{gh}(dL_g)_h(v_k)) \\
+      &=f((d(L_{(gh)^{-1}}\circ L_g))_h(v_1),\ldots,(d(L_{(gh)^{-1}}\circ L_g))_h(v_k)) \\
+      &=f((dL_{h^{_1}})_h(v_1),\ldots,(dL_{h^{_1}})_h(v_k)) \\
+      &=\omega_h(v_1,\ldots,v_k),
+    \end{align*}
+    so indeed $(L_g)^*\omega=\omega$, as desired.
+  \end{proof}
+
+  \item Let $G$ be a compact, \textbf{connected} Lie group and consider a
+  bi-invariant Riemannian metric on $G$. Show that
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item The harmonic forms on $G$ are precisely the forms
+    $\omega\in\Omega^k(G)$ which are invariant under both left and right
+    translations.
+    \begin{proof}
+      Write $\mathfrak{g}:=\Lie(G)$. First, let $\omega\in\Omega^k(G)$ be a bi-invariant form. Write $i:G\to G$ for the inversion map sending $x\mapsto x^{-1}$. Recall that $i_*X=-X$ for all $X\in\mathfrak{g}$, so that in particular, given $X_1,\ldots,X_k\in\mathfrak{g}$, we have
+      \[
+        i^*\omega_e(X_1,\ldots,X_k)=\omega_e(-X_1,\ldots,-X_k)=(-1)^k\omega_e(X_1,\ldots,X_k),
+      \]
+      so that $i^*\omega_e=(-1)^k\omega_e$. Note also that $i^*\omega$ is
+      bi-invariant, because for $g\in G$ we have $i\circ L_g=R_{g^{-1}}\circ i$
+      and $i\circ R_g=L_{g^{-1}}\circ i$, so that
+      \[
+        L_g^*i^*\omega
+        =(i\circ L_g)^*\omega
+        =(R_{g^{-1}}\circ i)^*\omega
+        =i^*(R_{g^{-1}}^*\omega)
+        =i^*\omega
+      \]
+      and
+      \[
+        R_g^*i^*\omega
+        =(i\circ R_g)^*\omega
+        =(L_{g^{-1}}\circ i)^*\omega
+        =i^*(L_{g^{-1}}^*\omega)
+        =i^*\omega.
+      \]
+      Hence since $(-1)^k\omega$ and $i^*\omega$ are both bi-invariant forms
+      which agree at $e$, they must be equal. Note also that $d\omega$ is a
+      bi-invariant $(k+1)$-form since the exterior derivative commutes with
+      pullbacks, so the same reasoning yields that
+      $i^*(d\omega)=(-1)^{k+1}d\omega$. Then it follows that
+      \[
+        (-1)^k(d\omega)=d((-1)^k\omega)=d(i^*\omega)=i^*(d\omega)=(-1)^{k+1}(d\omega),
+      \]
+      which further implies that $d\omega=0$. Hence $\omega$ is closed, and in
+      order to show that $d^*\omega=0$, it suffices to show that $\ast\omega$
+      is bi-invariant, as then we will have $d^*\omega=-(-1)^{n(k+1)}\ast
+      d(\ast\omega)=0$ because we've just shown bi-invariant forms are closed.
+
+      To that end, by the defining property of the Hodge star operator, it
+      suffices to show that $\eta\wedge L_g^*(\ast
+      \omega)=\langle\eta,\omega\rangle\,dV$ for all forms $\eta$ (where $dV$
+      is the volume form), and similarly for $R_g^*$. To see this, note that
+      \[
+        \eta\wedge L_g^*(\ast\omega)
+        =L_g^*(L_{g^{-1}}^*\eta\wedge\ast\omega)
+        =L_g^*(\langle L_{g^{-1}}^*\eta,\omega\rangle\,dV)
+        \overset{(\ast)}=\langle L_g^*L_{g^{-1}}^*\eta,L_g^*\omega\rangle\,dV
+        =\langle \eta,\omega\rangle\,dV
+        =\eta\wedge\ast\omega,
+      \]
+      where $(\ast)$ follows by bi-invariance of the metric, so
+      $\langle\alpha,\beta\rangle\circ L_g=\langle
+      L_g^*\alpha,L_g^*\beta\rangle$ and $L_g^*\,dV=dV$ (since $G$ is connected
+      and $L_e^*\,dV=dV$ and $\det(L_g^*)\in\{\pm 1\}$). By nondegeneracy of
+      the wedge product pairing, this implies that
+      $L_g^*(\ast\omega)=\ast\omega$, as desired. Essentially the same argument
+      yields $R_g^*(\ast\omega)=\ast\omega$.
+
+      On the other hand, we wish to show that if $\omega$ is harmonic then it
+      is bi-invariant. I give up here.
+    \end{proof}
+    \item If $\dim G\geq 3$ then $H^3(G)\neq 0$.
+    \begin{proof}
+      By the Hodge decomposition and the above result, it suffices to show that
+      if $\dim G\geq 3$ then there exists a nonzero form $\omega\in\Omega^3(G)$
+      which is bi-invariant.
+
+      Write $\mathfrak{g}:=\Lie(G)$, and first consider the case that
+      $\mathfrak{g}$ is abelian. It is standard that this implies that the
+      multiplication on $G$ is abelian (since $G$ is connected; see Lee problem
+      20-7). In particular, a form on $G$ is bi-invariant if and only if it is
+      left-invariant (since $L_g=R_g$ when $G$ is abelian), so by
+      \autoref{left-invariant-form-extension}, it suffices to show that
+      $\Lambda^3T_e^*G$ contains a nonzero element. But this is clear, as $\dim
+      T_e^*G\geq 3$, so $\dim\Lambda^3T_e^*G\geq 1$.
+
+      Now, consider the case that $G$ is not abelian. Recall from HW1, that
+      given a bi-invariant Riemannian metric on $G$, the metric induced on
+      $\mathfrak{g}:=\Lie(G)$ by the isomorphism $T_eG\cong\mathfrak{g}$ is
+      ad-invariant, i.e., it satisfies
+      \[
+        \langle X,[Y,Z]\rangle=-\langle Z,[Y,X]\rangle
+        \quad
+        \text{for all }X,Y,Z\in\mathfrak{g}.
+      \]
+      Now, define $f:\mathfrak{g}^3\to\mathbb{R}$ by
+      \[
+        f(X,Y,Z):=\langle X,[Y,Z]\rangle.
+      \]
+      We claim that $f\in\Lambda^3\mathfrak{g}^*$, i.e., that $f$ is
+      alternating and multilinear. Multilinearity is clear by bilinearity of
+      the Lie bracket and inner products. That $f$ is alternating follows using
+      the standard axioms for the Lie bracket and the inner product, as well as
+      the aforementioned ad-invariance of the inner product on
+      $\mathfrak{g}$. Hence, by \autoref{left-invariant-form-extension}, there
+      exists a unique left-invariant form $\omega\in\Omega^3(G)$ such that
+      $\omega_e=f$ under the identification $T_eG=\mathfrak{g}$.
+
+      Note $\omega$ is nonzero, as $\omega_e=f$ is nonzero: Since $G$ is not
+      abelian, there exists $A,B\in\mathfrak{g}$ with $[A,B]\neq 0$. Then we
+      have
+      \[
+        f([A,B],A,B)=\langle[A,B],[A,B]\rangle=\|[A,B]\|^2\neq 0,
+      \]
+      as desired.
+
+      It remains to show that $\omega$ is right-invariant. To that end, let $g,h\in G$ and $v_1,v_2,v_3\in T_hG$. Then we wish to show that $(R_g^*\omega)_h(v_1,v_2,v_3)=\omega_h(v_1,v_2,v_3)$. Unravelling definitions, we have
+      \[
+        (R_g^*\omega)_h(v_1,v_2,v_3)
+        =\omega_e(d(L_{(hg)^{-1}}\circ R_g)_h(v_1),d(L_{(hg)^{-1}}\circ R_g)_h(v_2),d(L_{(hg)^{-1}}\circ R_g)_h(v_3))
+      \]
+      while
+      \[
+        \omega_h(v_1,v_2,v_3)
+        =\omega_e((dL_{h^{-1}})_h(v_1),(dL_{h^{-1}})_h(v_2),(dL_{h^{-1}})_h(v_3)).
+      \]
+      Note that writing $C_g:G\to G$ for the conjugation map sending $x\mapsto
+      gxg^{-1}$, we have $L_{(hg)^{-1}}\circ R_g=C_{g^{-1}}\circ
+      L_{h^{-1}}$. Thus writing $w_i:=(dL_{h^{-1}})_h(v_i)\in T_eG$, it follows
+      that
+      \[
+        (R_g^*\omega)_h(v_1,v_2,v_3)
+        =\omega_e((dC_{g^{-1}})_e(w_1),(dC_{g^{-1}})_e(w_2),(dC_{g^{-1}})_e(w_3))
+      \]
+      Write $X_i\in\mathfrak{g}$ and $\Ad_{g^{-1}}:\mathfrak{g}\to\mathfrak{g}$
+      for the elements induced by $w_i\in T_eG$ and $(dC_{g^{-1}})_e:T_eG\to
+      T_eG$ under the identification $T_eG\cong\mathfrak{g}$. Then unravelling
+      definitions we further have
+      \[
+        (R^*_g\omega)_h(v_1,v_2,v_3)
+        =\langle\Ad_{g^{-1}}X_1,[\Ad_{g^{-1}}X_2,\Ad_{g^{-1}}X_3]\rangle
+      \]
+      and
+      \[
+        \omega_h(v_1,v_2,v_3)
+        =\langle X_1,[X_2,X_3]\rangle.
+      \]
+      But these are clearly equal, as
+      $\Ad_{g^{-1}}:\mathfrak{g}\to\mathfrak{g}$ is a Lie algebra endomorphism
+      (i.e., it commutes with the Lie bracket), and $\langle-,-\rangle$ is
+      ad-invariant.
+    \end{proof}
+  \end{enumerate}
+
+  \pagebreak
+  \begin{lemma}\label{orthonormal_frame}
+    Let $\xi$ be a rank $r$ smooth vector bundle over a smooth manifold $M$
+    with total space $E$, and suppose $\xi$ admits a Riemannian metric. Then
+    given a local trivialization $(U,\phi)$ of $\xi$, there exists an
+    orthnormal frame over $U$ for $\xi$.
+  \end{lemma}
+  \begin{proof}
+    Let $(U,\phi)$ be a local trivilization of $\xi$, so if we write $\pi:E\to
+    M$ for the projection map, $\phi$ is a diffeomorphism $\pi^{-1}(U)\to
+    U\times\mathbb{R}^r$. Then we can define a local frame $\{E_1,\ldots,E_r\}$
+    for $\xi$ over $U$ by defining $E_j$ to be the composition
+    \[
+      U
+      \xrightarrow{p\mapsto (p,e_i)}U\times\mathbb{R}^n 
+      \xrightarrow{\phi^{-1}}\pi^{-1}(U),
+    \]
+    where $e_i\in\mathbb{R}^n$ denotes the standard $n^\text{th}$ basis
+    vector. The $E_j$'s are a smooth frame for $\xi$ by definition. Now, we can
+    apply the Gram-Schmidt algorithm to the $E_j$'s, i.e., we may inductively
+    define $\widetilde{E}_j$ for $1\leq j\leq r$ by the formula
+    \[
+      \widetilde{E}_j=\frac{E_j-\sum_{i=1}^{j-1}\langle E_j,\widetilde{E}_i\rangle\widetilde{E}_i}{\left|E_j-\sum_{i=1}^{j-1}\langle E_j,\widetilde{E}_i\rangle \widetilde{E}_i\right|},
+    \]
+    where $\langle-,-\rangle$ denotes the Riemannian metric on $\xi$. Note it
+    can be seen inductively that the span of
+    $\{\widetilde{E}_1,\ldots,\widetilde{E_k}\}$ is precisely the span of
+    $\{E_1,\ldots,E_k\}$ for all $1\leq k\leq r$. In particular, since $E_j$ is
+    not in the span of $\{\widetilde{E}_1,\ldots,\widetilde{E}_{j-1}\}$ for all
+    $j>1$, it follows that the denominator of the above expression is a
+    nowhere-vanishing smooth function. Thus each $\widetilde{E}_j$ is
+    smooth. Moreover, the usual proof of Gram-Schmidt yields that
+    $\{\widetilde{E}_1,\ldots,\widetilde{E}_r\}$ is an orthonormal frame of $E$
+    over $U$.
+  \end{proof}
+
+  \item Given a vector bundle $\xi$ show that there exists a trivialization of
+  $\xi$ for which the associated cocycle (transition functions) take values in
+  the orthogonal group $O(r)$.
+  \begin{proof}
+    Let $M$ denote the smooth manifold over which $\xi$ is a vector
+    bundle. Write $E$ for the total space of $\xi$, and $\pi:E\to M$ for the
+    projection. Choose a Riemannian metric on $\xi$ (we proved one exists in
+    Lecture 21), and a trivializing atlas $(U_\alpha,\phi_\alpha)$ for $\xi$,
+    so each $\phi_\alpha$ is a map $\pi^{-1}(U_\alpha)\to
+    U_\alpha\times\mathbb{R}^r$. By \autoref{orthonormal_frame}, for each
+    $\alpha$ there exists an orthonormal frame
+    $\{E_1^\alpha,\ldots,E_r^\alpha\}$ for $\xi$ over $U_\alpha$. We will use
+    these frames to construct a trivializing atlas $(U_\alpha,\psi_\alpha)$ for
+    $\xi$ with cocycle functions valued in $O(r)$.
+
+    To that end, for each $\alpha$, define 
+    \[
+      \psi_\alpha:\pi^{-1}(U_\alpha)\to U_\alpha\times\mathbb{R}^r
+      \qquad\text{sending}\qquad
+      v\in E_p\mapsto \left(p,\sum_{i=1}^{r}\langle v,E^\alpha_i(p)\rangle_p \,e_i\right),
+    \]
+    where $\langle-,-\rangle_p$ denotes the inner product on $E_p$ induced by
+    the Riemannian metric on $\xi$, and $e_i\in\mathbb{R}^n$ is the standard
+    $i^\text{th}$ basis vector. The map $\psi_\alpha$ is smooth by smoothness
+    of $\langle-,-\rangle_p$ and the $E^\alpha_i$'s. Moreover, it is bijective
+    on each fiber (where it is the canonical identification of the
+    vector-spaces-with-bases $(E_p,\{E_j^\alpha(p)\}_{j=1}^r)$ and
+    $(\mathbb{R}^r,(e_j)_{j=1}^r)$), and $\phi_\alpha$ has inverse given by the
+    composition
+    \[
+      \psi_\alpha^{-1}:U_\alpha\times\mathbb{R}^r\to\pi^{-1}(U_\alpha)
+      \qquad\text{sending}\qquad
+      (p,v)\mapsto \sum_{i=1}^{n}(v\cdot e_i)\,E^\alpha_i(p),
+    \]
+    which is also smooth since the $E_i^\alpha$'s are smooth and the dot
+    product on $\mathbb{R}^r$ is smooth. In order to see the $\psi_\alpha$'s
+    are compatible, note that given $p\in U_\alpha\cap U_\beta$ and
+    $v\in\mathbb{R}^r$, we have
+    $g_{\alpha\beta}(p):=\psi_\alpha^p\circ(\psi_\beta^p)^{-1}$ sends $v$ to
+    \begin{align*}
+      g_{\alpha\beta}(p)(v)
+      &=\psi_\alpha^p((\psi_\beta^p)^{-1})(v)) \\
+      &=\psi_\alpha^p\left(\sum_{i=1}^{n}(v\cdot e_i)\,E_i^\beta(p)\right) \\
+      &=\sum_{j=1}^{r}\left\langle \sum_{i=1}^{n}v_i E^\beta_i(p),E^\alpha_j(p)\right\rangle_p\,e_j \\
+      &=\sum_{i,j=1}^{r}v_i\langle E_i^\beta(p),E_j^\alpha(p)\rangle_p\,e_j.
+    \end{align*}
+    This map is precisely the coordinate representation of the change-of-basis
+    transformation on $E_p$ between the bases $\{E_i^\alpha(p)\}_{i=1}^r$ and
+    $\{E_i^\beta(p)\}_{i=1}^r$, so it is an isomorphism. Moreover, since these
+    bases are both orthonormal by construction, it follows that
+    $g_{\alpha\beta}(p)\in O(r)$, as desired.
+
+    In this way, we have constructed a trivializing atlas
+    $(U_\alpha,\psi_\alpha)$ of $\xi$ with cocycle functions valued in $O(r)$,
+    as desired.
+  \end{proof}
+
+  \pagebreak
+  \item Let $G_r(\mathbb{R}^d)$ be the Grassmannian manifolds of $r$-planes in
+  $\mathbb{R}^d$. Consider the submanifold $E\subseteq
+  G_r(\mathbb{R}^d)\times\mathbb{R}^d$ defined by:
+  \[
+    E=\{(S,x):S\text{ is a subspace of $\mathbb{R}^d$ and $x\in S$}\},
+  \]
+  and the smooth map $\pi:E\to G_r(\mathbb{R}^d)$ given by $\pi(S,x)=S$. Show
+  that $\gamma_d^r=(E,\pi,G_r(\mathbb{R}^d))$ is a vector bundle of rank $r$.
+  \begin{proof}
+    First, we recall the smooth manifold structure on $G_r(\mathbb{R}^d)$:
+    Given a point $Q\in G_r(\mathbb{R}^d)$, we can write $\mathbb{R}^d$ as
+    the direct sum $Q\oplus Q^\perp$. Then the set $U_Q$ consisting of all
+    $r$-dimensional subspaces $S$ such that $S\cap Q^\perp=\{0\}$ is open,
+    and is diffeomorphic to $\mathbb{R}^{r(d-r)}$ via the map
+    \[
+      \psi_Q:U_Q \to \Hom_{\mathbb{R}}(Q,Q^\perp)\cong\mathbb{R}^{r(d-r)},
+    \]
+    where the first map sends $S$ to the unique linear transformation $Q\to
+    Q^\perp$ whose graph is $S$ (under the aforementioned identification
+    $\mathbb{R}^d\cong Q\oplus Q^\perp$), and the second map is obtained by
+    choosing some basis for $Q$ and $Q^\perp$ and writing elements of
+    $\Hom_\mathbb{R}(Q,Q^\perp)$ as matrices of dimension $(d-r)\times r$.
+
+    Now, we wish to show that $\gamma_d^r$ is a vector bundle of rank $r$ over
+    $G_r(\mathbb{R}^d)$. To that end, let $Q\in G_r(\mathbb{R}^d)$ and let
+    $U_Q$ be defined as above. Fix an identification $Q\cong\mathbb{R}^r$, and
+    define
+    \[
+      \phi_Q:\pi^{-1}(U_Q)\to U_Q\times Q\cong U_Q\times\mathbb{R}^r
+    \]
+    where the first map sends $(S,x)$ to $(S,\pi_Q(x))$, where
+    $\pi_Q:\mathbb{R}^d\to Q$ is the orthogonal projection. This map is
+    bijective because $\pi_Q|_S:S\to Q$ is an isomorphism ($\pi_Q|_S$ is
+    injective because $\ker\pi_Q=Q^\perp$ intersects $S$ trivially, and it is
+    therefore an isomorphism by rank-nullity). To see $\phi_Q$ is smooth, note that it is obtained by restricting the product of smooth maps
+    \[
+      \id_{G_r(\mathbb{R}^d)}\times\pi_Q:G_r(\mathbb{R}^d)\times \mathbb{R}^d\to G_r(\mathbb{R}^d)\times Q\cong G_r(\mathbb{R}^d)\times\mathbb{R}^r
+    \]
+    to the open subset $\pi^{-1}(U_Q)$ of the submanifold $E$. Its inverse is
+    smooth as well by the same reasoning.
+
+    Now, it remains to check that the $\phi_Q$'s are compatible; in this way we
+    will get an atlas of trivializing charts. To see this, suppose $P,Q\in
+    G_r(\mathbb{R}^d)$ are two subspaces, then we wish to show that the
+    composition
+    $g_{QP}(S):=\phi_Q^S\circ(\phi_P^S)^{-1}:\mathbb{R}^r\to\mathbb{R}^r$ is an
+    isomorphism for all $S\in U_Q\cap U_P$. To that end, note that $g_{QP}(S)$
+    is the composition
+    \[
+      \mathbb{R}^r\cong P \xrightarrow{(\pi_P|_S)^{-1}}S \xrightarrow{\pi_Q|_S}Q\cong\mathbb{R}^r,
+    \]
+    which is an isomorphism, as explained above.
+  \end{proof}
+
+  \pagebreak
+  \item Consider oriented vector bundles over compact, connected, oriented,
+  manifolds, and an orientation-preserving morphism of vector bundles
+  \[\begin{tikzcd}
+    {E_1} & {E_2} \\
+    {M_1} & {M_2}
+    \arrow["\Phi", from=1-1, to=1-2]
+    \arrow["{\pi_1}"', from=1-1, to=2-1]
+    \arrow["{\pi_2}", from=1-2, to=2-2]
+    \arrow["\phi", from=2-1, to=2-2]
+  \end{tikzcd}\]
+  which is a fiberwise isomorphism. Show that
+  \[
+    (\pi_1)_*\Phi^*=\phi^*(\pi_2)_*
+  \]
+  where $(\pi_i)_*:E_i\to M_i$ denotes integration along the fibers.
+  \begin{proof}
+    We prove the formula for cohomology. Note unravelling definitions, it
+    suffices to show that the following diagram commutes:
+    \[\begin{tikzcd}
+      {H^\bullet(E_2)} & {H^\bullet(E_1)} \\
+      {H^{\bullet-r}(M_2)} & {H^{\bullet-r}(M_1)}
+      \arrow["{\Phi^*}", from=1-1, to=1-2]
+      \arrow["{(\pi_2)^*}"', from=1-1, to=2-1]
+      \arrow["{(\pi_1)_*}", from=1-2, to=2-2]
+      \arrow["{\phi^*}", from=2-1, to=2-2]
+    \end{tikzcd}\]
+    Recall from lecture that fiber integration is an isomorphism on cohomology,
+    so it further suffices to show that the following diagram commutes:
+    \[\begin{tikzcd}
+      {H^{\bullet-r}(M_2)} & {H^{\bullet-r}(M_1)} \\
+      {H^\bullet(E_2)} & {H^\bullet(E_1)}
+      \arrow["{\phi^*}", from=1-1, to=1-2]
+      \arrow["{((\pi_2)^*)^{-1}}"', from=1-1, to=2-1]
+      \arrow["{((\pi_1)_*)^{-1}}", from=1-2, to=2-2]
+      \arrow["{\Phi^*}", from=2-1, to=2-2]
+    \end{tikzcd}\]
+    To that end, let $O\in H^{\bullet-r}(M_2)$. Write $U_1\in H^r(E_1)$ and $U_2\in H^r(E_2)$ for the Thom classes. Then using facts proven in Lecture 22, we have
+    \begin{align*}
+      \Phi^*((\pi_2)_*)^{-1}O
+      &\overset{(1)}=\Phi^*(\pi_2^*O\smile U_2) \\
+      &\overset{(2)}=\Phi^*\pi_2^*O\smile\Phi^*U_2 \\
+      &\overset{(3)}=(\pi_2\circ \Phi)^*O\smile U_1 \\
+      &\overset{(4)}=(\phi\circ\pi_1)^*O\smile U_1 \\
+      &=\pi_1^*\phi^*O\smile U_1 \\
+      &\overset{(1)}=((\pi_1)_*)^{-1}\phi^*O,
+    \end{align*}
+    where both occurrences of $(1)$ follow from the inverse formula for $\pi_*$
+    from Lecture 22, $(2)$ follows because pullback commutes with cup product,
+    $(3)$ follows because, as stated in Lecture 22, pullback along
+    orientation-preserving vector bundle maps which induce isomorphisms on the
+    fibers preserves the Thom class, and $(4)$ follows because
+    $\pi_2\circ\Phi=\phi\circ\pi_1$, by assumption.
+  \end{proof}
+\end{enumerate}
+
+\end{document}

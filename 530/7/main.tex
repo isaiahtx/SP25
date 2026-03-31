@@ -1,0 +1,468 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{Im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 7}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Recall that the $p$-adic absolute value on $\mathbb{Q}_p$ uniquely
+  extends to an absolute value on the algebraic closure
+  $\overline{\mathbb{Q}_p}$, but $\overline{\mathbb{Q}_p}$ is not complete with
+  respect to this extended absolute value.
+
+  Let $\mathbb{C}_p$ be the completion of $\overline{\mathbb{Q}_p}$ with
+  respect to the extended absolute value. Prove that $\mathbb{C}_p$ is
+  algebraically closed (so it is both algebraically closed and complete).
+  \begin{proof}
+    Let $f\in\mathbb{C}_p[x]$ be nonconstant, monic, and irreducible; it
+    suffices to show $f$ has a root in $\mathbb{C}_p$. Since
+    $\overline{\mathbb{Q}_p}$ is dense in $\mathbb{C}_p$, it follows that
+    $\overline{\mathbb{Q}_p}[x]$ is dense in $\mathbb{C}_p[x]$ under the
+    standard norm (as defined on pg.\ 132), so we may pick a sequence $(f_n)$
+    in $\overline{\mathbb{Q}_p}[x]$ such that $f_n\to f$. Moreover, we may
+    choose the $f_n$'s to be monic of the same degree as $f$, since $f$ is
+    monic. Then by Proposition 7.61, there exists some $N\in\mathbb{N}$ such
+    that $g:=f_N$ is irreducible, and each root $\beta$ of $g$ satisfies
+    $\mathbb{C}_p[\beta]=\mathbb{C}_p[\alpha]$ for some root $\alpha$ of $f$ in
+    an algebraic closure of $\mathbb{C}_p$. But note that since $g\in
+    \overline{\mathbb{Q}_p}[x]$ is nonconstant and $\overline{\mathbb{Q}_p}$ is
+    algebraically closed, $g$ admits a root
+    $\beta\in\overline{\mathbb{Q}_p}$. Thus it follows that $f$ has a root
+    $\alpha$ satisfying
+    $\mathbb{C}_p[\alpha]=\mathbb{C}_p[\beta]=\mathbb{C}_p$, so $f$ has a root
+    in $\mathbb{C}_p$, as desired.
+  \end{proof}
+
+  \pagebreak
+  \item Let $K=\mathbb{Q}(i)$ and let $|\cdot|_K$ be the archimedean absolute
+  value
+  \[
+    K \xrightarrow{\phantom{|\cdot|}}\mathbb{C} \xrightarrow{|\cdot|}\mathbb{R}_{\geq 0}
+  \]
+  where the first map is the natural embedding defined by sending $i$ to $i$
+  and the second map is the natural absolute value on $\mathbb{C}$. Consider
+  the quadratic extension $L=K(\sqrt{2})$ of $K$. By Proposition 8.1, there are
+  two absolute values on $L$ extending $|\cdot|_K$. Write down these two
+  absolute values explicitly.
+  \begin{solution}
+    First we claim that $\widehat{K}=\mathbb{C}$, with the standard Euclidean
+    absolute value. To that end, let $a+ib\in\mathbb{C}$, then we can pick
+    sequences $a_n,b_n$ in $\mathbb{Q}$ such that $a_n\to a$ and $b_n\to
+    b$. Then $a_n+ib_n$ is a sequence in $K=\mathbb{Q}(i)$ with $a_n+ib_n\to
+    a+ib$, so $\mathbb{C}\subseteq\widehat{K}$. On the other hand, $\mathbb{C}$
+    is a complete field containing $K$, so we must have
+    $\widehat{K}\subseteq\mathbb{C}$.
+ 
+    Now, by Proposition 8.1, the extensions of $|\cdot|_K$ to $L$ correspond to
+    irreducible factors of $f:=x^2-2$ in $\widehat{K}[x]=\mathbb{C}[x]$, and we
+    know $f$ factors as $(x-\sqrt{2})(x+\sqrt{2})$ over $\mathbb{C}$. Then let
+    $\alpha\in\{\pm\sqrt{2}\}$ and set $g(x)=x-\alpha$. Consider the following
+    commutative diagram:
+    \[\begin{tikzcd}
+      L & {\widehat K[x]/(g(x))} \\
+      K & {\widehat K}
+      \arrow["{\sqrt{2}\mapsto x}", from=1-1, to=1-2]
+      \arrow[from=2-1, to=1-1]
+      \arrow[hook, from=2-1, to=2-2]
+      \arrow[from=2-2, to=1-2]
+    \end{tikzcd}\]
+    Then unravelling the proof of Proposition 8.1, the absolute value on $L$
+    corresponding to the monic irreducible factor $g$ is given by the
+    restriction to $L$ of the absolute value on $\widehat{K}[x]/(g(x))$
+    extending the absolute value on $\widehat{K}$, as described in Proposition
+    7.38.
+
+    Note that since $\deg g=1$, it follows that
+    $[\widehat{K}[x]/(g(x)):\widehat{K}]=1$, so in fact the map
+    $\widehat{K}\to\widehat{K}[x]/(g(x))$ is an isomorphism of
+    fields. Moreover, since $\alpha\equiv x\bmod g(x)$, we have that this
+    isomorphism sends $\alpha$ to $x$. Putting everything together, the above
+    commutative diagram becomes
+    \[\begin{tikzcd}
+      L & {\mathbb{C}} \\
+      K & {\mathbb{C}}
+      \arrow["{\sqrt{2}\mapsto \alpha}", from=1-1, to=1-2]
+      \arrow[from=2-1, to=1-1]
+      \arrow[hook, from=2-1, to=2-2]
+      \arrow[equals, from=2-2, to=1-2]
+    \end{tikzcd}\]
+    Thus, unravelling definitions, writing $|\cdot|_\infty$ for the standard
+    absolute value on $\mathbb{C}$, the absolute value $|\cdot|_\alpha$ on $L$
+    induced by $g$ is given by
+    \begin{align*}
+      |a+bi+c\sqrt{2}+di\sqrt{2}|_\alpha
+      &=|(a+c\alpha)+i(b+d\alpha)|_\infty \\
+      &=\sqrt{(a+c\alpha)^2+(b+d\alpha)^2} \\
+      &=\begin{cases}
+        \sqrt{a^2+2ac\sqrt{2}+2c^2+b^2+2bd\sqrt{2}+2d^2} & \alpha=\sqrt{2} \\
+        \sqrt{a^2-2ac\sqrt{2}+2c^2+b^2-2bd\sqrt{2}+2d^2} & \alpha=-\sqrt{2}.
+      \end{cases}\qedhere
+    \end{align*}
+  \end{solution}
+
+  \pagebreak
+  \item Let $K=\mathbb{Q}(\sqrt[n]{2})$ for $n\geq 2$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item How many extensions to $K$ does the archimedean absolute value
+    $|\cdot|_\infty$ of $\mathbb{Q}$ admit?
+
+    \bigskip
+
+    We claim there are $\lfloor n/2\rfloor+1$ unique extensions.
+
+    \begin{proof}
+      Let $n\geq 2$. Note since $\widehat{\mathbb{Q}}=\mathbb{R}$ and $2^{1/n}\in\mathbb{R}$, it follows that $\widehat{K}=\mathbb{R}$. Then $x^n-2$ is irreducible over $\mathbb{Q}$ by Eisenstein's criterion and has $2^{1/n}$ as a root, so by Proposition 8.1, it suffices to show that $x^n-2$ has $\lfloor n/2\rfloor+1$ irreducible factors in $\mathbb{R}[x]$. In what follows, write $\zeta=e^{2\pi i/n}\in\mathbb{C}$, which is a primitive $n^\text{th}$ root of unity, and $\alpha_k:=2^{1/n}\zeta^k$. Then $\alpha_0,\ldots,\alpha_{n-1}$ form $n$ distinct roots of $f$ in $\mathbb{C}$, so it follows
+      \[
+        f=\prod_{k=0}^{n-1}(x-\alpha_k)\quad\text{in }\mathbb{C}[x].
+      \]
+
+      First, consider the case $n=2m$ is even, then we wish to show that $f$
+      factors into $m+1$ irreducible factors in $\mathbb{R}[x]$. Note we have
+      \[
+        f=(x-\alpha_0)(x+\alpha_{m})\prod_{k=1}^{m-1}(x-\alpha_k)(x-\alpha_{n-k}).
+      \]
+      Note that $\alpha_0=2^{1/n}\in\mathbb{R}$, and $\alpha_{m}=2^{1/n}e^{2\pi
+      i m/n}=e^{\pi i}2^{1/n}=-2^{1/n}\in\mathbb{R}$, so
+      $(x-\alpha_0),(x-\alpha_m)\in\mathbb{R}[x]$. Moreover, for
+      $k\in\mathbb{Z}$, we have
+      \[
+        \imm\alpha_k
+        =\imm 2^{1/k}e^{2\pi i k/n}
+        =2^{1/k}\sin(2\pi k/n).
+      \]
+      This is zero if and only if $2\pi k/n=\pi k/m\in\pi\mathbb{Z}$, so it
+      follows that $(x-\alpha_k)\notin\mathbb{R}[x]$ for all $0<k<2m=n$ with
+      $k\neq m$. Thus it suffices to show that
+      $(x-\alpha_k)(x-\alpha_{n-k})\in\mathbb{R}[x]$ for all $0<k<m$. This is
+      clear, as since $\sin$ is odd we have $\imm(\alpha_k+\alpha_{n-k})=0$,
+      meaning $\alpha_k+\alpha_{n-k}\in\mathbb{R}$, and
+      \[
+        \alpha_k\cdot\alpha_{n-k}
+        =2^{2/n}e^{2\pi i}
+        =2^{2/n}\in\mathbb{R}.
+      \]
+      Hence
+      \[
+        (x-\alpha_k)(x-\alpha_{n-k})\in\mathbb{R}[x].
+      \]
+      Thus we've shown $f$ admits $m+1$ irreducible factors in $\mathbb{R}[x]$,
+      as desired.
+
+      On the other hand, consider the case that $n=2m+1$ is odd. Then we wish
+      to show that $f$ factors into $m+1$ irreducible factors in
+      $\mathbb{R}[x]$. To see this, note that:
+      \[
+        f=(x-\alpha_0)\prod_{k=1}^{m}(x-\alpha_k)(x-\alpha_{n-k}).
+      \]
+      By essentially the same reasoning as in the even case,
+      $\alpha_0\in\mathbb{R}$, and $\imm \alpha_k=2^{1/n}\sin(2\pi k/(2m+1))$
+      is zero if and only if $2\pi k/(2m+1)\in\pi\mathbb{Z}$, which in turn
+      holds if and only if $2k\in(2m+1)\mathbb{Z}$. This is impossible when
+      $0<k<2m+1=n$, as if it were true, then we'd have
+      $2k\in[1,4m+1]\cap(2m+1)\mathbb{Z}=\{2m+1\}$, but $2k$ is even while
+      $2m+1$ is odd.
+
+      Hene $(x-\alpha_0)\in\mathbb{R}[x]$, while
+      $(x-\alpha_k)\notin\mathbb{R}[x]$ for all $0<k<n$. But essentially the
+      same reasoning given in the even case shows that
+      $(x-\alpha_k)(x-\alpha_{n-k})$ does belong to $\mathbb{R}[x]$ when $1\leq
+      k\leq m$, so indeed it follows that $f$ has $m+1$ irreducible factors, as
+      desird.
+    \end{proof}
+
+    \pagebreak
+    \item How many extensions to $K$ does the $2$-adic absolute value
+    $|\cdot|_2$ of $\mathbb{Q}$ admit?
+
+    \bigskip
+
+    There is a single (unique) extension of $|\cdot|_2$ to $K$.
+
+    \begin{proof}
+      By Proposition 8.1, it suffices to show that $f=x^n-2$ is irreducible in
+      $\mathbb{Q}_2[x]$. Note $f\in\mathbb{Z}_2[x]$ is Eisenstein relative to
+      the maximal ideal $(2)\leq \mathbb{Z}_2$, so by Proposition 3.53, $f$ is
+      irreducible in $\mathbb{Z}_2[x]$. Then since $\mathbb{Z}_2$ is a UFD, it
+      follows by Gauss' Lemma for UFD's that $f$ remains irreducible in
+      $(\Frac\mathbb{Z}_2)[x]=\mathbb{Q}_2[x]$, as desired.
+    \end{proof}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

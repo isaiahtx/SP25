@@ -1,0 +1,417 @@
+%-*-Latex-*-
+
+\documentclass[11pt,oneside]{amsart}
+
+% To make sure margins are decent
+\usepackage[left=1in,right=1in,top=1in,bottom=1in,marginparwidth=0.8in]{geometry}
+% The following are loaded before hyperref, to avoid problems.
+
+% \xmapsto and friends, other good things
+\usepackage{mathtools}
+% Blackboard bold variants
+\usepackage{bbm}  
+% End stuff added by Isaiah
+
+%Put numbers to the left of ``Theorem'', etc.
+\swapnumbers
+
+\usepackage{hyperref}  
+% must be loaded before amsrefs
+% comment this out if you are getting errors
+%\usepackage{hyperref}
+
+% AMS-LaTeX packages
+\usepackage{amssymb,amsfonts,amsmath,amsthm}
+
+% WARNING: Isaiah prefers the mathcal variant of the eucal package; if you wish
+% to change it to how the template originally was, delete the following line
+% and uncomment the line below it.
+\usepackage[mathcal]{eucal}
+%\usepackage[mathscr]{eucal}
+
+\usepackage[alphabetic]{amsrefs}
+\usepackage{stmaryrd}
+\usepackage{colonequals}
+
+% for commutative diagrams
+\usepackage{tikz-cd}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{calc}
+
+
+
+\title{Lecture 32 (F 11 April)}
+\date{ \today}
+
+
+% To get ``linear'' numbering of subsections and theorems.
+\numberwithin{equation}{section}
+
+% why does this work?
+\makeatletter
+  \let\c@subsection\c@equation
+\makeatother
+
+\theoremstyle{plain}   %% This is the default, anyway
+
+% Standard theorem types.
+\newtheorem{theorem}[subsection]{Theorem}
+\newtheorem*{thm*}{Theorem}
+\newtheorem{proposition}[subsection]{Proposition}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem{cor}[subsection]{Corollary}
+\newtheorem*{cor*}{Corollary}
+\newtheorem{lemma}[subsection]{Lemma}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem{claim}[subsection]{Claim}
+\newtheorem*{claim*}{Claim}
+\newtheorem{conj}[subsection]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem{remark}[subsection]{Remark}    
+\newtheorem*{rem*}{Remark}
+\newtheorem{example}[subsection]{Example}
+\newtheorem{exercise}[subsection]{Exercise}
+\newtheorem{prob}[subsection]{Problem}
+\newtheorem{mor}[subsection]{Moral}
+\newtheorem*{exam*}{Example}
+\newtheorem{ques}[subsection]{Question}
+\newtheorem{definition}[subsection]{Definition}
+\newtheorem{exer}[subsection]{Exercise}
+%\renewcommand{\therem}{}
+
+\theoremstyle{plain}
+
+% Only sections appear in table of contents.
+\setcounter{tocdepth}{1}
+
+
+% Don't force the bottoms of the pages to be at the same spot:
+\raggedbottom
+
+% Allow worse line breaks while this work is in progress.
+\tolerance=3000
+% We'll get fewer ``underfull hbox'' messages with this set.
+\hbadness=4000
+% We'll get fewer ``overfull hbox'' messages with this set.
+\hfuzz=1pt
+
+% WARNING: COMMANDS ADDED BY ISAIAH:
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\sk}{sk}
+\newcommand{\Top}{{\mathcal{T}\mathrm{op}}}
+\newcommand{\Mod}{{\mathcal{M}\mathrm{od}}}
+\newcommand{\Cat}{{\mathcal{C}\mathrm{at}}}
+\newcommand{\Set}{{\mathcal{S}\mathrm{et}}}
+% End added by Isaiah
+
+\begin{document}
+
+% Note: use "\newcommand*" for macros with arguments whose arguments
+% are not "long", i.e., do not contain blank lines or \par.
+
+% For temporary questions.  For example, \margnote{This is something
+% I'm confused about.} puts that message in the margin.
+\newcommand{\margnote}[1]{\mbox{}\marginpar{\tiny\hspace{0pt}#1}}
+
+%%% standard operators for mathematics
+
+% general categorical things
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\colim}{\operatorname{colim}}
+\newcommand{\llim}{\operatorname{lim}}
+\newcommand{\Aut}{{\operatorname{Aut}}}
+\newcommand{\End}{{\operatorname{End}}}
+\newcommand{\Hom}{{\operatorname{Hom}}}
+\newcommand{\Fun}{{\operatorname{Fun}}}
+\newcommand{\Map}{\operatorname{Map}}
+
+% macros for standard mathematical notations
+\newcommand{\set}[2]{{\{\,#1\,\mid\,#2\,\}}}
+\newcommand{\bigset}[2]{\left\{\,#1\;\middle|\;#2\,\right\}}
+\newcommand*{\tensor}[1]{\underset{#1}{\otimes}}
+\newcommand*{\pullback}[1]{\underset{#1}{\times}}
+
+% bb bold one
+\newcommand{\bbone}{\mathbbm{1}}
+
+% typesetting
+\newcommand*{\mc}{\mathcal}
+\newcommand*{\msc}{\mathscr}
+\newcommand*{\mf}{\mathfrak}
+\newcommand*{\mr}{\mathrm}
+\newcommand*{\mb}{\mathbb}
+\newcommand*{\ul}{\underline}
+\newcommand*{\ol}{\overline}
+\newcommand*{\wt}{\widetilde}
+\newcommand*{\wh}{\widehat}
+\newcommand*{\mtt}{\mathtt}
+\newcommand*{\ms}{\mathsf}
+\newcommand*{\mbf}{\mathbf}
+
+
+% for defined words
+\newcommand{\dfn}{\textbf}
+
+% a ``backwards'' colon, for adjoint functors
+\def\noloc{\;{:}\,}
+
+% defining equals
+\newcommand{\defeq}{\colonequals}
+
+% to force a paragraph break at the start of theorems and proofs
+\newcommand{\forcepar}{\mbox{}\par}
+
+
+%%% the title
+\maketitle
+
+\section*{Prepared by Isaiah Dailey}
+
+\section{Adjoint functors}
+
+Last time we talked about adjoint functors in the context of
+$\infty$-categories and gave a definition. Today we will review several
+different equivalent formulations.
+
+\subsection*{Formulation 1.}
+
+\begin{definition}
+  A functor $F:\mathcal{C}\to\mathcal{D}$ between $\infty$-categories is a \emph{left adjoint} if the restriction-along-$F$ map takes representable functors to representable functors.
+
+  I.e., for all $y\in\mathcal{D}_0$, the functor
+  $\mathcal{H}_\mathcal{D}(F(-),y):\mathcal{C}^\op\to\mathcal{S}$ is isomorphic
+  to $\mathcal{H}_\mathcal{C}(-,x):\mathcal{C}^\op\to\mathcal{S}$ for some
+  $x\in\mathcal{C}_0$.
+\end{definition}
+
+This was our definition from last time. We showed that using these data, one
+can construct a (not necessarily unique) \emph{right adjoint} functor
+$G:\mathcal{D}\to\mathcal{C}$ satisfying $G(y)\simeq x$, yielding an
+isomorphism between the functors $\mathcal{H}_\mathcal{D}(F(-),y)$ and
+$\mathcal{H}_\mathcal{C}(-,G(y))$ for all $y\in\mathcal{D}_0$. One can show
+that $G$ is a right adjoint functor, in the following sense:
+
+\begin{definition}
+  A functor $G:\mathcal{D}\to\mathcal{C}$ between $\infty$-categories is said
+  to be a \emph{right adjoint} if the induced functor
+  $G^\op:\mathcal{D}^\op\to\mathcal{C}^\op$ is a left adjoint.
+\end{definition}
+
+\subsection*{Formulation 2.}
+
+Alternatively, one can define an adjunction between $\infty$-catgories
+$\mathcal{C}$ and $\mathcal{D}$ as a pair of functors
+$F:\mathcal{C}\to\mathcal{D}$ and $G:\mathcal{D}\to\mathcal{C}$ along with a
+natural isomorphism
+\[
+  \alpha:\mathcal{H}_\mathcal{D}(F(-),-)\simeq\mathcal{H}(-,G(-))
+\]
+of functors $\mathcal{C}^\op\times\mathcal{D}\to\mathcal{S}$. One can show that
+given these data, $F$ is a left adjoint functor in the sense of Formulation 1,
+and $G$ is a right adjoint functor to $F$.
+
+\subsection*{Formulation 3.}
+
+Another approach: An adjunction is the data of functors
+$F:\mathcal{C}\to\mathcal{D}$, $G:\mathcal{D}\to\mathcal{C}$, and a natural
+transformation $\eta:\id_\mathcal{C}\to G\circ F$ (called the \emph{unit} of
+the adjunction) of functors $\mathcal{C}\to\mathcal{C}$ such that the
+composition
+\[
+  \mathcal{H}_\mathcal{D}(F(x),y)\xrightarrow{G}\mathcal{H}_\mathcal{C}(GF(x),G(Y))\xrightarrow{\circ\eta}\mathcal{H}_\mathcal{C}(x,G(y))
+\]
+is an isomorphism of $\infty$-groupoids for all $x\in\mathcal{C}_0$ and
+$y\in\mathcal{D}_0$.
+
+\begin{remark}
+  Given an adjunction $(F,G,\alpha)$ in the sense of Formulation 2, for each
+  $x\in\mathcal{C}_0$, one can construct a unit natural transformation
+  $\eta:\id_\mathcal{C}\to G\circ F$ satisfying the condition given
+  above. Explicitly, given $x\in\mathcal{C}_0$, the corresponding morphism
+  $\eta_x:x\to GF(x)$ is the image of $\id_{F(x)}\in
+  (\mathcal{H}_\mathcal{D}(F(x),F(x)))_0$ under the induced map
+  \[
+    \alpha_{x,F(x)}:\mathcal{H}_\mathcal{D}(F(x),F(x))\to\mathcal{H}_\mathcal{C}(x,GF(x)).
+  \]
+\end{remark}
+
+\subsection*{Formulation 4} In a manner similar to Formulation 3, one can define
+an adjunction in terms of a natural isomorphism $\varepsilon:F\circ
+G\to\id_\mathcal{D}$ (called the \emph{counit} of the adjunction) between
+functors $\mathcal{D}\to\mathcal{D}$.
+
+\subsection*{Formulation 5} Combining the above two formulations, one can
+define an adjunction to be the data of functors $F:\mathcal{C}\to\mathcal{D}$
+and $G:\mathcal{D}\to\mathcal{C}$ equipped with natural transformations
+$\eta:\id_\mathcal{C}\to GF$ and $\varepsilon:FG\to\mathcal{D}$ such that the
+compositions
+\[
+  F \xrightarrow{F\eta}FGF \xrightarrow{\varepsilon F}F
+  \qquad\text{and}\qquad
+  G \xrightarrow{\eta G}GFG \xrightarrow{G\varepsilon}G
+\]
+are equivalent to the identity natural transformations $\id_F$ and $\id_G$,
+respectively.
+
+\section*{Density}
+
+Let $\mathcal{C}$ be an $\infty$-category and fix an object
+$x\in\mathcal{C}_0$; the \emph{tautological cone} of these data is the
+$\infty$-cagegory
+$(\mathcal{C}_{/x})^\rhd~=~\mathcal{C}_{/x}~\ast~\Delta^0$. The tautological
+cone comes equipped with a canonical map
+$t:(\mathcal{C}_{/x})^\rhd\to\mathcal{C}$ which corresponds to the identity on
+$\mathcal{C}_{/x}$ under the slice/join adjunction:
+\[\begin{tikzcd}[sep=small]
+	{\Delta^0} \\
+	\\
+	{\mathcal{C}_{/x}\ast\Delta^0} && {\mathcal{C}} \\
+	& {\Big\Updownarrow} \\
+	{\mathcal{C}_{/x}} && {\mathcal{C}_{/x}} \\
+	\\
+	&& {\mathcal{C}}
+	\arrow[from=1-1, to=3-1]
+	\arrow["x", from=1-1, to=3-3]
+	\arrow["t", from=3-1, to=3-3]
+	\arrow["{\mathrm{id}}", from=5-1, to=5-3]
+	\arrow["\pi"', from=5-1, to=7-3]
+	\arrow["\pi", from=5-3, to=7-3]
+\end{tikzcd}\]
+Explicitly, $(\mathcal{C}_{/x})^\rhd \xrightarrow{t}\mathcal{C}$ sends an
+object $(c \xrightarrow{\alpha}x)$ in the tautological cone to the object
+$c\in\mathcal{C}_0$. A fun fact is that $t$ is a colimit diagram.
+
+\begin{definition}
+  We say a functor $F:\mathcal{C}\to\mathcal{D}$ between $\infty$-categories is
+  \emph{dense} if, for all $y\in\mathcal{D}_0$, the top composite in the
+  following diagram is a colimit of the bottom composite.
+  \[\begin{tikzcd}
+    {(\mathcal{C}\times_\mathcal{D}\mathcal{D}_{/y})^\rhd} & {(\mathcal{D}_{/y})^\rhd} & {\mathcal{D}} \\
+    {\mathcal{C}\times_\mathcal{D}\mathcal{D}_{/y}} & {\mathcal{ D}_{/y}} & {\mathcal D}
+    \arrow[from=1-1, to=1-2]
+    \arrow["t", from=1-2, to=1-3]
+    \arrow[hook, from=2-1, to=1-1]
+    \arrow[from=2-1, to=2-2]
+    \arrow[hook, from=2-2, to=1-2]
+    \arrow[from=2-2, to=2-3]
+  \end{tikzcd}\]
+  I.e., for all $y\in\mathcal{D}_0$, these diagrams witness
+  \[
+    y\simeq\colim_{\mathcal{C}_\mathcal{D}\times\mathcal{D}_{/y}}(\mathcal{C}\times_\mathcal{D}\mathcal{D}_{/y}\twoheadrightarrow\mathcal{C}\xrightarrow{F}\mathcal{D}).
+  \]
+\end{definition}
+
+\begin{example}
+  Any functor $\ast\to\Set$ is dense: Writing $\mathcal{C}:=\ast$,
+  $\mathcal{D}:=\Set$, and $F:\mathcal{C}\to\mathcal{D}$ for the functor
+  picking out a set $S\in\Set=\mathcal{D}$, we have
+  \[
+    \mathcal{C}\times_\mathcal{D}\mathcal{D}_{/S}=\ast\times_{\Set}\Set_{/S}.
+  \]
+  The objects of this category are elements of $S$, and morphisms witness
+  equality of elements (i.e., if $x=y$ then there is a unique morphism $x\to
+  y$, otherwise there are no morphisms $x\to y$). This is the discrete category
+  associated to the set $S$.
+\end{example}
+
+\begin{example}
+  Let $\mathcal{C}=\Mod_R^\fp$ be the category of finitely presented
+  $R$-modules, let $\mathcal{D}=\Mod_R$, and let $F$ be the canonical inclusion
+  $\mathcal{C}\hookrightarrow\mathcal{D}$. Then the category
+  \[
+    \mathcal{E}:=\mathcal{C}\times_\mathcal{D}\mathcal{D}_{/M}
+  \]
+  has objects morphisms $\alpha:N\to M$ between $R$-modules with $N$ f.p., and morphisms are commutative triangles
+  \[\begin{tikzcd}
+    N \\
+    & M \\
+    {N'}
+    \arrow[from=1-1, to=2-2]
+    \arrow[from=1-1, to=3-1]
+    \arrow[from=3-1, to=2-2]
+  \end{tikzcd}\]
+  Then $F$ is dense.
+\end{example}
+
+\begin{theorem}\label{thm7}
+  Let $\mathcal{C}$ be a small $\infty$-category, then the $\infty$-categorical Yoneda embedding (constructed last time)
+  \[
+    \mathcal{C} \xrightarrow{\rho_\mathcal{C}}\mathcal{P}(\mathcal{C})=\Fun(\mathcal{C}^\op,\mathcal{S})
+  \]
+  is dense. I.e., every $X\in\mathcal{P}(\mathcal{C})$ is the colimit of its
+  ``tautological diagram'':
+  \[
+    \mathcal{C}\times_{\mathcal{P}(\mathcal{C}))}\mathcal{P}(\mathcal{C})_{/X}\xrightarrow{\text{proj}}\mathcal{C} \xrightarrow{\rho_\mathcal{C}}\mathcal{P}(\mathcal{C})
+  \]
+  which on objects sends $(c,\rho(c)\to X)$ to $\rho(c)$.
+\end{theorem}
+
+The proof of this fact is purely ``formal'' --- it's a consequence of the fact
+that the Yoneda embedding is fully faithful. Professor Rezk is thinking hard
+about how to come up with a nice way to present this formal argument to us that
+is not too tedious, maybe he will show it to us next time.
+
+\begin{remark}
+  A presheaf $X:\mathcal{C}^\op\to\mathcal{S}$ classifies a left a fibration
+  $E\to\mathcal{C}^\op$. Equivalently, $X$ can be thought of as a functor
+  $\mathcal{C}\to\mathcal{S}^\op$, in which case it classifies a right
+  fibration over $\mathcal{C}$, which is precisely the projection
+  \[
+    \mathcal{C}\times_{\mathcal{P}(\mathcal{C})}\mathcal{P}(\mathcal{C})_{/X}\xrightarrow{\pi}\mathcal{C},
+  \]
+  i.e., the projection from the point category of the presheaf $X$.
+\end{remark}
+
+\autoref{thm7} is a special case of the following theorem:
+
+\begin{theorem}
+  Let $F:\mathcal{C}\to\mathcal{D}$ be a functor between $\infty$-categories
+  where $\mathcal{C}$ is small and $\mathcal{D}$ is locally small.\footnote{
+    An $\infty$-category $\mathcal{D}$ is \emph{locally small} if given
+    $x,y\in\mathcal{D}$, its hom-object
+    $\mathcal{H}_\mathcal{D}(x,y)\in\mathcal{S}_0$ is essentially small, i.e.,
+    if $\mathcal{H}_\mathcal{D}(x,y)$ is equivalent to a small
+    $\infty$-groupoid.
+  }
+  (E.g., $\mathcal{D}$ could be $\mathcal{S}$, $\Cat_\infty$,
+  $\mathcal{P}(\mathcal{C})$ for $\mathcal{C}$ small, etc.) Then $F$ is dense
+  if and only if $R_F:\mathcal{D}\to\mathcal{P}(\mathcal{C})$ is fully
+  faithful.
+
+  (Recall $R_F$ is the composite
+  \[
+    \mathcal{D} \xrightarrow{\rho_\mathcal{D}}\mathcal{P}(\mathcal{D}) \xrightarrow{F^*}\mathcal{P}(\mathcal{C})
+  \]
+  sending $d\mapsto
+  R_F(d)=[\mathcal{H}_\mathcal{D}(F(-),d):\mathcal{C}^\op\to\mathcal{S}]$. We
+  call $R_F$ the ``restricted Yoneda embedding''.)
+\end{theorem}
+
+\begin{example}
+  Since the inclusion $F:\Mod_R^\fp \hookrightarrow\Mod_R$ is dense, we get an
+  identification of $\Mod_R$ as a full subcategory of
+  $\mathcal{P}_0(\Mod_R^\fp)$ (given by $R_F$). In fact, there exists some
+  $T\subseteq\mathrm{mor}\,\mathcal{P}_0(\Mod_R^\fp)$ such that
+  $\Mod_R\simeq\mathcal{P}_0(\Mod_R^\fp,T)$.
+\end{example}
+
+\begin{proposition}
+  Let $F$ denote the incluson $\Mod_R^\fp\hookrightarrow\Mod_R$. Then the essential image of $R_F:\Mod_R \xrightarrow{R_F}\mathcal{P}_0(\Mod_R^\fp)$ is exactly the collection of $X:(\Mod_R^\fp)^\op\to\Set$ which preserve finite limits.
+\end{proposition}
+\begin{proof}
+  Showing that $R_FM=\Hom(-,M)$ preserves finite colimits in $\Mod_R^\fp$ for all $M$ in $\Mod_R$ is clear. The other direction is left as an exercise.
+\end{proof}
+
+%% bibliography
+\begin{thebibliography}{9}
+
+\bibitem{kerodon} ``Kerodon: an online resource for  homotopy
+  coherent mathematics'', Jacob Lurie, \url{https://kerodon.net}.
+
+\end{thebibliography}
+
+
+\end{document}

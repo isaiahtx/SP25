@@ -1,0 +1,860 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 4}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Let $p$ and $q$ be two prime integers.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item For $K:=\mathbb{Q}(\sqrt{p})$, determine the unique factorization of
+    $(q)$ in $\mathcal{O}_K$ explicitly: That is, find the factorization of
+    $q\mathcal{O}_K$ as a product of prime ideals in $\mathcal{O}_K$, and write
+    each prime ideal in terms of $(q,\alpha)$ for some explicitly described
+    $\alpha\in\mathcal{O}_K$.
+    \begin{solution}
+      Write $\{1,\omega\}$ for the integral basis of $\mathcal{O}_K$
+      constructed in HW2 Q1, so 
+      \[
+        \omega=\begin{cases}
+          \sqrt{p} & p\not\equiv 1\bmod 4 \\
+          \frac{1+\sqrt{p}}{2} & p\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Writing $f$ for the minimal polynomial of $\omega$, further recall that
+      \[
+        f=\begin{cases}
+          x^2-p & p\not\equiv 1\bmod 4 \\
+          x^2-x-\frac{p-1}{4} & p\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Now, we split into cases.
+
+      \textbf{Case 1.} $p$ admits an integer square root mod $q$, i.e., there
+      exists some $r\in\mathbb{Z}$ such that $r^2\equiv p\bmod q$ (i.e., the
+      Legendre symbol $(p/q)$ equals $1$). Define
+      \[
+        g_1:=\begin{cases}
+          x-r & p\not\equiv 1\bmod 4 \\
+          x-\frac{1+r}{2} & p\equiv 1\bmod 4
+        \end{cases}
+        \qquad\text{and}\qquad
+        g_2:=\begin{cases}
+          x+r & p\not\equiv 1\bmod 4 \\
+          x-\frac{1-r}{2} & p\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Since $g_1$ and $g_2$ are monic and degree 1, they are irreducible over
+      $\mathbb{Z}/(q)$. Moreover, it is straightforward to check that $f\equiv
+      g_1g_2\bmod q$. Then by Theorem 3.41 in the textbook, we have that
+      \[
+        q\mathcal{O}_K=(q,g_1(\omega))(q,g_2(\omega))
+      \]
+      is the desired prime factorization.
+
+      \textbf{Case 2.} $p$ does not admit an integer square root mod $q$ (i.e.,
+      the Legendre symbol $(p/q)$ equals $-1$). In this case, we first claim
+      $f$ is irreducible mod $q$. Since $f$ is monic of degree $2$, it further
+      suffices to show that it has no roots mod $q$. In the case $p\not\equiv
+      1\bmod 4$, this is clear, as a root of $f$ is precisley a square root of
+      $p$, which we are assuming does not exist. To prove the claim in the case
+      $p\equiv 1\bmod 4$, we show the contrapositive holds: Suppose that
+      $f=x^2-x-\frac{p-1}{4}$ did have a root mod $q$, say $r\in\mathbb{Z}$
+      satisfies $r^2-r\equiv\frac{p-1}{4}\bmod q$. Then we have
+      \[
+        (2r-1)^2
+        =4r^2-4r+1
+        =4(r^2-r)+1
+        \equiv 4\cdot\frac{p-1}{4}+1
+        \equiv p\bmod q,
+      \]
+      so $p$ would have a root mod $q$. Thus since $f$ is irreducible mod $q$,
+      by Theorem 3.41 we have that $q\mathcal{O}_K=(q)$ is already prime.
+    \end{solution}
+    \item Do the same for $K=\mathbb{Q}(\sqrt{-p})$.
+    \begin{solution}
+      Write $\{1,\omega\}$ for the integral basis of $\mathcal{O}_K$
+      constructed in HW2 Q1, so 
+      \[
+        \omega=\begin{cases}
+          \sqrt{-p} & -p\not\equiv 1\bmod 4 \\
+          \frac{1+\sqrt{-p}}{2} & -p\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Writing $f$ for the minimal polynomial of $\omega$, further recall that
+      \[
+        f=\begin{cases}
+          x^2+p & p\not\equiv 1\bmod 4 \\
+          x^2-x+\frac{p+1}{4} & p\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Now, we split into cases.
+
+      \textbf{Case 1.} $-p$ admits an integer square root mod $q$, i.e., there
+      exists some $r\in\mathbb{Z}$ such that $r^2\equiv -p\bmod q$ (i.e., the
+      Legendre symbol $(-p/q)$ equals $1$). Define
+      \[
+        g_1:=\begin{cases}
+          x-r & p\not\equiv 1\bmod 4 \\
+          x-\frac{1+r}{2} & p\equiv 1\bmod 4
+        \end{cases}
+        \qquad\text{and}\qquad
+        g_2:=\begin{cases}
+          x+r & p\not\equiv 1\bmod 4 \\
+          x-\frac{1-r}{2} & p\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Since $g_1$ and $g_2$ are monic and degree 1, they are irreducible over
+      $\mathbb{Z}/(q)$. Moreover, it is straightforward to check that $f\equiv
+      g_1g_2\bmod q$. Then by Theorem 3.41 in the textbook, we have that
+      \[
+        q\mathcal{O}_K=(q,g_1(\omega))(q,g_2(\omega))
+      \]
+      is the desired prime factorization.
+
+      \textbf{Case 2.} $p$ does not admit an integer square root mod $q$ (i.e.,
+      the Legendre symbol $(-p/q)$ equals $-1$). In this case, we first claim
+      $f$ is irreducible mod $q$. Since $f$ is monic of degree $2$, it further
+      suffices to show that it has no roots mod $q$. In the case $-p\not\equiv
+      1\bmod 4$, this is clear, as a root of $f$ is precisely a square root of
+      $-p$, which we are assuming does not exist. To prove the claim in the
+      case $- p\equiv 1\bmod 4$, we show the contrapositive holds: Suppose that
+      $f=x^2-x+\frac{p+1}{4}$ did have a root mod $q$, say $r\in\mathbb{Z}$
+      satisfies $r^2-r\equiv-\frac{p+1}{4}\bmod q$. Then we have
+      \[
+        (2r-1)^2
+        =4r^2-4r+1
+        =4(r^2-r)+1
+        \equiv 4\cdot-\frac{p+1}{4}+1
+        \equiv -p\bmod q,
+      \]
+      so $-p$ would have a root mod $q$. Thus since $f$ is irreducible mod $q$,
+      by Theorem 3.41 we have that $q\mathcal{O}_K=(q)$ is already prime.
+    \end{solution}
+  \end{enumerate}
+
+  \pagebreak
+  \begin{lemma}\label{primes_lying_over_lemma}
+    Let $A$ be a Dedekind domain with field of fractions $K$, and suppose $B$
+    is the integral closure of $A$ in a separable extension $L$ of $K$. Let
+    $\mathfrak{p}\leq A$ be a nonzero prime ideal, then given a prime ideal
+    $\mathfrak{q}\leq B$, the following are equivalent:
+    \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+      \item The ideal $\mathfrak{q}$ lies over $\mathfrak{p}$, i.e.,
+      $\mathfrak{p}=\mathfrak{q}\cap A$.
+      \item $\mathfrak{p}B\subseteq\mathfrak{q}$.
+      \item $\mathfrak{q}$ appears in a (the) prime factorization of the ideal
+      $\mathfrak{p}B$.
+    \end{enumerate}
+    Moreover, suppose $B=A[\alpha]$, $f\in A[x]$ is the minimal polynomial of
+    $\alpha$ over $K$, and $f\equiv g_1^{e_1}\cdots g_r^{e_r}\bmod\mathfrak{p}$
+    for some polynomials $g_1,\ldots,g_r\in A[x]$ that are distinct,
+    irreducible, and monic mod $\mathfrak{p}$. Then conditions (1)--(3) are
+    also equivalent to the following:
+    \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+      \skipitems{3}
+      \item $\mathfrak{q}=\mathfrak{p}B+g_j(\alpha)$ for some $1\leq j\leq r$,
+    \end{enumerate}
+    and the number of primes of $B$ lying over $A$ is $r$, which is the number
+    of distinct, irreducible, monic factors of $f$ in $(A/\mathfrak{p})[x]$.
+  \end{lemma}
+  \begin{proof}
+    (1)$\implies$(2). If $\mathfrak{p}=\mathfrak{q}\cap A$, then
+    $\mathfrak{p}\subseteq\mathfrak{q}$, so that in particular
+    $\mathfrak{p}B\subseteq\mathfrak{q}$.
+
+    (2)$\implies$(1). If $\mathfrak{p}B\subseteq\mathfrak{q}$, then
+    intersecting with $A$ we get the following inclusion of prime ideals:
+    $\mathfrak{p}\subseteq\mathfrak{q}\cap A$. Since $A$ is a Dedekind domain
+    and $\mathfrak{p}$ is nonzero, $\mathfrak{p}$ and $\mathfrak{q}\cap A$ are
+    maximal, so that in fact this inclusion must be an equality, as desired.
+
+    (2)$\implies$(3). Note that $B$ is a Dedekind domain by Theorem 3.29, so by
+    Q3 on HW3, since $\mathfrak{p}B\subseteq\mathfrak{q}$, we have that
+    $\mathfrak{p}B=\mathfrak{q}\mathfrak{b}$ for some ideal $\mathfrak{b}\leq
+    B$. Then picking a prime factorization of $\mathfrak{b}$ (which exists by
+    Theorem 3.7), it follows that (3) is satisfied.
+
+    (3)$\implies$(2). This is obvious, as
+    $\mathfrak{q}\mathfrak{b}\subseteq\mathfrak{q}$ for all ideals
+    $\mathfrak{b}\leq B$.
+
+    Thus we've shown (1)$\iff$(2)$\iff$(3). Now, suppose $B=A[\alpha]$, $f\in
+    A[x]$ is the minimal polynomial of $\alpha$ over $K$, and $f\equiv
+    g_1^{e_1}\cdots g_r^{e_r}\bmod\mathfrak{p}$ for some polynomials
+    $g_1,\ldots,g_r\in A[x]$ that are distinct, irreducible, and monic mod
+    $\mathfrak{p}$. Then by Theorem 3.41, we have that
+    \[
+      \mathfrak{p}+g_1(\alpha),\ldots,\mathfrak{p}+g_r(\alpha)
+    \]
+    are distinct prime ideals of $B$, and that
+    \[
+      \mathfrak{p}B=\prod_{j=1}^{r}(\mathfrak{p}+g_j(\alpha))^{e_j}.
+    \]
+    Then it follows that (3)$\iff$(4), and then (4)$\implies$(1) implies that
+    $\mathfrak{p}+g_1(\alpha),\ldots,\mathfrak{p}+g_r(\alpha)$ are the only
+    primes of $B$ lying over $\mathfrak{p}$.
+  \end{proof}
+
+  \begin{lemma}\label{separable_monic_split_factors}
+    Let $f$ be a degree $n$ monic, separable polynomial over a field $F$, and
+    let $K/F$ be any extension over which $f$ splits. Suppose that every root
+    of $f$ in $K$ has a degree $d$ minimal polynomial over $F$. Then $f$ has
+    $n/d$ distinct irreducible factors in $F[x]$, each of degree $d$.
+  \end{lemma} 
+  \begin{proof}
+    We give a proof by induction on $n/d$. If $n/d=1$, then given a root
+    $\alpha\in K$ of $f$, since $f$ is monic and has the same degree as the
+    minimal polynomial of $\alpha$, $f$ must be the minimal polynomial of
+    $\alpha$, as desired.
+
+    For the inductive step, suppose the desired statement holds when $n/d=k$
+    for some $k\geq 1$. Then suppose $n/d=k+1$, so $n=d(k+1)$. Pick a root
+    $\alpha$ of $f$, then by assumption the degree of the minimal polynomial
+    $g$ of $\alpha$ is $d$, so we have that $f=gh$ for some polynomial
+    $h$. Then $h$ is monic because $f$ and $g$ are, $h$ has degree
+    $n-d=d(k+1)-d=dk$, and every root of $h$ is a root of $f$, so that in
+    particular every root of $h$ has a degree-$d$ minimal polynomial. Then by
+    the inductive hypothesis, it follows that $h$ has $dk/d=k$ distinct
+    irreducible factors $h_1,\ldots,h_k\in F[x]$, each of degree $d$. Moreover,
+    $g$ must be distinct from all the $h_j$'s, as otherwise $f$ would have a
+    multiple root, a contradiction of the fact that $f$ is separable. Thus
+    \[
+      f=g\cdot h_1\cdots h_k
+    \]
+    is a factorization of $f$ into $n/d=k+1$ distinct irreducible factors in
+    $F[x]$, each of degree $d$.
+  \end{proof}
+
+  \begin{lemma}\label{factor_Phi_l_in_F_p}
+    Let $\ell$ and $p$ be distinct prime numbers, then the polynomial
+    \[
+      f
+      =x^{\ell-1}+x^{\ell-2}+\cdots+\cdots+x+1
+      =\frac{x^\ell-1}{x-1}
+    \]
+    factorizes into $\frac{\ell-1}{d}$ distinct irreducible monic polynomials
+    in $\mathbb{F}_p$, where $d$ is the multiplicative order of $p$ modulo
+    $\ell$ (i.e., $\frac{\ell-1}{d}$ is the index of $\langle
+    p\rangle\leq\mathbb{F}_\ell^\times$).
+  \end{lemma}
+  \begin{proof}
+    First we claim $f$ is separable over $\mathbb{F}_p$. To that end, let
+    $K=\mathbb{F}_{p^n}$ be a splitting field of $f$, and suppose $\zeta\in K$
+    satisfies $f(\zeta)=0$, so that in particular $\zeta^\ell=1$. Then we claim
+    $\zeta,\zeta^2,\ldots,\zeta^{\ell-1}$ are distinct (this would suffice, as
+    these are all clearly roots of $f$, and there are $\ell-1=\deg f$ of
+    them). First of all, note that $\zeta\neq 1$, as $f(1)=\ell$, and since
+    $\ell$ and $p$ are distinct primes, $\ell\not\equiv p\bmod 0$. Thus the
+    order of $\zeta$ is a number greater than one which divides $\ell$, which
+    is prime, so the order of $\zeta$ must be $\ell$. Now, suppose that
+    $\zeta^i=\zeta^j$ for some $1\leq i\leq j\leq \ell$. Then we have that
+    \[
+      \zeta^{j-i}=\zeta^j\zeta^{-i}=\zeta^i\zeta^{-i}=1.
+    \]
+    Then since the order of $\zeta$ is $\ell$, we must have that $j-i$ is a
+    multiple of $\ell$. But since $0\leq j-i<\ell-1$, the only possibility is
+    that $j-i=0$, so $i=j$, as desired. 
+
+    Hence since $f$ is monic and separable, by
+    \autoref{separable_monic_split_factors}, it further suffices to show that
+    the the minimal polynomial of every root of $f$ has degree $d$. To see
+    this, let $\zeta\in K$ be a root of $f$, so $\zeta\neq 0,1$. Recall that
+    given a positive integer $1\leq k\leq n$,
+    $\zeta\in\mathbb{F}_{p^k}\subseteq K$ if and only if $\zeta^{p^k}=\zeta$,
+    i.e., if and only if $\zeta^{p^k-1}=1$, which in turn holds if and only if
+    $p^k\equiv 1\bmod \ell$, since $\zeta$ has multiplicative order
+    $\ell$. Then it follows that $k=d$ is the smallest positive integer for
+    which $\zeta\in\mathbb{F}_{p^k}$, so $\zeta\in\mathbb{F}_{p^d}$, but
+    $\zeta$ is not contained in any proper subfield of $\mathbb{F}_{p^d}$, so
+    $\mathbb{F}_p(\zeta)=\mathbb{F}_{p^d}$ is a degree $d$ extension over
+    $\mathbb{F}_p$, so the minimal polynomial of $\zeta$ over $\mathbb{F}_p$
+    has degree $d$, as desired.
+  \end{proof}
+
+  \item Let $\ell$ be a prime, let $\zeta_\ell$ denote a primitive
+  $\ell^\text{th}$ root of unity, and let $K=\mathbb{Q}(\zeta_\ell)$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item Prove that $\ell\mathcal{O}_K=(1-\zeta_\ell)^{\ell-1}$. Prove that
+    $(1-\zeta_\ell)$ is a prime ideal of $\mathcal{O}_K$.
+    \begin{proof}
+      From Q2 on HW2, we know that $\mathcal{O}_K=\mathbb{Z}[\zeta_\ell]$, and
+      $\zeta_\ell$ has minimal polynomial
+      \[
+        f
+        =x^{\ell-1}+\cdots+x+1
+        =\frac{x^\ell-1}{x-1}
+        =\prod_{j=1}^{\ell-1}(x-\zeta_\ell^j).
+      \]
+      Note that working modulo $\ell$, by the binomial theorem we have
+      $x^\ell-1=(x-1)^\ell$, so it follows that $f\equiv (x-1)^{\ell-1}\bmod
+      \ell$. Then by Theorem 3.41, we have that $(\ell,\zeta_\ell-1)$ is prime
+      in $\mathcal{O}_K$, and
+      \[
+        \ell\mathcal{O}_K=(\ell,\zeta_\ell-1)^{\ell-1}.
+      \]
+
+      Thus it suffices to show that $(\ell,\zeta_\ell-1)=(1-\zeta_\ell)$. Note
+      that clearly the inclusion $\supseteq$ holds; to see the opposite
+      inclusion it suffices to show that $\ell\in(1-\zeta_\ell)$. But this is
+      clear, as
+      \[
+        \ell
+        =f(1)
+        =\prod_{j=1}^{\ell-1}(1-\zeta_\ell^j)
+        =(1-\zeta_\ell)\prod_{j=2}^{\ell-1}(1-\zeta_\ell)\in(1-\zeta_\ell^j).
+        \qedhere
+      \]
+    \end{proof}
+    \item For each prime $p\in\mathbb{Z}$, determine the number of prime ideals
+    of $\mathcal{O}_K$ lying above $p\mathbb{Z}$.
+    \begin{solution}
+      In the case $p=\ell$, by part (1) and the equivalence (1)$\iff$(3) in
+      \autoref{primes_lying_over_lemma}, there is only one prime ideal in
+      $\mathcal{O}_K$ lying over $\ell\mathbb{Z}$, namely, $(1-\zeta_p)$.
+
+      In the case $p\neq\ell$, by the equivalence (1)$\iff$(4) in
+      \autoref{primes_lying_over_lemma}, since
+      $\mathcal{O}_K=\mathbb{Z}[\zeta_\ell]$ and
+      $f=x^{\ell-1}+\cdots+x+1\in\mathbb{Z}[x]$ is the minimal polynomial of
+      $\zeta_\ell$ over $\mathbb{Q}$, the number of prime ideals of
+      $\mathcal{O}_K$ lying over $p\mathbb{Z}$ is the number of distinct
+      irreducible monic factors of $f$ in
+      $(\mathbb{Z}/p\mathbb{Z})[x]=\mathbb{F}_p[x]$. By
+      \autoref{factor_Phi_l_in_F_p}, there are
+      $\frac{\ell-1}{d}=[\mathbb{F}_\ell^\times,\langle p\rangle]$ such factors,
+      where $d$ is the multiplicative order of $p$ modulo $\ell$.
+
+      Thus we've shown the answer is
+      \[
+        \begin{cases}
+          1 & p=\ell \\
+          [\mathbb{F}_\ell^\times:\langle p\rangle] & p\neq\ell.
+        \end{cases}
+        \qedhere
+      \]
+    \end{solution}
+  \end{enumerate}
+
+  \pagebreak
+
+  \item Milne Problem 3-3. Complete the proofs of the following statements
+  (cf.\ 3.45); $p$ is odd in (a) and (b) and not 3 in (c):
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+    \item $x^2+y^2=p$ has a solution in $\mathbb{Z}$ $\iff$ $p\equiv 1\bmod 4$.
+    \item $x^2+2y^2=p$ has a solution in $\mathbb{Z}$ $\iff$ $p\equiv 1\text{
+    or }3\bmod 8$.
+    \item $x^2+3y^2=p$ has a solution in $\mathbb{Z}$ $\iff$ $p\equiv 1\bmod 3$.
+  \end{enumerate}
+  You may assume that $\mathbb{Q}[\sqrt{-p}]$ has class number $1$ for $p<5$.
+  \begin{proof}
+    The proof of (a) is given after 3.45 in the textbook. Also it's very
+    similar to the arguments I give below, and I don't want to write the same
+    thing for a third time. Hopefully that's ok.
+
+    To see (b) holds, let $K=\mathbb{Q}[\sqrt{-2}]$, and note that by Q1 on HW2
+    we have that $\mathcal{O}_K=\mathbb{Z}[\sqrt{-2}]$. Then by Theorem 3.41,
+    the ideal $p\mathcal{O}_K$ splits if and only if $x^2+2$ (the minimal
+    polynomial of $\sqrt{-2}$) splits modulo $p$, i.e., if and only if $-2$ is
+    a square modulo $p$. This in turn holds if and only if the Legendre symbol
+    $(-2/p)$ equals $1$. Then by multiplicativity of the Legendre symbol and
+    the first and second supplementary laws of quadratic reciprocity, we have
+    \[
+      \left(\frac{-2}{p}\right)
+      =\left(\frac{-1}{p}\right)\left(\frac{2}{p}\right)
+      =(-1)^{\frac{p-1}{2}+\frac{p^2-1}{8}},
+    \]
+    so in turn $p\mathcal{O}_K$ splits if and only if
+    $\frac{p-1}{2}+\frac{p^2-1}{8}$ is even. Note first of all that if $p\equiv
+    1\bmod 8$, then
+    \[
+      \frac{p-1}{2}+\frac{p^2-1}{8}
+      \equiv \frac{0}{2}+\frac{0}{8}
+      \equiv 0\bmod 8,
+    \]
+    so that indeed $\frac{p-1}{2}+\frac{p^2-1}{8}$ is even. Similarly, if
+    $p\equiv 3\bmod 8$, then
+    \[
+      \frac{p-1}{2}+\frac{p^2-1}{8}
+      \equiv \frac{2}{2}+\frac{9-1}{8}
+      \equiv 1+1
+      \equiv 2\bmod 8,
+    \]
+    so again $\frac{p-1}{2}+\frac{p^2-1}{8}$ is even. If $p\equiv 5\bmod 8$, then
+    \[
+      \frac{p-1}{2}+\frac{p^2-1}{8}
+      \equiv \frac{4}{2}+\frac{24}{8}
+      \equiv 2+3
+      \equiv 5\bmod 8,
+    \]
+    so $\frac{p-1}{2}+\frac{p^2-1}{8}$ is not even. Finally, if $p\equiv 7\bmod
+    8$, then
+    \[
+      \frac{p-1}{2}+\frac{p^2-1}{8} 
+      \equiv \frac{6}{2}+\frac{48}{8}
+      \equiv 3+6
+      \equiv 9
+      \equiv 1\bmod 8,
+    \]
+    so $p$ is not even. Thus we've shown that $p\mathcal{O}_K$ splits if and
+    only if $p\equiv 1\text{ or }3\bmod 8$.
+
+    Now, it suffices to show that $x^2+2y^2=p$ has a solution in $\mathbb{Z}$
+    if and only if $p\mathcal{O}_K$ splits. First of all, if $x^2+2y^2=p$, then
+    clearly $p\mathcal{O}_K$ splits as $(x+y\sqrt{-2})(x-y\sqrt{-2})$. On the
+    other hand, suppose $p\mathcal{O}_K$ splits. Since $K$ has class number
+    $1$, we know that $\mathcal{O}_K$ is a PID, so we can write
+    $p\mathcal{O}_K=(\alpha)(\beta)$, where $\alpha,\beta\in\mathcal{O}_K$ are
+    non units. Write $\alpha=a_1+b_1\sqrt{-2}$ and $\beta=a_2+b_2\sqrt{-2}$ for
+    some $a_1,a_2,b_1,b_2\in\mathbb{Z}$. Then it follows
+    \[
+      p=a_1a_2-2b_1b_2+(a_1b_2+a_2b_1)\sqrt{-2}.
+      \implies \begin{cases}
+        a_1a_2-2b_1b_2 = p \\
+        a_1b_2+a_2b_1=0.
+      \end{cases}
+    \]
+    Now we claim $b_1,b_2\neq 0$. Suppose for the sake of a contradiction that
+    this were false; assume WLOG that $b_1=0$. Then $\alpha=a_1\in\mathbb{Z}$,
+    so that
+    \[
+      \alpha a_2=a_1a_2=a_1a_2-2b_1b_2=\alpha\beta\implies a_2=\beta.
+    \]
+    Hence $\alpha$ and $\beta$ are integers which are not units in
+    $\mathcal{O}_K$ and satisfy $\alpha\beta=p$ --- by primality of $p$ this is
+    a clear impossibility. 
+
+    Now, we claim that $a_1,a_2\neq 0$. To see this, suppose for the sake of a
+    contradiction that one of $a_1$ or $a_2$ were zero. Then we would have
+    $p=\alpha\beta=-3b_1b_2$, which would mean $3$ divides $p$, a contradiction
+    of the fact that $p\neq 3$ is prime.
+
+    Now, we have
+    \[
+      b_2=-\frac{a_2b_1}{a_1}
+      \implies a_1a_2+2\frac{a_2b_1^2}{a_1}=p
+      \implies \frac{a_2}{a_1}(a_1^2+2b_1^2)=p
+      \implies \frac{a_1}{a_2}=\frac{a_1^2+2b_1^2}{p}
+    \]
+    and
+    \[
+      b_1=-\frac{a_1b_2}{a_2}
+      \implies a_1a_2+2\frac{a_1b_2^2}{a_2}=p
+      \implies \frac{a_1}{a_2}(a_2^2+2b_2^2)=p
+      \implies \frac{a_1}{a_2}=\frac{p}{a_2^2+2b_2^2}.
+    \]
+    Putting these together, we get
+    \[
+      \frac{N(\alpha)}{p}=\frac{p}{N(\beta)}\implies N(\alpha)N(\beta)=p^2.
+    \]
+    If either $N(\alpha)=p$ or $N(\beta)=p$, then we are done: Suppose WLOG
+    $N(\alpha)=p$, then we have
+    $p=a_1^2+2b_1^2=(a_1+b_1\sqrt{-2})(a_1-b_1\sqrt{-2})$, so $p=x^2+2y^2$ has
+    a solution in $\mathbb{Z}$, as desired. On the other hand, if neither
+    $N(\alpha)$ or $N(\beta)$ equals $p$, then by primality of $p$ it follows
+    that $\{N(\alpha),N(\beta)\}=\{1,p^2\}$, say WLOG
+    $N(\alpha)=a_1^2+2b_1^2=1$. Clearly this equation can only hold if $b_1=0$,
+    which, as we've shown above, is not possible. 
+
+    Thus we've shown the following are equivalent for a prime $p>2$:
+    \begin{itemize}
+      \item $p\equiv 1\text{ or }3\bmod 8$.
+      \item $p\mathcal{O}_K$ splits.
+      \item $p=x^2+2y^2$ has a solution in $\mathbb{Z}$.
+    \end{itemize}
+
+    To see (c) holds, let $K=\mathbb{Q}\sqrt{-3}$, and note that by Q1 on HW2
+    we have that $\mathcal{O}_K=\mathbb{Z}[\sqrt{-3}]$. Then by Theorem 3.41,
+    the ideal $p\mathcal{O}_K$ splits if and only if $x^2+3$ (the minimal
+    $\sqrt{-3}$) splits modulo $p$, i.e., if and only if $-3$ is a square
+    modulo $p$. This in turn holds if and only if the Legendre symbol $(-3/p)$
+    equals $1$. First of all, note that by the law of quadratic reciprocity we
+    have
+    \[
+      \left(\frac{3}{p}\right)
+      =(-1)^{\frac{3-1}{2}\frac{p-1}{2}}\left(\frac{p}{3}\right)
+      =(-1)^{\frac{p-1}{2}}\left(\frac{p}{3}\right).
+    \]
+    The only squares in $\mathbb{F}_3$ are $0$ and $1$, and we are assuming
+    $p\neq 2,3$, so we have
+    \[
+      \left(\frac{3}{p}\right)=\begin{cases}
+        (-1)^{\frac{p-1}{2}} & p\equiv 1\bmod 3 \\
+        (-1)^{\frac{p-1}{2}+1} & p\equiv 2 \bmod 3.
+      \end{cases}
+    \]
+    Recall that
+    \[
+      \left(\frac{-1}{p}\right)=(-1)^{\frac{p-1}{2}}=\begin{cases}
+        1 & p\equiv 1\bmod 4 \\
+        -1 & p\equiv 3\bmod 4,
+      \end{cases}
+    \]
+    Now we claim that
+    \[
+      \left(\frac{-3}{p}\right)
+      =\begin{cases}
+        1 & p\equiv 1\bmod 3\\
+        0 & p\equiv 2\bmod 3.
+      \end{cases}
+    \]
+    To see this, first suppose that $p\equiv 1\bmod 3$. Then by
+    multiplicativity of the Legendre symbol and what we've shown above, we have
+    \[
+      \left(\frac{-3}{p}\right)
+      =\left(\frac{-1}{p}\right)\left(\frac{3}{p}\right)
+      =(-1)^{\frac{p-1}{2}}(-1)^{\frac{p-1}{2}}
+      =1,
+    \]
+    as desired. On the other hand, suppose that $p\equiv 2\bmod 3$. Then
+    \[
+      \left(\frac{-3}{p}\right)
+      =\left(\frac{-1}{p}\right)\left(\frac{3}{p}\right)
+      =(-1)^{\frac{p-1}{2}}(-1)^{\frac{p-1}{2}+1}
+      =(-1)^{p-1+1}
+      =(-1)^{p}
+      =-1,
+    \]
+    where the last equality follows because $p$ is odd. Hence we've shown that
+    $p\mathcal{O}_K$ splits if and only if $p\equiv 1\bmod 3$.
+
+    Now it suffices to show that $x^2+3y^2=p$ has a solution in $\mathbb{Z}$ if
+    and only if $p\mathcal{O}_K$ splits. Clearly if $x^2+3y^2=p$, then
+    $p\mathcal{O}_K=(x+y\sqrt{-3})(x-y\sqrt{-3})$, so $p\mathcal{O}_K$ splits
+    as desired. On the other hand, suppose that $p\mathcal{O}_K$ splits. Then
+    since we may assume that $K$ has class number $1$, we know that
+    $\mathcal{O}_K$ is a PID, so we can write $p\mathcal{O}_K=(\alpha)(\beta)$
+    where $\alpha,\beta\in\mathcal{O}_K$ are non units. Write
+    $\alpha=a_1+b_1\sqrt{-3}$ and $\beta=a_2+b_2\sqrt{-3}$ for some
+    $a_1,a_2,b_1,b_2\in\mathbb{Z}$. Then it follows
+    \[
+      p
+      =a_1a_2-3b_1b_2+(a_1b_2+a_2b_1)\sqrt{-3}
+      \implies
+      \begin{cases}
+        a_1a_2-3b_1b_2=p \\
+        a_1b_2+a_2b_1=0.
+      \end{cases}
+    \]
+    Now we claim $b_1,b_2\neq 0$. Suppose for the sake of a contradiction that
+    this were false; assume WLOG that $b_1=0$. Then $\alpha=a_1\in\mathbb{Z}$,
+    so that
+    \[
+      \alpha a_2=a_1a_2=a_1a_2-3b_1b_2=\alpha\beta\implies a_2=\beta.
+    \]
+    Hence $\alpha$ and $\beta$ are integers which are not units in
+    $\mathcal{O}_K$ and satisfy $\alpha\beta=p$ --- by primality of $p$ this is
+    a clear impossibility.
+
+    Next, note we have
+    \[
+      b_2=\frac{-a_2b_1}{a_1}
+      \implies a_1a_2+3\frac{a_2b_1^2}{a_1}=p
+      \implies \frac{a_2}{a_1}(a_1^2+3b_1^2)=p
+      \implies \frac{a_1}{a_2}=\frac{a_1^2+3b_1^2}{p}
+    \]
+    and
+    \[
+      b_1=-\frac{a_1b_2}{a_2}
+      \implies a_1a_2+3\frac{a_1b_2^2}{a_2}=p
+      \implies \frac{a_1}{a_2}(a_2^2+3b_2^2)=p
+      \implies \frac{a_1}{a_2}=\frac{p}{a_2^2+3b_2^2}.
+    \]
+    Putting these together, we get
+    \[
+      \frac{N(\alpha)}{p}=\frac{p}{N(\beta)}\implies N(\alpha)N(\beta)=p^2.
+    \]
+    If either $N(\alpha)=p$ or $N(\beta)=p$, then we are done: Suppose WLOG
+    $N(\alpha)=p$, then we have
+    $p=a_1^2+3b_1^2=(a_1+b_1\sqrt{-3})(a_1-b_1\sqrt{-3})$, so $p=x^2+3y^2$ has
+    a solution in $\mathbb{Z}$, as desired. On the other hand, if neither
+    $N(\alpha)$ or $N(\beta)$ equals $p$, then by primality of $p$ it follows
+    that $\{N(\alpha),N(\beta)\}=\{1,p^2\}$, say WLOG
+    $N(\alpha)=a_1^2+3b_1^2=1$. Clearly this equation can only hold if $b_1=0$,
+    which, as we've shown above, is not possible.
+
+    Thus we've shown the following are equivalent for a prime $p>3$:
+    \begin{itemize}
+      \item $p\equiv 1\bmod 3$.
+      \item $p\mathcal{O}_K$ splits.
+      \item $p=x^2+3y^2$ has a solution in $\mathbb{Z}$.\qedhere
+    \end{itemize}
+  \end{proof}
+\end{enumerate}
+
+\end{document}

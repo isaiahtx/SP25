@@ -1,0 +1,536 @@
+\documentclass[openany, amssymb]{amsart}
+\usepackage{mathrsfs,comment}
+\usepackage[margin=1.3333333333in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage[all,arc,2cell]{xy}
+\usepackage{enumerate}
+
+%%%% ADDED
+
+\usepackage{thmtools}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{todonotes}
+\usepackage{tikz-3dplot}
+\usepackage{quiver}
+\usepackage{eucal}[mathcal]
+\usepackage{enumitem}
+\usepackage{subfiles}
+%\usepackage{parskip}
+
+%%%
+
+%%% hyperref stuff is taken from AGT style file
+\usepackage{hyperref}  
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+  
+%\let\fullref\autoref
+%%
+%%  \autoref is very crude.  It uses counters to distinguish environments
+%%  so that if say {lemma} uses the {theorem} counter, then autrorefs
+%%  which should come out Lemma X.Y in fact come out Theorem X.Y.  To
+%%  correct this give each its own counter eg:
+%%                 \newtheorem{theorem}{Theorem}[section]
+%%                 \newtheorem{lemma}{Lemma}[section]
+%%  and then equate the counters by commands like:
+%%                 \makeatletter
+%%                   \let\c@lemma\c@theorem
+%%                  \makeatother
+%%
+%%  To work correctly the environment name must have a corrresponding 
+%%  \XXXautorefname defined.  The following command does the job:
+%%
+%\def\makeautorefname#1#2{\expandafter\def\csname#1autorefname\endcsname{#2}}
+%%
+%%  Some standard autorefnames.  If the environment name for an autoref 
+%%  you need is not listed below, add a similar line to your TeX file:
+%%  
+%%\makeautorefname{equation}{Equation}%
+%\def\equationautorefname~#1\null{(#1)\null}
+%\makeautorefname{footnote}{footnote}%
+%\makeautorefname{item}{item}%
+%\makeautorefname{figure}{Figure}%
+%\makeautorefname{table}{Table}%
+%\makeautorefname{part}{Part}%
+%\makeautorefname{appendix}{Appendix}%
+%\makeautorefname{chapter}{Chapter}%
+%\makeautorefname{section}{Section}%
+%\makeautorefname{subsection}{Section}%
+%\makeautorefname{subsubsection}{Section}%
+%\makeautorefname{theorem}{Theorem}%
+%\makeautorefname{thm}{Theorem}%
+%\makeautorefname{cor}{Corollary}%
+%\makeautorefname{lem}{Lemma}%
+%\makeautorefname{prop}{Proposition}%
+%\makeautorefname{pro}{Property}
+%\makeautorefname{conj}{Conjecture}%
+%\makeautorefname{defn}{Definition}%
+%\makeautorefname{notn}{Notation}
+%\makeautorefname{notns}{Notations}
+%\makeautorefname{rem}{Remark}%
+%\makeautorefname{quest}{Question}%
+%\makeautorefname{exmp}{Example}%
+%\makeautorefname{ax}{Axiom}%
+%\makeautorefname{claim}{Claim}%
+%\makeautorefname{ass}{Assumption}%
+%\makeautorefname{asss}{Assumptions}%
+%\makeautorefname{con}{Construction}%
+%\makeautorefname{prob}{Problem}%
+%\makeautorefname{warn}{Warning}%
+%\makeautorefname{obs}{Observation}%
+%\makeautorefname{conv}{Convention}%
+%
+%
+%%
+%%                  *** End of hyperref stuff ***
+%
+%%theoremstyle{plain} --- default
+%\newtheorem{thm}{Theorem}[section]
+%\newtheorem{cor}{Corollary}[section]
+%\newtheorem{prop}{Proposition}[section]
+%\newtheorem{lem}{Lemma}[section]
+%\newtheorem{prob}{Problem}[section]
+%\newtheorem{conj}{Conjecture}[section]
+%%\newtheorem{ass}{Assumption}[section]
+%%\newtheorem{asses}{Assumptions}[section]
+%
+%\theoremstyle{definition}
+%\newtheorem{defn}{Definition}[section]
+%\newtheorem{ass}{Assumption}[section]
+%\newtheorem{asss}{Assumptions}[section]
+%\newtheorem{ax}{Axiom}[section]
+%\newtheorem{con}{Construction}[section]
+%\newtheorem{exmp}{Example}[section]
+%\newtheorem{notn}{Notation}[section]
+%\newtheorem{notns}{Notations}[section]
+%\newtheorem{pro}{Property}[section]
+%\newtheorem{quest}{Question}[section]
+%\newtheorem{rem}{Remark}[section]
+%\newtheorem{warn}{Warning}[section]
+%\newtheorem{sch}{Scholium}[section]
+%\newtheorem{obs}{Observation}[section]
+%\newtheorem{conv}{Convention}[section]
+%
+%%%%% hack to get fullref working correctly
+%\makeatletter
+%\let\c@obs=\c@thm
+%\let\c@cor=\c@thm
+%\let\c@prop=\c@thm
+%\let\c@lem=\c@thm
+%\let\c@prob=\c@thm
+%\let\c@con=\c@thm
+%\let\c@conj=\c@thm
+%\let\c@defn=\c@thm
+%\let\c@notn=\c@thm
+%\let\c@notns=\c@thm
+%\let\c@exmp=\c@thm
+%\let\c@ax=\c@thm
+%\let\c@pro=\c@thm
+%\let\c@ass=\c@thm
+%\let\c@warn=\c@thm
+%\let\c@rem=\c@thm
+%\let\c@sch=\c@thm
+%\let\c@equation\c@thm
+%\numberwithin{equation}{section}
+%\makeatother
+
+%% theorems in usual style --- italicised text, bold header
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thm*}{Theorem}
+\newcommand{\mf}{\mathfrak}
+
+%% theorems in `definition' style --- regular text, bold header
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{discussion}[theorem]{Discussion}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+\usepackage[nameinlink]{cleveref}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+%\DeclareMathOperator{\Pr}{Pr}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Exp}{Exp}
+\DeclareMathOperator{\Zero}{Zero}
+\DeclareMathOperator*{\ord}{ord}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator{\length}{length}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\DeclareMathOperator{\Log}{Log}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\scA}{\mathscr A}
+\newcommand{\scB}{\mathscr B}
+\newcommand{\scC}{\mathscr C}
+\newcommand{\scD}{\mathscr D}
+\newcommand{\scE}{\mathscr E}
+\newcommand{\scF}{\mathscr F}
+\newcommand{\scG}{\mathscr G}
+\newcommand{\scH}{\mathscr H}
+\newcommand{\scI}{\mathscr I}
+\newcommand{\scJ}{\mathscr J}
+\newcommand{\scK}{\mathscr K}
+\newcommand{\scL}{\mathscr L}
+\newcommand{\scM}{\mathscr M}
+\newcommand{\scN}{\mathscr N}
+\newcommand{\scO}{\mathscr O}
+\newcommand{\scP}{\mathscr P}
+\newcommand{\scQ}{\mathscr Q}
+\newcommand{\scR}{\mathscr R}
+\newcommand{\scS}{\mathscr S}
+\newcommand{\scT}{\mathscr T}
+\newcommand{\scU}{\mathscr U}
+\newcommand{\scV}{\mathscr V}
+\newcommand{\scW}{\mathscr W}
+\newcommand{\scX}{\mathscr X}
+\newcommand{\scY}{\mathscr Y}
+\newcommand{\scZ}{\mathscr Z}
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\dz}{\,\mathrm dz}
+\newcommand{\dw}{\,\mathrm dw}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Har}{Har}
+\DeclareMathOperator{\Subhar}{Subhar}
+\DeclareMathOperator{\Suphar}{Suphar}
+\DeclareMathOperator{\Hol}{Hol}
+
+%\bibliographystyle{plain}
+
+%--------Meta Data: Fill in your info------
+\title{MATH 519 Lecture 6}
+\date{February 03, 2025}
+
+\author{Isaiah Dailey}
+
+\begin{document}
+
+\maketitle
+
+Recall from last time: 
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+  \item Given a connection $\nabla$ on $M$, a smooth map $\gamma:[a,b]\to M$ is a \emph{geodesic} if $(D_\gamma\dot\gamma)(t)=0$ for all $t\in[a,b]$.
+  \item For a geodesic $\gamma$, in local coordinates we have the equations:
+  \begin{equation}\label{eq1}
+    (\gamma^k)''(t)+\Gamma^k_{ij}(\gamma(t))(\gamma^i)'(t)(\gamma^j)'(t)=0,
+  \end{equation}
+  for $k=1,\ldots,n$.
+  \item We can define
+  \begin{equation}\label{eq2}
+    X^\nabla|_{(x,v)}:=v^k\frac{\partial}{\partial
+    x^k}-\Gamma^k_{ij}(x)v^iv^j\frac{\partial}{\partial v^k};
+  \end{equation}
+  this is called the \emph{spray of $\nabla$}.
+\end{enumerate}
+
+We have the following exercises:
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+  \item $X^\nabla$ is independent of choice of local chart.
+  \item $X^\nabla$ satisfies:
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+    \item $d_v\pi(X^\nabla)=v$ ($\pi:TM\twoheadrightarrow M$);
+    \item $(m_t)_*(X^\nabla)=\frac{1}{t}X^\nabla$ for all $t>0$, where
+    $m_t(v)=tv$.
+    \item Show that any vector field $X\in\mathfrak{X}(TM)$ satisfying (a) and
+    (b) is the spray of some connection on $M$.
+  \end{enumerate}
+\end{enumerate}
+
+\begin{remark}
+  Clearly the equations \eqref{eq1} and \eqref{eq2} only depend on the
+  symmetric part of the Christoffel symbols $\Gamma^k_{ij}$. I.e., we can write
+  \[
+    \Gamma^{k}_{ij}(x)v^iv^j
+    =\frac{1}{2}(\Gamma^k_{ij}(x)+\Gamma^k_{ji}(x))v^iv^j.
+  \]
+\end{remark}
+
+\begin{proposition}\phantom{a}
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item Given any connection $\nabla$, there exists a unique connection
+    $\overline{\nabla}$ with the same geodesics as $\nabla$ and has
+    $T^{\overline{\nabla}}=0$.
+    \item Two connections $\nabla_1$ and $\nabla_2$ with the same geodesics and
+    torsion coincide.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  Given a connection $\nabla$, we can define a new connection $\nabla^*$ by
+  \[
+    \nabla^*_XY=\nabla_YX+[X,Y].
+  \]
+  It is straightforward to see this is a connection. Then the desired
+  construction is given by
+  \[
+    \overline{\nabla}_XY=\frac{1}{2}(\nabla_XY+\nabla_X^*Y).\qedhere
+  \]
+\end{proof}
+
+Let $v\in T_xM$ and define $\gamma_v:[0,b)\to M$ to be the geodesic whose initial velocity is $v$, i.e., $\gamma(0)=x$ and $\gamma_v'(0)=v$. Let $\lambda>0$, and define
+\[
+  \gamma(t):=\gamma_{\lambda v}(t).
+\]
+Then one can check
+\[
+  (D_\gamma\gamma')(t)
+  =\lambda^2(D_{\gamma_v}\gamma_v')(\lambda t)
+\]
+Then $\gamma:[0,b/\lambda)\to M$ is a geodesic with $\gamma'(0)=\lambda v$, so
+$\gamma=\gamma_{\lambda v}$. Thus for $v$ sufficiently small, $\gamma_v$ is
+defined for $t\in[0,1]$.
+
+Then we may define $\mathrm{Exp}^\nabla:V\to M$ by $v\mapsto\gamma_v(1)$, where
+$V$ is an open neighborhood satisfying $0_M\subseteq V\subseteq TM$. We will
+write $\Exp_x^M$ for the restriction of $\Exp$ to $V\cap T_xM\to M$
+
+\begin{remark}
+  $\Exp^\nabla(t\cdot)$ is \textbf{not} the flow of a vector field but
+  \[\begin{tikzcd}
+    {TM\supseteq V} & TM \\
+    & M
+    \arrow["{\varphi_{X^\nabla}^t(\cdot)}", from=1-1, to=1-2]
+    \arrow["{\Exp^\nabla(t\cdot)}"', from=1-1, to=2-2]
+    \arrow["\pi", from=1-2, to=2-2]
+  \end{tikzcd}\]
+\end{remark}
+
+\begin{theorem}
+  Let $x\in M$; there exists an open $0_x\in V\subseteq T_xM$ and an open $x\in
+  U\subseteq M$ such that $\Exp_x^\nabla:V\to U$ is an diffeomorphism.
+\end{theorem}
+\begin{proof}
+  We only need to to check that
+  \[
+    d_{0_x}\Exp_x^\nabla:T_{0_x}(T_xM)\to T_xM
+  \]
+  is an isomorphism. In fact, a straightforward computation yields that it is
+  the identity!
+\end{proof}
+
+\begin{definition}
+  Given $x\in M$ and a choice of basis for $T_xM$, the \emph{normal
+  coordinates} near $x$ are given by
+  \[
+    U 
+    \xrightarrow{(\Exp_x^{\nabla})^{-1}} V
+    \subseteq T_xM
+    \xrightarrow{\sim}\mathbb{R}^n,
+  \]
+  where the final isomorphism is given by the chosen basis.
+\end{definition}
+
+\begin{remark}
+  In normal coordinates,
+  \begin{itemize}
+    \item Geodesics through $x$ correspond to straight lines.
+    \item Geodescis through $y\neq x$ are not, in general, straight lines.
+  \end{itemize}
+\end{remark}
+
+\section{Geodesics in Riemannian Geometry}
+
+Recall that geodesics for a Riemannian manifold $(M,g)$ are precisely the
+geodesics for the Levi-Civita connection.
+
+\begin{lemma}
+  Geodesics on $M$ have constant velocity.
+\end{lemma}
+\begin{proof}
+  Given a geodesic $\gamma:[a,b]\to M$, we have
+  \begin{align*}
+    \frac{d}{dt}\|\gamma'(t)\|^2
+    &=\frac{d}{dt}g(\gamma'(t),\gamma'(t)) \\
+    &=g(D_\gamma\gamma'(t),\gamma'(t))+g(\gamma'(t),D_\gamma\gamma'(t)) \\
+    &=0.
+  \end{align*}
+\end{proof}
+
+\begin{definition}
+  If $\nabla$ is the Levi-Civita connection on $M$, then the normal coordinates
+  associated to $\nabla$ and an orthonormal basis of $T_xM$ are called the
+  \emph{metric normal coordinates}.
+\end{definition}
+
+In metric normal coordinates at $x\in M$, we have
+\[
+  g=g_{ij}\,dx^i\,dx^j
+\]
+where $g_{ij}(x)=\delta_{ij}$. Moreover, the geodesics through $x=0$ are
+$t\mapsto vt$, so the Christoffel symbols satisfy $\Gamma^{k}_{ij}(0)=0$, which
+implies $\frac{\partial g_{ij}}{\partial x_k}(0)=0$. This yields that
+\[
+  g=\sum_{i=1}^{n}(dx^i)^2+O(2)
+\]
+
+\end{document}

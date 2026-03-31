@@ -1,0 +1,562 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 1}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{lemma}\label{integer_division}
+  Let $\alpha$ be an algebraic integer with minimal polynomial
+  $f\in\mathbb{Z}[x]$, and suppose $g\in\mathbb{Z}[x]$ satisfies
+  $g(\alpha)=0$. Then $f$ divide $g$ in $\mathbb{Z}[x]$, i.e., there exists
+  some polynomial $h\in\mathbb{Z}[x]$ such that $g=fh$.
+\end{lemma}
+\begin{proof}
+  Since $f$ is the minimal polynomial of $\alpha$ over $\mathbb{Q}$ and $g(\alpha)=0$, there exists $q\in\mathbb{Q}[x]$ such that $g=fq$. We wish to show that $q\in\mathbb{Z}[x]$. To that end, pick $d\in\mathbb{Z}\setminus\{0\}$ such that $p:=dq\in\mathbb{Z}[x]$. Then the following equation holds in $\mathbb{Z}[x]$:
+  \[
+    dg=fp.
+  \]
+  Note that since $f$ is monic and irreducible in $\mathbb{Q}[x]$, it is
+  irreducible in $\mathbb{Z}[x]$ by Gauss' Lemma. Moreover, since
+  $\mathbb{Z}[x]$ is a UFD, we have that $f$ is also prime. Therefore, since
+  $f$ divides $dg$ in $\mathbb{Z}[x]$, $f$ must divide at least one of $d$ and
+  $g$ in $\mathbb{Z}[x]$. But note that $d$ is constant, while $f$ is
+  nonconstant, so $f$ must divide $g$ in $\mathbb{Z}[x]$, as desired.
+\end{proof}
+
+\begin{lemma}\label{separable_factorization}
+  Let $L/K$ be an inseperable extension of characteristic $p>0$, then there
+  exists a factorization $L/L_\mathrm{sep}/K$ where $L_\mathrm{sep}/K$ is
+  seperable, and $L/L_\mathrm{sep}$ is purely inseperable: Every element of
+  $\alpha\in L\setminus L_{\mathrm{sep}}$ satisfies $\alpha^q\in
+  L_{\mathrm{sep}}$ for some $p$-power $q$, and the minimal polynomial of
+  $\alpha$ over $L_{\mathrm{sep}}$ is of the form $q(x^p)$ for some monic,
+  irreducible polynomial $q$.
+\end{lemma}
+\begin{proof}
+  Let $L_{\mathrm{sep}}$ be the collection of elements of $L$ which are
+  separable over $K$, it is standard that $L_{\mathrm{sep}}$ is a field.
+
+  Now let $\alpha\in L$ be inseperable, and write $f$ for the minimal
+  polynomial of $\alpha$ over $K$, so that $f$ and $f'$ are not relatively
+  prime in $K[x]$. Then we wish to show that there exists some $p^\text{th}$
+  power $q$ such that $\alpha^q\in L_{\mathrm{sep}}$, i.e., $\alpha^q$ is
+  separable over $K$, and some monic irreducible polynomial $q$ with
+  $f(x)=q(x^q)$.
+
+  Since $f$ is irreducible, its only divisors are elements of $K^\times$ and
+  $f$ itself. Note that $\deg f'<\deg f$, so $f$ does not divide $f'$. Hence
+  the only common divisors of $f$ and $f'$ are units, so $f'$ must be zero in
+  order for it to be true that $f$ and $f'$ are not relatively prime.
+
+  Hence, writing $f=a_0+a_1x+\cdots+a_{n-1}x^{n-1}+x^n$, note that
+  \[
+    0
+    =f'
+    =a_1+2a_2x+\cdots+(n-1)a_{n-1}x^{n-2}+nx^{n-1},
+  \]
+  so that we must have $ia_i=0$ in $K$ for all $1\leq i\leq n$. Then since $K$
+  is a domain, by linear independence and primality of $p$, it follows that
+  $a_i=0$ whenever $p$ does not divide $i$, so we can write $f(x)=g(x^p)$ for
+  some nonconstant polynomial $g$. Note that clearly $g$ is irreducible, as any
+  factorization of $g$ would yield a factorization of $f$. Repeating this
+  process enough times yields the desired result.
+\end{proof}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Exercise 2-3. Show that if $L/K$ is not separable, then $\disc(L/K)=0$.
+  \begin{proof}
+    Suppose $L/K$ is a finite, inseperable extension, so that in particular
+    $p:=\chr K>0$. Factor $L/K$ as $L/L_\mathrm{sep}/K$ as in
+    \autoref{separable_factorization}, and let $\alpha\in L\setminus
+    L_\mathrm{sep}$. Then there exists some $p$-power $q$ such that
+    $\alpha^q\in L_\mathrm{sep}$; by taking $q$ to be minimal and re-defining
+    $\alpha:=\alpha^{q-1}$ if necessary, we may assume that $q=1$. Then we may
+    further break the extension up into
+    $L/L_\mathrm{sep}(\alpha)/L_\mathrm{sep}/K$. We claim that
+    $\Tr_{L_\mathrm{sep}/L(\alpha)}$ is nondegenerate; this will clearly
+    suffice to show that
+    \[
+      \Tr_{L/K}=\Tr_{L_\mathrm{sep}/K}\circ\Tr_{L_\mathrm{sep}(\alpha)/L_\mathrm{sep}}\circ \Tr_{L/L_\mathrm{sep}(\alpha)}
+    \]
+    is nondegenerate, and that therefore $\disc(L/K)=0$.
+
+    Thus, we have reduced to the case that $L=K(\alpha)$ where $\alpha\notin K$
+    and $\alpha^p\in K$, and $x^{p}-\alpha^{np}=(x-\alpha^n)^p$ is the minimal
+    polynomial of $\alpha^n$ over $K$ for $1\leq n<p$. One can easily check
+    that $\Tr_{L/K}(1)=p=0$, and by Proposition 2.19 we have
+    $\Tr_{L/K}(\alpha^n)=p\cdot\alpha^n=0$ for all $1\leq n<p$, so it follows
+    that $\Tr_{L/K}$ is in fact identically zero, as desired.
+  \end{proof}
+  \item Exercise 2-4. Let $\mathfrak{a}=(2,1+\sqrt{-3})$ in
+  $\mathbb{Z}[\sqrt{-3}]$. Show that $\mathfrak{a}\neq(2)$, but
+  $\mathfrak{a}^2=(2)\mathfrak{a}$. Conclude that ideals in
+  $\mathbb{Z}[\sqrt{-3}]$ do not factor uniquely into prime ideals. (Hence
+  $\mathbb{Z}[\sqrt{-3}]$ is the wrong choice for the ring of integers in
+  $\mathbb{Q}[\sqrt{-3}]$.)
+  \begin{proof}
+    It is straightforward to see that $\{1,\sqrt{-3}\}$ are
+    $\mathbb{Z}$-linearly independent and span $\mathbb{Z}[\sqrt{-3}]$. Note
+    that $1+\sqrt{-3}\not\in(2)$, indeed, if this were the case, then there
+    would exist some $a+b \sqrt{-3}\in\mathbb{Z}[\sqrt{-3}]$ such that
+    $1+\sqrt{-3}=2(a+b \sqrt{-3})$, which by linear independence would imply
+    $a$ and $b$ are integers satisfying $2a=1$ and $2b=1$, a clear
+    impossibility. Thus $(2)\subsetneq\mathfrak{a}$, as desired.
+
+    Now, to see $(2)\mathfrak{a}=\mathfrak{a}^2$, first observe that since
+    $(2)\subseteq\mathfrak{a}$, clearly
+    $(2)\mathfrak{a}\subseteq\mathfrak{a}^2$. To see the opposite inclusion,
+    first note that clearly $2\cdot 2$ and $2\cdot(1+\sqrt{-3})$ belong to
+    $(2)\mathfrak{a}$. Moreover, we can write
+    \[
+      (1+\sqrt{-3})^2
+      =-2+2\sqrt{-3}
+      =2(1+\sqrt{-3})-2\cdot 2.
+    \]
+    Both $2(1+\sqrt{-3})$ and $2\cdot 2$ belong to $(2)\mathfrak{a}$, so it
+    follows that $(1+\sqrt{-3})^2\in(2)\mathfrak{a}$. Since $2\cdot 2$,
+    $2\cdot(1+\sqrt{-3})$, and $(1+\sqrt{-3})^2$ generate $\mathfrak{a}^2$ and
+    belong to $(2)\mathfrak{a}$, it is clear that
+    $\mathfrak{a}^2\subseteq(2)\mathfrak{a}$.
+
+    Now, suppose for the sake of a contradiction that ideals in
+    $\mathbb{Z}[\sqrt{-3}]$ factored uniquely into prime ideals. Pick such factorizations
+    \[
+      (2)=\mathfrak{p}_1^{r_1}\cdots\mathfrak{p}_n^{r_n}
+      \qquad\text{and}\qquad
+      \mathfrak{a}=\mathfrak{q}_1^{s_1}\cdots\mathfrak{q}_m^{s_m}.
+    \]
+    Then it follows that
+    \[
+      \mathfrak{q}_1^{2s_1}\cdots\mathfrak{q}_m^{2s_m}
+      =\mathfrak{a}^2
+      =(2)\mathfrak{a}
+      =\mathfrak{p}_1^{r_1}\cdots\mathfrak{p}_n^{r_n}\mathfrak{q}_1^{s_1}\cdots \mathfrak{q}_{m}^{s_m},
+    \]
+    so by uniqueness we must have that 
+    \[
+      \{\mathfrak{p}_1^{r_1},\ldots,\mathfrak{p}_n^{r_n}\}
+      =\{\mathfrak{q}_1^{s_1},\ldots,\mathfrak{q}_m^{s_m}\}
+    \]
+    which would further imply that
+    \[
+      (2)
+      =\mathfrak{p}_1^{r_1}\cdots\mathfrak{p}_n^{r_n}
+      \mathfrak{q}_1^{s_1}\cdots\mathfrak{q}_m^{s_m}
+      =\mathfrak{a},
+    \]
+    yielding the desired contradiction.
+  \end{proof}
+  \item Exercise 2-6. Let $K=\mathbb{Q}[\sqrt{7},\sqrt{10}]$, and let $\alpha$
+  be an algebraic integer in $K$. The following argument with show that
+  $\mathcal{O}_K\neq\mathbb{Z}[\alpha]$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+    \item Consider the four algebraic integers:
+    \begin{align*}
+      \alpha_1&=(1+\sqrt{7})(1+\sqrt{10}); \\
+      \alpha_2&=(1+\sqrt{7})(1-\sqrt{10}); \\
+      \alpha_3&=(1-\sqrt{7})(1+\sqrt{10}); \\
+      \alpha_4&=(1-\sqrt{7})(1-\sqrt{10}).
+    \end{align*}
+    Show that all the products $\alpha_i\alpha_j$, $i\neq j$, are divisible by
+    $3$ in $\mathcal{O}_K$, but that $3$ does not divide any power of
+    $\alpha_i$.
+    \begin{proof}
+      Let $1\leq i\neq j\leq 4$; note one of $-6=(1+\sqrt{7})(1-\sqrt{7})$ or
+      $-9=(1+\sqrt{10})(1-\sqrt{10})$ is a factor of $\alpha_i\alpha_j$ since
+      $i\neq j$, so it follows that $3$ divides $\alpha_i\alpha_j$, as desired.
+
+      Now, note that $\mathbb{Q}(\sqrt{7},\sqrt{10})/\mathbb{Q}$ is a degree
+      $4$ extension, as one can directly check that $x^2-10$ has no roots in
+      $\mathbb{Q}(\sqrt{7})$. Moreover, we have four $\mathbb{Q}$-automorphisms
+      $K\to K$ defined by
+      \begin{align*}
+        \sigma_1(\sqrt{7})&=\sqrt{7} && \sigma_1(\sqrt{10})=\sqrt{10} \\
+        \sigma_2(\sqrt{7})&=\sqrt{7} && \sigma_2(\sqrt{10})=-\sqrt{10} \\
+        \sigma_3(\sqrt{7})&=-\sqrt{7} && \sigma_3(\sqrt{10})=\sqrt{10} \\
+        \sigma_4(\sqrt{7})&=-\sqrt{7} && \sigma_4(\sqrt{10})=-\sqrt{10}.
+      \end{align*}
+      (each of these is its own inverse). These are the only
+      $\mathbb{Q}$-automorphisms of $K$, as we must have
+      \[
+        |\Aut_\mathbb{Q}(K,K)|\leq[K:\mathbb{Q}]
+        =4.
+      \]
+      Now, fix some $1\leq j\leq 4$ and $n\geq 1$. It is straightforward to see
+      that
+      \[
+        \{\sigma_1(\alpha_j^n),\sigma_2(\alpha_j^n),\sigma_3(\alpha_j^n),\sigma_4(\alpha_j^n)\}
+        =\{\alpha_1^n,\alpha_2^n,\alpha_3^n,\alpha_4^n\},
+      \]
+      so that by Corollary 2.20 we have
+      \[
+        \Tr_{K/\mathbb{Q}}(\alpha_j^n)
+        =\alpha_1^n+\alpha_2^n+\alpha_3^n+\alpha_4^n.
+      \]
+      Moreover, this is an integer by Corollary 2.21. Then passing to
+      $\mathbb{Z}/(3)$, we have that $\sqrt{7}\equiv\sqrt{1}\equiv 1\bmod 3$,
+      and $\sqrt{10}\equiv\sqrt{1}\equiv 1\bmod 3$, so that $\alpha_1\equiv
+      2\cdot 2\equiv 1\bmod 3$, and $\alpha_2,\alpha_3,\alpha_4\equiv 0\bmod
+      3$. Thus we further have that
+      \[
+        \Tr_{K/\mathbb{Q}}(\alpha^n_j)\equiv 1\bmod 3.
+      \]
+      Thus $\Tr_{K/\mathbb{Q}}(\alpha^n_j)$ is an integer not divisible by
+      $3$. It follows that $\alpha^n_j/3$ is not an algebraic integer (not an
+      element of $\mathcal{O}_K$), as if it were then (again by Corollary
+      2.21), we would need to have that
+      \[
+        \Tr_{K/\mathbb{Q}}(\alpha^n_j/3)
+        =\Tr_{K/\mathbb{Q}}(\alpha^n_j)/3\in\mathbb{Z},
+      \]
+      which we have shown it is not.
+    \end{proof}
+    \item Assume now that $\mathcal{O}_K=\mathbb{Z}[\alpha]$ --- we shall
+    derive a contradiction. Let $f(X)$ be the minimal polynomial of $\alpha$
+    over $\mathbb{Q}$. For $g(X)\in\mathbb{Z}[X]$, let $\overline{g}(X)$ denote
+    the image of $g$ in $\mathbb{F}_3[X]$, $\mathbb{F}_3=\mathbb{Z}/(3)$. Show
+    that $g(\alpha)$ is divisible by $3$ in $\mathbb{Z}[\alpha]$ if and only if
+    $\overline{g}$ is divisible by $f$ in $\mathbb{F}_3[X]$.
+    \begin{proof}
+      First, suppose $\overline{g}$ is divisible by $\overline{f}$ in
+      $\mathbb{F}_3[x]$. Then there exists $h\in\mathbb{F}_3[x]$ such that
+      $\overline{g}=\overline{f}\cdot h$ in $\mathbb{F}_3[x]$. Moreover,
+      $\mathbb{F}_3[x]\subseteq (\mathbb{Z}[\alpha]/(3))[x]$, so we may view
+      $\overline{h}=\overline{f}\cdot h$ as an equation in
+      $(\mathbb{Z}[\alpha]/(3))[x]$. Then evaluating at
+      $\overline{\alpha}\in\mathbb{Z}[\alpha]/(3)$, we have
+      \[
+        \overline{g(\alpha)}
+        =\overline{g}(\overline{\alpha})
+        =\overline{f}(\overline{\alpha})h(\overline{\alpha})
+        =\overline{f(\alpha)}h(\overline{\alpha})
+        =0\in\mathbb{Z}[\alpha]/(3),
+      \]
+      so that $g(\alpha)\in (3)\leq\mathbb{Z}[\alpha]$, as desired.
+
+      On the other hand, suppose that $g(\alpha)$ is divisible by $(3)$ in
+      $\mathbb{Z}[\alpha]$, then we wish to show that $\overline{g}$ is
+      divisible by $\overline{f}$ in $\mathbb{F}_3[x]$. Since $g(\alpha)$ is
+      divisible by $3$ in $\mathbb{Z}[\alpha]$, there exists
+      $h\in\mathbb{Z}[x]$ such that
+      \[
+        g(\alpha)=3h(\alpha).
+      \]
+      Then it follows that $\alpha$ is a root of the integer polynomial $g-3h$,
+      and $f$ is the minimal polynomial of $\alpha$ over $\mathbb{Q}$, so by
+      \autoref{integer_division} there exists some $q\in\mathbb{Z}[x]$ such
+      that $g-3h=fq.$ Then reducing this equation mod~$3$ yields
+      $\overline{g}=\overline{f}\overline{q},$ the desired result.
+    \end{proof}
+    \item For each $i$, $1\leq i\leq 4$, let $f_i$ be a polynomial in
+    $\mathbb{Z}[X]$ such that $\alpha_i=f_i(\alpha)$. Show that
+    $\overline{f}|\overline{f}_i\overline{f}_j$ ($i\neq j$) in
+    $\mathbb{F}_3[X]$, but that $\overline{f}$ does not divide
+    $\overline{f}^n_i$ for any $n$. Conclude that for each $i$, $\overline{f}$
+    has an irreducible factor which does not divide $\overline{f}_i$, but does
+    divide all $\overline{f}_i\overline{f}_j$, $j\neq i$.
+    \begin{proof}
+      Given $i\neq j$, note that $f_i(\alpha)f_j(\alpha)=\alpha_i\alpha_j$ is
+      divisible by $3$ (by part (a)), so by the forwards direction of part (b),
+      $\overline{f}$ divides $\overline{f_i}\overline{f_j}=\overline{f_if_j}$
+      in $\mathbb{F}_3[x]$.
+
+      On the other hand, note that if $\overline{f}$ were to divide
+      $\overline{f_i}^n$ in $\mathbb{F}_3[x]$ for some $1\leq i\leq 4$ and
+      $n\geq 1$, then we would have by the backwards direction of part (b) that
+      $\alpha_i^n=\overline{f_i}^n(\alpha)$ is divisible by $3$ in
+      $\mathbb{Z}[\alpha]$, a contradiction of part (a).
+
+      Now, let $1\leq i\leq 4$; note by why we have shown each irreducible
+      factor of $\overline{f}$ in $\mathbb{F}_3[x]$ divides
+      $\overline{f_i}\overline{f_j}$, but not every irreducible factor divides
+      $\overline{f_i}$, as otherwise $\overline{f}$ would divide
+      $\overline{f_i}$, which we have shown is not the case. Thus
+      $\overline{f}$ has an irreducible factor which does not divide
+      $\overline{f_i}$, but does divide $\overline{f_i}\overline{f_j}$.
+    \end{proof}
+    \item This shows that $\overline{f}$ has at least four distinct irreducible
+    factors over $\mathbb{F}_3$. On the other hand, $f$ has degree at most
+    $4$. Why is this a contradiction?
+    \begin{proof}
+      Note that if $\overline{f}$ is monic, of degree $4$, and with four
+      distinct irreducible factors, then they must each be of the form $x-a$
+      for some scalar $a$. But $\mathbb{F}_3$ only has three elements, so this
+      is impossible.
+    \end{proof}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

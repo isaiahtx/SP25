@@ -1,0 +1,619 @@
+\documentclass[openany, amssymb]{amsart}
+\usepackage{mathrsfs,comment}
+\usepackage[margin=1.3333333333in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage[all,arc,2cell]{xy}
+\usepackage{enumerate}
+
+%%%% ADDED
+
+\usepackage{thmtools}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{todonotes}
+\usepackage{tikz-3dplot}
+\usepackage{quiver}
+\usepackage{eucal}[mathcal]
+\usepackage{enumitem}
+\usepackage{subfiles}
+%\usepackage{parskip}
+
+%%%
+
+%%% hyperref stuff is taken from AGT style file
+\usepackage{hyperref}  
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+  
+%\let\fullref\autoref
+%%
+%%  \autoref is very crude.  It uses counters to distinguish environments
+%%  so that if say {lemma} uses the {theorem} counter, then autrorefs
+%%  which should come out Lemma X.Y in fact come out Theorem X.Y.  To
+%%  correct this give each its own counter eg:
+%%                 \newtheorem{theorem}{Theorem}[section]
+%%                 \newtheorem{lemma}{Lemma}[section]
+%%  and then equate the counters by commands like:
+%%                 \makeatletter
+%%                   \let\c@lemma\c@theorem
+%%                  \makeatother
+%%
+%%  To work correctly the environment name must have a corrresponding 
+%%  \XXXautorefname defined.  The following command does the job:
+%%
+%\def\makeautorefname#1#2{\expandafter\def\csname#1autorefname\endcsname{#2}}
+%%
+%%  Some standard autorefnames.  If the environment name for an autoref 
+%%  you need is not listed below, add a similar line to your TeX file:
+%%  
+%%\makeautorefname{equation}{Equation}%
+%\def\equationautorefname~#1\null{(#1)\null}
+%\makeautorefname{footnote}{footnote}%
+%\makeautorefname{item}{item}%
+%\makeautorefname{figure}{Figure}%
+%\makeautorefname{table}{Table}%
+%\makeautorefname{part}{Part}%
+%\makeautorefname{appendix}{Appendix}%
+%\makeautorefname{chapter}{Chapter}%
+%\makeautorefname{section}{Section}%
+%\makeautorefname{subsection}{Section}%
+%\makeautorefname{subsubsection}{Section}%
+%\makeautorefname{theorem}{Theorem}%
+%\makeautorefname{thm}{Theorem}%
+%\makeautorefname{cor}{Corollary}%
+%\makeautorefname{lem}{Lemma}%
+%\makeautorefname{prop}{Proposition}%
+%\makeautorefname{pro}{Property}
+%\makeautorefname{conj}{Conjecture}%
+%\makeautorefname{defn}{Definition}%
+%\makeautorefname{notn}{Notation}
+%\makeautorefname{notns}{Notations}
+%\makeautorefname{rem}{Remark}%
+%\makeautorefname{quest}{Question}%
+%\makeautorefname{exmp}{Example}%
+%\makeautorefname{ax}{Axiom}%
+%\makeautorefname{claim}{Claim}%
+%\makeautorefname{ass}{Assumption}%
+%\makeautorefname{asss}{Assumptions}%
+%\makeautorefname{con}{Construction}%
+%\makeautorefname{prob}{Problem}%
+%\makeautorefname{warn}{Warning}%
+%\makeautorefname{obs}{Observation}%
+%\makeautorefname{conv}{Convention}%
+%
+%
+%%
+%%                  *** End of hyperref stuff ***
+%
+%%theoremstyle{plain} --- default
+%\newtheorem{thm}{Theorem}[section]
+%\newtheorem{cor}{Corollary}[section]
+%\newtheorem{prop}{Proposition}[section]
+%\newtheorem{lem}{Lemma}[section]
+%\newtheorem{prob}{Problem}[section]
+%\newtheorem{conj}{Conjecture}[section]
+%%\newtheorem{ass}{Assumption}[section]
+%%\newtheorem{asses}{Assumptions}[section]
+%
+%\theoremstyle{definition}
+%\newtheorem{defn}{Definition}[section]
+%\newtheorem{ass}{Assumption}[section]
+%\newtheorem{asss}{Assumptions}[section]
+%\newtheorem{ax}{Axiom}[section]
+%\newtheorem{con}{Construction}[section]
+%\newtheorem{exmp}{Example}[section]
+%\newtheorem{notn}{Notation}[section]
+%\newtheorem{notns}{Notations}[section]
+%\newtheorem{pro}{Property}[section]
+%\newtheorem{quest}{Question}[section]
+%\newtheorem{rem}{Remark}[section]
+%\newtheorem{warn}{Warning}[section]
+%\newtheorem{sch}{Scholium}[section]
+%\newtheorem{obs}{Observation}[section]
+%\newtheorem{conv}{Convention}[section]
+%
+%%%%% hack to get fullref working correctly
+%\makeatletter
+%\let\c@obs=\c@thm
+%\let\c@cor=\c@thm
+%\let\c@prop=\c@thm
+%\let\c@lem=\c@thm
+%\let\c@prob=\c@thm
+%\let\c@con=\c@thm
+%\let\c@conj=\c@thm
+%\let\c@defn=\c@thm
+%\let\c@notn=\c@thm
+%\let\c@notns=\c@thm
+%\let\c@exmp=\c@thm
+%\let\c@ax=\c@thm
+%\let\c@pro=\c@thm
+%\let\c@ass=\c@thm
+%\let\c@warn=\c@thm
+%\let\c@rem=\c@thm
+%\let\c@sch=\c@thm
+%\let\c@equation\c@thm
+%\numberwithin{equation}{section}
+%\makeatother
+
+%% theorems in usual style --- italicised text, bold header
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thm*}{Theorem}
+\newcommand{\mf}{\mathfrak}
+
+%% theorems in `definition' style --- regular text, bold header
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{discussion}[theorem]{Discussion}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+\usepackage[nameinlink]{cleveref}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Sing}{Sing}
+%\DeclareMathOperator{\Pr}{Pr}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Zero}{Zero}
+\DeclareMathOperator*{\ord}{ord}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator{\length}{length}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{{\mathcal{T}\mathrm{op}}}
+\newcommand{\Cat}{\mathcal{C}\mathrm{at}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\DeclareMathOperator{\Log}{Log}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mathcal{S}\mathrm{et}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\scA}{\mathscr A}
+\newcommand{\scB}{\mathscr B}
+\newcommand{\scC}{\mathscr C}
+\newcommand{\scD}{\mathscr D}
+\newcommand{\scE}{\mathscr E}
+\newcommand{\scF}{\mathscr F}
+\newcommand{\scG}{\mathscr G}
+\newcommand{\scH}{\mathscr H}
+\newcommand{\scI}{\mathscr I}
+\newcommand{\scJ}{\mathscr J}
+\newcommand{\scK}{\mathscr K}
+\newcommand{\scL}{\mathscr L}
+\newcommand{\scM}{\mathscr M}
+\newcommand{\scN}{\mathscr N}
+\newcommand{\scO}{\mathscr O}
+\newcommand{\scP}{\mathscr P}
+\newcommand{\scQ}{\mathscr Q}
+\newcommand{\scR}{\mathscr R}
+\newcommand{\scS}{\mathscr S}
+\newcommand{\scT}{\mathscr T}
+\newcommand{\scU}{\mathscr U}
+\newcommand{\scV}{\mathscr V}
+\newcommand{\scW}{\mathscr W}
+\newcommand{\scX}{\mathscr X}
+\newcommand{\scY}{\mathscr Y}
+\newcommand{\scZ}{\mathscr Z}
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\dz}{\,\mathrm dz}
+\newcommand{\dw}{\,\mathrm dw}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Har}{Har}
+\DeclareMathOperator{\Subhar}{Subhar}
+\DeclareMathOperator{\Suphar}{Suphar}
+\DeclareMathOperator{\Hol}{Hol}
+
+%\bibliographystyle{plain}
+
+%--------Meta Data: Fill in your info------
+\title{MATH 527 Lecture 3}
+\date{Monday January 27, 2024}
+
+\author{Isaiah Dailey}
+
+\begin{document}
+
+\maketitle
+
+Recall: Last time we defined the category $\Delta$, whose objects are the
+totally-ordered sets
+\[
+  [n]=\{0<1<\ldots<n\}
+\]
+for $n\in\mathbb{Z}_{\geq 0}$, and whose morphisms are order-preserving
+functions between them.
+
+A \emph{simplicial set} is a functor $X:\Delta^\op\to\mathcal{S}\mathrm{et}$,
+and the category
+$\mathcal{S}\mathrm{et}_\Delta:=\Fun(\Delta^\op,\mathcal{S}\mathrm{et})$ is the
+category of simplicial sets. Given a simplicial set $X$, we write $X_n$ for the
+set $X([n])$, and given a morphism $\alpha:[n]\to[m]$ in $\Delta$, we write
+$\alpha^*$ for the induced map $X(\alpha):X_m\to X_n$.
+
+Note that while morphisms in $\Set_\Delta$ are natural transformations, we will
+denote morphisms between simplicial sets with single arrows $f:X\to Y$, rather
+than $f:X\Rightarrow Y$.
+
+\begin{example}\phantom{a}
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+    \item There is a functor $\Delta_{\mathcal{T}\mathrm{op}}:\Delta\to\Top$
+    which sends the object $[n]$ to the standard $n$-simplex:
+    \[
+      \Delta^n_\mathrm{top}
+      :=\{(x_0,\ldots,x_n)\in\mathbb{R}^{n+1}:x_k\geq 0,\ x_0+\cdots+x_n=1\}.
+    \]
+    Then given a space $T\in\Top$, we can form its \emph{singular complex}, which is the simplicial set $\Sing(T)$, defined by $\Sing(T)_n=\Hom_{\Top}(\Delta^n_\mathrm{top},T)$. 
+    \item Write $\Cat$ for the $1$-category whose objects are (small)
+    categories and whose morphisms are functors; there is a functor
+    $\Delta\to\Cat$ sending $[n]$ to its poset category. (In fact, one might
+    think of this functor as an inclusion of a subcategory.) Then given a
+    category $\mathcal{C}$, we may form its \emph{simplicial nerve}, which is
+    the simplicial set $N(\mathcal{C})$ defined by
+    $N(\mathcal{C})_n=\Hom_\Cat([n],\mathcal{C})$.
+
+    Explicitly, $N(\mathcal{C})_0$ is the set of objects in $\mathcal{C}$,
+    $N(\mathcal{C})_1$ is the set of morphisms in $\mathcal{C}$, and for $k>1$,
+    $N(\mathcal{C})_k$ is the set of collections of $k$ composable morphisms in
+    $\mathcal{C}$.
+  \end{enumerate}
+\end{example}
+
+Given a morphism $\alpha:[m]\to[n]$ in $\Delta$, note we can factor $\alpha$ as
+a composition $\alpha=\alpha^+\circ\alpha^-$, where $\alpha^-:[m]\to[k]$ is
+surjective, and $\alpha^+:[k]\to[n]$ is injective.
+
+\begin{notation}\phantom{a}
+  \begin{itemize}
+    \item Given $0\leq\alpha_0\leq\cdots\leq\alpha_m\leq m$, we will write
+    $\alpha=\langle\alpha_0,\alpha_1,\ldots,\alpha_m\rangle$ for the unique
+    morphism $[m]\to[n]$ in $\Delta$ whose image is
+    $\{\alpha_0,\ldots,\alpha_m\}\subseteq[n]$.
+    \item We write $\delta^n_i:[n-1]\to[n]$ for the map $\langle
+    0,1,\ldots,\widehat{i},\ldots,n\rangle$.
+    \item We write $\sigma^n_i:[n+1]\to[n]$ for the map $\langle
+    0,1,\ldots,i,i,\ldots,n\rangle$.
+  \end{itemize}
+\end{notation}
+
+\begin{definition}[The standard $n$-simplex]
+  We write $\Delta^n$ for the representable functor
+  $\Hom_\Delta(-,[n])\in\Set_\Delta$. Explicitly,
+  \[
+    (\Delta^n)_k=\{[k]\xrightarrow{\alpha}[n]\ \ \in\Delta\},
+  \]
+  and given a map $\beta:[\ell]\to[k]$ in $\Delta$, we have an induced map
+  \[
+    \beta^*:(\Delta^n)_k\to(\Delta^n)_\ell
+  \]
+  sending an arrow $\alpha:[k]\to[n]$ to the composition
+  $\alpha\beta:[\ell]\to[n]$.
+
+  This simplicial set is called the
+  \emph{standard $n$-simplex}.
+\end{definition}
+
+\begin{example}
+  The simplicial set $\Delta^0$ has exactly one $n$-simplex for all $n\geq 0$.
+\end{example}
+
+\begin{remark}
+  Note that by the Yoneda lemma, given a simplicial set $X\in\Set_\Delta$ we
+  have a natural bijection
+  \[
+    \Hom_{\Set_\Delta}(\Delta^n,X)\xrightarrow{\cong}X_n
+  \]
+  sending 
+  \[
+    (f:\Delta^n\to X)\mapsto f(\id_{[n]}).
+  \]
+  Note the inverse of this map sends an $n$-cell $\sigma\in X_n$ to the
+  simplicial map (morphism of simplicial sets) $\Delta^n\to X$ whose component
+  at $k$ is the map
+  \[
+    (\Delta^n)_k\to X_k
+  \]
+  sending
+  \[
+    \alpha\mapsto \sigma\alpha.
+  \]
+\end{remark}
+
+\begin{notation}
+  As a consequence of the above remark, given an $n$-cell $\sigma\in X_n$, we will identify it with the map it represents $\sigma:\Delta^n\to X$.
+\end{notation}
+
+\begin{definition}
+  Given a simplicial set $X$, we say $\sigma\in X_n$ is \emph{degenerate} if
+  there exists some $\tau\in X_k$ and an \textbf{injective} morphism
+  $\alpha:[n]\to[k]$ in $\Delta$ such that $\tau\alpha=\sigma$.
+
+  Equivalently, $\sigma\in X_n$ is degenerate if there exists some $\tau'\in
+  X_\ell$ and some \textbf{surjective and non-bijective} map
+  $\alpha':[n]\to[\ell]$ such that $\tau'\alpha'=\sigma$.
+
+  We write $X_n^\mathrm{deg}\subseteq X_n$ for the subset of degenerate
+  $n$-cells, and $X_n^\mathrm{nd}$ for the complement $X_n\setminus
+  X_n^\mathrm{deg}$.
+\end{definition}
+
+\begin{exercise}\phantom{a}
+  \begin{itemize}
+    \item Convince yourself that the simplicial set $\Delta^0$ has only one
+    nondgenerate simplex, namely, the unique $0$-simplex of $\Delta^0$.
+    \item Convince yourself that $\Delta^1$ has two nondgenerate $0$-simplices,
+    a single nondgenerate $1$-simplex, and all of its other simplices are
+    degenerate.
+    \item Convince yourself that $\Delta^2$ has precisely seven nondegenerate
+    simplices.
+    \item Convince yourself that $\Delta^n$ has no nondegenerate $n$-simplices
+    above dimension $n$.
+  \end{itemize}
+\end{exercise}
+
+\begin{proposition}
+  Given a simplicial set $X$ and an $n$-simplex $\sigma\in X_n$, there exists a
+  \textbf{unique} $k\geq 0$, $\tau\in X_k^{\mathrm{nd}}$, and surjective
+  morphism $\alpha:[n]\to[k]$ in $\Delta$ such that $\sigma=\tau\alpha$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+  To start, we make the following observation: Given a surjective morphism $\alpha:[n]\twoheadrightarrow[k]$ in $\Delta$,
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item $\alpha$ admits a section $\gamma$, i.e., a morphism
+    $\gamma:[k]\to[n]$ such that $\alpha\circ\gamma=\id_{[k]}$.
+    \item $\alpha$ is determined by the subset
+    \[
+      \left\{\text{sections of }\alpha\right\}
+      \subseteq
+      \Hom_{\Delta}([k],[n]).
+    \]
+  \end{enumerate}
+  Now, suppose we are given the data of the following diagram,
+  \[\begin{tikzcd}
+    {\Delta^n} & {\Delta^k} \\
+    {\Delta^{k'}} & X
+    \arrow["\alpha", two heads, from=1-1, to=1-2]
+    \arrow["{\alpha'}"', two heads, from=1-1, to=2-1]
+    \arrow["\sigma"{description}, from=1-1, to=2-2]
+    \arrow["\tau", from=1-2, to=2-2]
+    \arrow["{\tau'}"', from=2-1, to=2-2]
+  \end{tikzcd}\]
+  where $\alpha$ and $\alpha'$ arise from surjective morphisms
+  $[n]\twoheadrightarrow[k]$ and $[n]\twoheadrightarrow[k']$, respectively, and
+  $\tau$ and $\tau'$ represent nondegenerate simplices. Then we wish to show
+  that $k=k'$ and $\tau=\tau'$. To that end, fix chose a section $\gamma$ of
+  $\alpha$, so the following diagram commutes
+  \[\begin{tikzcd}
+    {\Delta^n} & {\Delta^k} \\
+    & {\Delta^k}
+    \arrow["\alpha", two heads, from=1-1, to=1-2]
+    \arrow[equals, from=1-2, to=2-2]
+    \arrow["\gamma", tail, from=2-2, to=1-1]
+  \end{tikzcd}\]
+  We may factor $\alpha'\circ\gamma:\Delta^k\to\Delta^{k'}$ as
+  $\beta^+\circ\beta^-$ where $\beta^-$ is surjective and $\beta^+$ is
+  injective. Then we have
+  \[
+    \tau
+    =\sigma\circ\gamma
+    =\tau'\circ\alpha'\circ\gamma
+    =(\tau'\circ\beta^+)\circ\beta^-
+  \]
+  Then because $\tau$ is nondegnerate, we must have that $\beta^-$ is the
+  identity, so that in particular $\alpha'\circ\gamma:[k]\to[k']$ is injective,
+  hence $k\leq k'$. Repeating the same argument in the opposite direction
+  yields that $k'\leq k$. 
+
+  Once one knows $k=k'$, it is straightforward to use the identities involving
+  the $\beta$'s' to get that $\tau=\tau'$.
+\end{proof}
+
+\begin{corollary}
+  \[
+    X_n
+    =\prod_{0\leq k\leq n}\prod_{\substack{[n]\twoheadrightarrow[k]\\ \in\Delta}}X^{\mathrm{nd}}_k.
+  \]
+\end{corollary}
+
+\begin{exercise}
+  Given simplicial sets $X$ and $Y$, define a \emph{product} simplicial set
+  $X\times Y$, whose $n$-simplices are given by $(X\times Y)_n=X_n\times
+  Y_n$. Prove that this construction is in fact a product in $\Set_\Delta$.
+\end{exercise}
+
+\begin{example}
+  The simplicial set $\Delta^1\times\Delta^1$ has four $0$-cells, nine
+  $1$-cells and sixteen $2$-cells.
+
+  Moreover, one can check that every $0$-cell is nondegenerate, there are five
+  nondegenerate $1$-cells, and two nondgenerate $2$-cells.
+\end{example}
+
+\begin{example}
+  Let $\partial\Delta^2\subseteq\Delta^2$ denote the sub-simplicial set where
+  \[
+    (\partial\Delta^2)_k=\{[k]\xrightarrow{\alpha}[2],\ \alpha([k])\neq 2]\}.
+  \]
+  This is the largest subcomplex of $\Delta^2$ which doesn't have a
+  nondegenerate $2$-cell.
+
+  The \emph{simplicial $2$-sphere} is the simplicial set $S^2$ which fits into
+  the following pushout diagram in $\Set_\Delta$.
+  \[\begin{tikzcd}
+    {\partial\Delta^2} & {\Delta^2} \\
+    {\ast:=\Delta^0} & {S^2}
+    \arrow[hook, from=1-1, to=1-2]
+    \arrow[from=1-1, to=2-1]
+    \arrow[from=1-2, to=2-2]
+    \arrow[from=2-1, to=2-2]
+    \arrow["\lrcorner"{anchor=center, pos=0.125, rotate=180}, draw=none, from=2-2, to=1-1]
+  \end{tikzcd}\]
+  One can check that $S^2$ has only two non-degenerate cells: one in dimension
+  $0$, and one in dimension $2$.
+\end{example}
+
+\end{document}

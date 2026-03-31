@@ -1,0 +1,844 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture} Then we have a functor mmF:calC\to\Grp
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{Im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 8}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{lemma}\label{completion_actual_universal_property}
+  Let $K$ be a field with an absolute value $|\cdot|$. Then there exists a
+  complete valued field $(\widehat{K},|\cdot|)$ and a homomorphism
+  $K\to\widehat{K}$ preserving the absolute value that is universal in the
+  following sense: Every continuous homomorphism $\sigma:K\to L$ from $K$ into
+  a complete valued field $(L,|\cdot|)$ extends uniquely to a continuous
+  homomorphism $\widehat{K}\to L$.
+\end{lemma}
+\begin{proof}
+  Note this result is a strengthening of Theorem 7.23 in Milne; we know the
+  statement holds provided $\sigma$ is an isometry. More generally, suppose
+  $\sigma:K\to L$ is continuous, then given $\alpha\in\widehat{K}$, define the
+  extension $\widehat{\sigma}:\widehat{K}\to L$ by the rule
+  \[
+    \widehat{\sigma}(\alpha):=\lim_{n\to\infty}\sigma(\alpha_n),
+  \]
+  where $(\alpha_n)$ is any sequence such that $\alpha_n\to\alpha$. This is
+  well-defined and extends $\sigma$ by continuity of $\sigma$ and the
+  definition of $\widehat{K}$ as equivalence classes of Cauchy sequences in
+  $K$. The map $\widehat{\sigma}$ is a field homomorphism by continuity of
+  addition and multiplication (this follows from the axioms for an absolute
+  value), and the fact that $\widehat{\sigma}$ extends $\sigma$. The above
+  formula uniquely determines $\widehat{\sigma}$ and must hold in order for
+  $\widehat{\sigma}$ to be continuous and extend $\sigma$, so uniqueness holds.
+\end{proof}
+
+\begin{lemma}\label{non_archimdean_primes_are_finite}
+  Let $K/\mathbb{Q}$ be a finite extension, and let $v$ be a non-archimedean
+  prime of $K$. Then there exists a unique prime ideal
+  $\mathfrak{p}\leq\mathcal{O}_K$ such that $v$ is the prime associated to
+  $\mathfrak{p}$. Moreover:
+  \begin{itemize}
+    \item Given an absolute value $|\cdot|$ in the equivalence class $v$, we
+    have
+    \[
+      \mathfrak{p}=\{\alpha\in\mathcal{O}_K:|\alpha|<1\}.
+    \]
+    \item If $L/K$ is an extension of number fields and $w$ is a
+    non-archimedean prime of $L$ with associated prime ideal $\mathfrak{P}$
+    lying over a prime $v$ of $K$ with associated prime ideal $\mathfrak{p}$,
+    then $\mathfrak{P}\cap\mathcal{O}_K=\mathfrak{p}$.
+  \end{itemize}
+\end{lemma}
+\begin{proof}
+  In the proof that follows, we fix some representative $|\cdot|$ belonging to
+  the equivalence class $v$ of absolute values on $K$. 
+
+  First, we claim that $|\alpha|\leq 1$ when $\alpha\in\mathcal{O}_K$. To that
+  end, let $\alpha\in\mathcal{O}_K$, and write
+  $f=x^n+\sum_{i=1}^{n}a_ix^{n-i}\in\mathbb{Z}[x]$ for the minimal polynomial
+  of $\alpha$ over $\mathbb{Q}$. Note that by the non-archimedean property and
+  the fact that $|1|=1$, we have $|n|\leq|1|$ for all $n\in\mathbb{Z}$. Then it
+  follows by the non-archimedean property that
+  \[
+    |\alpha|^n
+    =\left|\sum_{i=1}^{n}a_i\alpha^{n-i}\right|
+    \leq\max_{1\leq i\leq n}|a_i||\alpha^{n-i}|
+    \leq\max_{1\leq i\leq n}|\alpha|^{n-i}
+    =\max_{1\leq j\leq n-1}|\alpha|^{n-i}.
+  \]
+  If we had $|\alpha|>1$, then this inequality would become
+  $|\alpha|^n\leq|\alpha|^{n-1}$, an impossibility. Thus indeed $|\alpha|\leq
+  1$ as desired.
+
+  Now, let $\mathfrak{p}:=\{\alpha\in\mathcal{O}_K:|\alpha|<1\}$. The set
+  $\mathfrak{p}$ is closed under addition by the non-archimedean inequality,
+  and it is closed under multiplication by elements of $\mathcal{O}_K$ since
+  every element of $\mathcal{O}_K$ has absolute value $\leq 1$, as we've just
+  shown. We further know $\mathfrak{p}$ is prime since if
+  $\alpha,\beta\in\mathcal{O}_K$ do not belong to $\mathfrak{p}$, then
+  $|\alpha|=|\beta|=1$, so that $|\alpha\beta|=|\alpha||\beta|=1$, meaning
+  $\alpha\beta\notin\mathfrak{p}$ also.
+
+  Now we claim that the prime on $K$ associated to $\mathfrak{p}$ is precisely $v$. In order to do so, it suffices to show that the absolute value $|\cdot|$ chosen above is equivalent to the absolute value $|\alpha|_\mathfrak{p}:=(1/\mathbb{N}\mathfrak{p})^{\ord_\mathfrak{p}(\alpha)}$. To see this, by Proposition 7.8 it suffices to show that given $\alpha\in K^\times$, that $|\alpha|_\mathfrak{p}<1\implies|\alpha|<1$. 
+
+  Let's show this: Fix $\alpha\in K^\times$ and suppose
+  $|\alpha|_\mathfrak{p}<1$, so $\ord_\mathfrak{p}(\alpha)\geq 1$. Note
+  $\mathfrak{p}\leq\mathcal{O}_K$ is a prime ideal in a Dedekind domain, so we
+  can write $\mathfrak{p}=(\pi)$ for some prime element
+  $\pi\in\mathcal{O}_K$. Then unravelling definitions, since
+  $\ord_\mathfrak{p}(\alpha)\geq 1$, it follows that we can write
+  $\alpha=\pi^m\frac{a}{b}$ for some $a,b\in\mathcal{O}_k\setminus\mathfrak{p}$
+  and some positive integer $m$. Note in particular that $|\pi|<1$ since
+  $\pi\in\mathfrak{p}$, and since $a,b\in\mathcal{O}_K\setminus\mathfrak{p}$,
+  we have that $|a|=|b|=1$. Thus it follows that
+  \[
+    |\alpha|=|\pi^m\tfrac{a}{b}|=|\pi|^m|a||b|^{-1}=|\pi|^m<1,
+  \]
+  as desired.
+
+  To see uniqueness, suppose $\mathfrak{p},\mathfrak{q}\leq \mathcal{O}_K$ are
+  two prime ideals associated to the same prime of $K$, so that
+  $|\cdot|_\mathfrak{p}$ and $|\cdot|_\mathfrak{q}$ are equivalent associated
+  absolute values. Write $\mathfrak{p}=(\pi)$ and $\mathfrak{q}=(\pi')$. Then
+  by Proposition 7.8 there exists some $a>0$ such that
+  $|\pi'|_\mathfrak{p}=|\pi'|_\mathfrak{q}^a=\frac{1}{(\mathbb{N}\mathfrak{q})^a}<1$. This
+  in turn implies that $\ord_\mathfrak{p}(\pi')\geq 1$, so we can write
+  $\pi'=\pi^m\frac{a}{b}$ for some positive integer $m$ and some
+  $a,b\in\mathcal{O}_K\setminus(\pi)$. In particular, we have $b\pi'\in(\pi)$,
+  and $b\notin(\pi)$ and $\pi$ is prime, so we must have $\pi'\in(\pi)$. By
+  symmetry, $\pi\in(\pi')$ also. Thus we have
+  $\mathfrak{p}=(\pi)=(\pi')=\mathfrak{q}$, as desired.
+
+  Now, suppose $L/K$ is a finite extension of number fields, and $w$ is a
+  non-archimedean prime of $L$ with associated prime ideal $\mathfrak{P}\leq
+  \mathcal{O}_L$ lying over a prime $v$ of $K$ with associated prime ideal
+  $\mathfrak{p}\leq\mathcal{O}_K$. Then we wish to show that
+  $\mathfrak{P}\cap\mathcal{O}_K=\mathfrak{p}$. To that end, recall by what we have shown that
+  \[
+    \mathfrak{P}=\{\beta\in\mathcal{O}_L:|\beta|_\mathfrak{P}<1\}
+    \qquad\text{and}\qquad
+    \mathfrak{p}=\{\alpha\in\mathcal{O}_K:|\alpha|_\mathfrak{p}<1\}.
+  \]
+  Then since $w$ (the equivalence class of $|\cdot|_\mathfrak{P}$ on $L$) lies
+  over $v$ (the equivalence class of $|\cdot|_\mathfrak{p}$ on $K$), it follows
+  that $|\cdot|_\mathfrak{P}$ restricted to $K$ is equivalent to
+  $|\cdot|_\mathfrak{p}$, so that by Proposition 7.8,
+  $|\alpha|_\mathfrak{P}<1\iff|\alpha|_\mathfrak{p}<1$ for all $\alpha\in
+  K$. Putting everything together, we have
+  \[
+    \mathfrak{P}\cap\mathcal{O}_K
+    =\{\alpha\in\mathcal{O}_K:|\alpha|_\mathfrak{P}<1\}
+    =\{\alpha\in\mathcal{O}_K:|\alpha|_\mathfrak{p}<1\}
+    =\mathfrak{p}.\qedhere
+  \]
+\end{proof}
+
+\begin{lemma}\label{completion_of_finite_Galois_extension_is_Galois}
+  Let $L/K$ be a finite Galois extension, and suppose $|\cdot|$ is an absolute value on $L$. Write $\widehat{L}$ for the completion of $L$ w.r.t.\ this absolute value, and $\widehat{K}$ for the completion of $K$ in $\widehat{L}$. Then $\widehat{L}/\widehat{K}$ is a finite Galois extension of complete valued fields.
+
+  In particular, if $L$ is the splitting field of some separable polynomial
+  $f\in K[x]$, then $\widehat{L}$ is the splitting field of $f$ over
+  $\widehat{K}$.
+\end{lemma}
+\begin{proof}
+  By the primitive element theorem, we can write $L=K[\alpha]$ for some
+  $\alpha\in L$. Since $L/K$ is normal and separable, the minimal polynomial
+  $f\in K[x]$ of $\alpha$ is separable, and $f$ splits completely over
+  $L$. Now, consider the field $F=\widehat{K}[\alpha]\subseteq\widehat{L}$. By
+  assumption, $f\in\widehat{K}[x]$ is separable, and splits completely over
+  $F$, since $F$ containins $K[\alpha]=L$ and $f$ splits completely over
+  $L$. In other words, $F$ is the splitting field of the separable polynomial
+  $f$ over $\widehat{K}$, so $F/\widehat{K}$ is Galois. Thus it suffices to
+  show that the inclusion $F\subseteq\widehat{L}$ is in fact an equality.
+
+  To that end, note we've shown that $F/\widehat{K}$ is a finite and separable
+  (in fact Galois) extension of valued fields and $\widehat{K}$ is complete, so
+  by Theorem 7.38, $F$ is complete. Then since $L\subseteq
+  F\subseteq\widehat{L}$, it follows that $\widehat{L}$, which is the
+  completion of $L$ in $\widehat{L}$, is contained in $F$, as desired.
+\end{proof}
+
+\begin{lemma}\label{completion_of_alg_closed_discrete_valued_field_is_alg_closed}
+  Let $L$ be an algebraically closed field with a discrete absolute value
+  $|\cdot|$. Then the completion $\widehat{L}$ of $L$ remains algebraically
+  closed.
+\end{lemma}
+\begin{proof}
+  Let $f\in\widehat{L}[x]$ be nonconstant, monic, and irreducible. Then we wish
+  to show that $f$ has a root in $L$. To that end, since $L$ is dense in
+  $\widehat{L}$, it follows that $L[x]$ is dense in $\widehat{L}[x]$ under the
+  standard norm (as defined on pg.\ 132), so we may pick a sequence $(f_n)$ in
+  $L[x]$ such that $f_n\to f$. Moreover, we may choose the $f_n$'s to be monic
+  of the same degree as $f$, since $f$ is monic. Then by Proposition 7.61
+  applied to $K=\widehat{L}$, there exists some $N\in\mathbb{N}$ such that
+  $g:=f_N$ is irreducible, and each root $\beta$ of $g$ satisfies
+  $\widehat{L}[\beta]=\widehat{L}[\alpha]$ for some root $\alpha$ of $f$ in an
+  algebraic closure of $\widehat{L}$. But note that since $g\in L[x]$ is
+  nonconstant and $L$ is algebraically closed, $g$ admits a root $\beta\in
+  L\subseteq\widehat{L}$. Thus it follows that $f$ has a root $\alpha$
+  satisfying $\widehat{L}[\alpha]=\widehat{L}[\beta]=\widehat{L}$, so $f$ has a
+  root in $\widehat{L}$, as desired.
+\end{proof}
+
+In the Lemma and problem that follows, we have the following setup:
+$\overline{\mathbb{Q}}$ is an algebraic closure of $\mathbb{Q}$, and
+$\mathfrak{P}$ is a prime on $\overline{\mathbb{Q}}$ lying over the prime $(p)$
+of $\mathbb{Q}$. Fix a representative absolute value $|\cdot|$ on
+$\overline{\mathbb{Q}}$, and specifically choose one that is normalized so that
+its restriction to $\mathbb{Q}$ is precisely the standard $p$-adic metric on
+$\mathbb{Q}$.
+
+Let $L:=\widehat{\overline{\mathbb{Q}}}$ denote the completion of
+$\overline{\mathbb{Q}}$ with respect to this absolute value. Henceforth we may
+identify $\mathbb{Q}_p$ with the completion of $\mathbb{Q}$ in $L$ (since
+$|\cdot|$ agrees with the $p$-adic absolute value on $\mathbb{Q}$). Note $L$ is
+algebraically closed by
+\autoref{completion_of_alg_closed_discrete_valued_field_is_alg_closed}. Hence
+the set
+\[
+  \overline{\mathbb{Q}_p}
+  :=\{\alpha\in L:\alpha\text{ is algebraic over }\mathbb{Q}_p\}
+\]
+is an algebraic closure of $\mathbb{Q}_p$. Moreover, the restriction of the
+absolute value on $L$ to $\overline{\mathbb{Q}_p}$ is precisely the standard
+$p$-adic absolute value on $\overline{\mathbb{Q}_p}$ by Corollary 7.40. Note
+that by construction $\overline{\mathbb{Q}_p}$ contains
+$\overline{\mathbb{Q}}$, since elements algebraic over $\mathbb{Q}$ remain
+algebraic over $\mathbb{Q}_p$.
+
+\begin{lemma}\label{gal_extn_cor}
+  In the setup described above, let $\alpha\in\overline{\mathbb{Q}_p}$. Then
+  there exists some intermediate extension $\overline{\mathbb{Q}}/K/\mathbb{Q}$
+  such that $K/\mathbb{Q}$ is a finite Galois extension, and the completion
+  $\widehat{K}$ of $K$ in $L$ contains $\alpha$.
+\end{lemma}
+\begin{proof}
+  Let $f\in\mathbb{Q}_p[x]$ be the minimal polynomial of $\beta$ over
+  $\mathbb{Q}_p$, and let $F$ be the unique splitting field of $f$ over
+  $\mathbb{Q}_p$ contained in $\overline{\mathbb{Q}_p}$ (i.e., $F$ is the
+  subfield of $\overline{\mathbb{Q}_p}$ generated by $\mathbb{Q}_p$ and the
+  roots of $f$).
+
+  Let $(f_n)$ in $\mathbb{Q}[x]$ be a sequence of monic polynomials such that
+  $f_n\to f$. Then by Proposition 7.61 and Proposition 7.63, there exists some
+  $N\in\mathbb{N}$ such that $g:=f_N$ is irreducible in $\mathbb{Q}_p[x]$ (so
+  we may apply Proposition 7.63), and
+  \[
+    \{\mathbb{Q}_p[\alpha']:\alpha'\text{ a root of }f\}
+    =
+    \{\mathbb{Q}_p[\beta]:\beta\text{ a root of }g\}.
+  \]
+  In particular,
+  \[
+    F
+    (=\mathbb{Q}_p[\alpha':\alpha'\text{ a root of } f])
+    =\mathbb{Q}_p[\beta:\beta\text{ a root of } g]
+  \]
+  is also the splitting field of $g$ over $\mathbb{Q}_p$. Now, write $K$ for
+  the splitting field of $g$ over $\mathbb{Q}$. Since we are working in
+  characteristic zero and $g\in\mathbb{Q}[x]$, $K$ is a finite and Galois
+  extension of $\mathbb{Q}$. Then by
+  \autoref{completion_of_finite_Galois_extension_is_Galois}, $\widehat{K}=F$,
+  which contains $\alpha$, as desired.
+\end{proof}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Let $\mathfrak{P}$ be a prime of $\overline{\mathbb{Q}}$ lying above
+  the prime $(p)$ of $\mathbb{Q}$. Prove that the decomposition group of
+  $\mathfrak{P}$ of $\overline{\mathbb{Q}}/\mathbb{Q}$ is isomorphic to the
+  absolute Galois group of $\mathbb{Q}_p$.
+  \begin{proof}
+    (We are working in the setup described directly above
+    \autoref{gal_extn_cor}).
+
+    Write $\mathcal{C}$ for the directed poset (filtered category) of subfields
+    $K\subseteq\overline{\mathbb{Q}}$ such that $K/\mathbb{Q}$ is a finite
+    Galois extension (i.e., the number fields in $\overline{\mathbb{Q}}$ which
+    are Galois over $\mathbb{Q}$), ordered by inclusion.\footnote{
+      The poset $\mathcal{C}$ is directed by the following argument: Given
+      $K_1,K_2\in\mathcal{C}$, the composite field $K_1K_2$ is a finite
+      extension of $\mathbb{Q}$ (since $K_1$ and $K_2$ are) and contains $K_1$
+      and $K_2$. Moreover, it is Galois: Given
+      $\sigma\in\Gal(\overline{\mathbb{Q}}/\mathbb{Q})$, since $K_1$ and $K_2$
+      are Galois we have $\sigma(K_1)=K_1$ and $\sigma(K_2)=K_2$, so that
+      \[
+        \sigma(K_1K_2)
+        =\sigma(K_1)\sigma(K_2)
+        =K_1K_2.
+      \]
+      Thus $K_1K_2$ is fixed by every field automorphism of
+      $\overline{\mathbb{Q}}$ fixing $\mathbb{Q}$, meaning $K_1K_2$ is Galois
+      over $\mathbb{Q}$.
+    }
+    Given such a $K$, we write $|\cdot|_K$ for the restriction of the absolute
+    value $|\cdot|$ on $\overline{\mathbb{Q}}$ to $K$, and write $\widehat{K}$
+    for the completion of $K$ in $L$. Note since
+    $\mathbb{Q}\subseteq\widehat{K}$ and $\widehat{K}$ is complete, we have
+    $\mathbb{Q}_p\subseteq\widehat{K}$. In fact, $\widehat{K}/\mathbb{Q}_p$ is
+    finite and Galois by
+    \autoref{completion_of_finite_Galois_extension_is_Galois}, and in
+    particular algebraic, so we must have
+    $\widehat{K}\subseteq\overline{\mathbb{Q}_p}$ for all $K$ in $\mathcal{C}$.
+
+    To recap, for each $K$ in $\mathcal{C}$ we have the following diagram of
+    absolute value-preserving inclusions of valued fields:
+    \[\begin{tikzcd}
+      & {L=\widehat{\overline{\mathbb{Q}}}} \\
+      {\overline{\mathbb{Q}_p}} \\
+      && {\overline{\mathbb{Q}}} \\
+      & {\widehat{K}} \\
+      {\mathbb{Q}_p} && K \\
+      & { \mathbb{Q}}
+      \arrow[no head, from=2-1, to=1-2]
+      \arrow[no head, from=2-1, to=3-3]
+      \arrow[no head, from=3-3, to=1-2]
+      \arrow[no head, from=4-2, to=2-1]
+      \arrow[no head, from=5-1, to=2-1]
+      \arrow[no head, from=5-1, to=4-2]
+      \arrow[no head, from=5-3, to=3-3]
+      \arrow[no head, from=5-3, to=4-2]
+      \arrow[no head, from=6-2, to=5-1]
+      \arrow[no head, from=6-2, to=5-3]
+    \end{tikzcd}\]
+
+    Define a contravariant functor $F:\mathcal{C}^\op\to\Grp$ ($\Grp$ being the
+    category of groups) sending $K\mapsto\Gal(\widehat{K}/\mathbb{Q}_p)$
+    ($\widehat{K}/\mathbb{Q}_p$ is Galois by
+    \autoref{completion_of_finite_Galois_extension_is_Galois}) and sending an
+    inclusion $K\hookrightarrow L$ to the restriction map
+    $\Gal(\widehat{L}/\mathbb{Q}_p)\to\Gal(\widehat{K}/\mathbb{Q}_p)$. 
+
+    We have another contravariant functor $G:\mathcal{C}^\op\to\Grp$ sending $K\mapsto D(K)$, where $D(K)$ is the decomposition group of $K/\mathbb{Q}$ of the prime determined by $|\cdot|_K$. I.e.,
+    \[
+      D(K)=\{\sigma\in\Gal(K/\mathbb{Q}):\sigma\text{ is continuous w.r.t.\ the topology induced by }|\cdot|_K\}.
+    \]
+    Given an inclusion $K\hookrightarrow L$ in $\mathcal{C}$, the corresponding
+    map induced under $G$ is the restriction homomorphism $D(L)\to D(K)$.
+
+    We claim the functors $F$ and $G$ are naturally isomorphic. First, note that by \autoref{completion_actual_universal_property}, given $\sigma\in D(K)$, $\sigma$ admits a unique extension to an element $\widehat{\sigma}$ of $\Gal(\widehat{K}/\mathbb{Q}_p)$. In this way we get an assignment $D(K)\to\Gal(\widehat{K}/\mathbb{Q}_p)$ for each $K$ in $\mathcal{C}$, and this map is an isomorphism by Proposition 8.10. Moreover, this isomorphism is natural in $K$, as restriction commutes with extension, by the uniqueness result in \autoref{completion_actual_universal_property}.
+
+    Hence, it suffices to show that
+    $\Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)$ is an (inverse) limit of the
+    functor $F$, and the decomposition group $D(\overline{\mathbb{Q}})$ is a
+    limit of the functor $G$, as then the desired result will follow by general
+    abstract nonsense (limits of naturally isomorphic functors are unique up to
+    unique isomorphism).
+
+    First we claim $\Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)$ is a limit of
+    $F$. To that end, we define a cone over $F$ with apex
+    $\Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)$ as follows: For each $K$ in
+    $\mathcal{C}$, define
+    $g_K:\Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)\to\Gal(\widehat{K}/\mathbb{Q}_p)$
+    sending $\sigma:\overline{\mathbb{Q}_p}\to \overline{\mathbb{Q}_p}$ to the
+    restriction $\sigma_{\widehat{K}}:\widehat{K}\to\widehat{K}$ (Galois theory
+    tells us $\sigma$ fixes $\widehat{K}$: Because $\widehat{K}/\mathbb{Q}_p$
+    is a Galois extension, it is fixed by all elements of
+    $\Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)$). These maps are homomorphisms
+    which are natural in $K$. It remains to show that the cone
+    $(\Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p),(g_K))$ is universal amongst
+    cones over $F$. To that end, suppose $(H,(h_K))$ is a cone over $F$, so
+    $h_K:H\to\Gal(\widehat{K}/\mathbb{Q}_p)$ are group homomorphisms which are
+    natural in $K$. Then we wish to show there exists a unique homomorphism
+    $\ell:H\to \Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)$ which is compatible
+    with the $g_K$'s and $h_K$'s (i.e., $\ell$ must satisfy $g_K\circ\ell=h_K$
+    for all $K$ in $\mathcal{C}$).
+    \begin{itemize}[itemsep=0.5em]
+      \item \textbf{Uniqueness.} Suppose $\ell:H\to \Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)$ is such a map; let $s\in
+      H$, so $\ell(s)$ is an automorphism of $\overline{\mathbb{Q}_p}$ fixing
+      $\mathbb{Q}_p$. The compatibility condition yields that
+      $\ell(s)|_{\widehat{K}}=g_K(\ell(s))=h_K(s)$. Hence we must have
+      \begin{equation}\label{eq1}
+        \ell(s)(x)=h_K(s)(x)\quad\text{whenever }x\in \overline{\mathbb{Q}_p}\text{ and }K\text{ in }\mathcal{C}\text{ with }x\in\widehat{K}.
+      \end{equation}
+      By \autoref{gal_extn_cor}, this formula uniquely determines $\ell(s)$,
+      provided it is well-defined.
+      \item \textbf{Existence.} It remains to show that the formula for $\ell$
+      given in Equation \eqref{eq1} yields a well-defined homomorphism $H\to
+      \Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)$. well-definededness follows by naturality of the $h_K$'s, so the
+      definition of $\ell(s)(x)$ is actually independent of the choice of
+      $K$. To see $\ell$ is a homomorphism, let $s,t\in H$, then we wish to
+      show $\ell(st)=\ell(s)\circ\ell(t)$. To that end, let
+      $x\in\overline{\mathbb{Q}_p}$ and choose $K$ in $\mathcal{C}$ such that
+      $x\in\widehat{K}$. Then we have
+      \[
+        \ell(st)(x)
+        =h_K(st)(x)
+        =(h_K(s)\circ h_K(t))(x)
+        =\ell(s)(h_K(t)(x))
+        =\ell(s)(\ell(t)(x))
+      \]
+      where the first equality follows because $h_K$ is a homomorphism, and the
+      third equality follows because $h_K(t)(\widehat{K})\subseteq\widehat{K}$
+      by definition. Hence $\ell(st)=\ell(s)\circ\ell(t)$, as desired.
+    \end{itemize}
+    Thus we've shown $\Gal(\overline{\mathbb{Q}_p}/\mathbb{Q}_p)$ is the limit of $F$, as desired.
+
+    Now, we wish to show that
+    \[
+      D(\overline{\mathbb{Q}})
+      =\{\sigma\in\Gal(\overline{\mathbb{Q}}/\mathbb{Q}):\sigma:\overline{\mathbb{Q}}\to \overline{\mathbb{Q}}\text{ is continuous w.r.t.\ the topology induced by }|\cdot|\}
+    \]
+    is a limit of $G$. To that end, we define a cone over $G$ with apex
+    $D(\overline{\mathbb{Q}})$ as follows: For each $K\in\mathcal{C}$, define
+    $f_K:D(\overline{\mathbb{Q}})\to D(K)$ to be the map sending $\sigma\in
+    D(\overline{\mathbb{Q}})$ to the restriction $\sigma|_K:K\to K$
+    ($\sigma(K)\subseteq K$ by Galois theory, since $K/\mathbb{Q}$ is
+    Galois). These maps are well-defined homomorphisms which are natural in
+    $K$. It remains to show that the cone $(D(\overline{\mathbb{Q}},(f_K))$ is
+    universal amongst cones over $G$. To that end, suppose $(H,(h_k))$ is a
+    cone over $G$, so $h_K:H\to D(K)$ are group homomorphisms which are natural
+    in $K$. Then we wish to show there exists a unique homomorphism $H\to
+    D(\overline{\mathbb{Q}})$ which is compatible with the $f_K$'s and
+    $h_K$'s. One can check that the compatibility condition yields that $\ell$
+    must be defined by
+    \begin{equation}\label{eq2}
+      \ell(s)(x)=h_K(s)(X)\quad\text{whenever }x\in\overline{\mathbb{Q}}\text{ and }K\text{ in }\mathcal{C}\text{ with }x\in K.
+    \end{equation}
+    This formula uniquely determines $\ell$, since every element of
+    $\overline{\mathbb{Q}}$ is indeed contained in some finite, separable
+    extension of $\mathbb{Q}$ (e.g., the splitting field of its minimal
+    polynomial over $\mathbb{Q}$). Moreover, it is well-defined by naturality
+    of the $h_K$'s, and showing $\ell$ is homomorphism is essentially the same
+    argument given above. Hence indeed $D(\overline{\mathbb{Q}})$ is the limit
+    of $G$, as desired.
+  \end{proof}
+
+  \pagebreak
+  \item Let $L/K/\mathbb{Q}$ be a tower of extensions such that both
+  $L/\mathbb{Q}$ and $K/\mathbb{Q}$ are Galois. Then by Galois theory, there is
+  a natural surjection $\rho:\Gal(L/\mathbb{Q})\to\Gal(K/\mathbb{Q})$. Let
+  $\mathfrak{P}$ be a prime of $L$, and $\mathfrak{p}$ a prime of $K$ lying
+  below $\mathfrak{P}$. Let $D_{\mathfrak{P}}(L/\mathbb{Q})$ and
+  $D_\mathfrak{p}(K/\mathbb{Q})$ denote the decomposition subgroups of
+  $L/\mathbb{Q}$ and $K/\mathbb{Q}$ respectively; similarly, let
+  $I_{\mathfrak{P}}(L/\mathbb{Q})$ and $I_\mathfrak{p}(K/\mathbb{Q})$ denote
+  the inertia subgroups of $L/\mathbb{Q}$ and $K/\mathbb{Q}$ respectively.
+  
+  Prove that:
+  \[
+    \rho(D_\mathfrak{P}(L/\mathbb{Q}))=D_\mathfrak{p}(K/\mathbb{Q})
+    \qquad\text{and}\qquad
+    \rho(I_\mathfrak{P}(L/\mathbb{Q}))=I_\mathfrak{p}(K/\mathbb{Q}).
+  \]
+  \begin{proof}
+    There is some vagueness in the question, so I'll explain how I'm
+    interpreting it.
+    \begin{itemize}
+      \item By ``prime'' I am assuming the problem means ``place'', as in an
+      equivalence class of absolute values. Thus instead of $\mathfrak{P}$ and
+      $\mathfrak{p}$, I will write $w$ and $v$, since $w$ and $v$ might not
+      arise from an actual prime ideal (i.e., they might be infinite primes).
+      \item Milne only defines decomposition groups for \textbf{finite} Galois
+      extensions so I will prove
+      \[
+        \rho(D_w(L/\mathbb{Q}))=D_v(K/\mathbb{Q})
+      \]
+      in the case that $L/\mathbb{Q}$ and $K/\mathbb{Q}$ finite and Galois
+      extensions.
+      \item Milne only defines inertia groups for finite Galois extensions of a
+      complete non-archimedean valued field, so for the second part, I will
+      assume that $w$ and $v$ are non-archimedean, in which case they lie over
+      the $p$-adic absolute value on $\mathbb{Q}$ for some prime number $p$ by
+      Theorem 7.12. Then I will interpret
+      \[
+        I_w(L/\mathbb{Q}):=I(L_v/\mathbb{Q}_p)=\{\sigma:|\sigma\beta-\beta|_w<1\text{ whenever $\beta\in L_v$ with $|\beta|\leq 1$}\}\subseteq\Gal(L_v/\mathbb{Q}_p),
+      \]
+      and similarly $I_v(K/\mathbb{Q}):=I(K_v/\mathbb{Q}_p)$ (the extensions
+      $L_w/\mathbb{Q}_p$ and $K_v/\mathbb{Q}_p$ are finite and Galois by
+      \autoref{completion_of_finite_Galois_extension_is_Galois}). I will
+      interpret $\rho:I_w(L/\mathbb{Q})\to I_v(K/\mathbb{Q})$ as follows: By
+      Galois theory, since $L_w/K_v/\mathbb{Q}_p$ is a tower such that
+      $L_w/\mathbb{Q}_p$ and $K_v/\mathbb{Q}_p$ are both finite and Galois, we
+      have a well-defined restriction map
+      $\rho:\Gal(L_w/\mathbb{Q}_p)\to\Gal(K_v/\mathbb{Q}_p)$ which is
+      surjective. Given these constructions, $\rho(I_w(L/\mathbb{Q}))$ and
+      $I_v(K/\mathbb{Q})$ are both subsets of $\Gal(K_v/\mathbb{Q}_p)$, so I
+      will show they're equal.
+    \end{itemize}
+
+    That $\rho(D_w(L/\mathbb{Q}))\subseteq D_v(K/\mathbb{Q})$ simply amounts to
+    unravelling definitions, since if $\sigma w= w$, then
+    $\rho(\sigma)v=(\sigma w)|_K=w|_K=v$. On the other hand, let $\tau\in D_v$,
+    so $\tau v=v$. By assumption, we may choose $\sigma\in\Gal(L/\mathbb{Q})$
+    such that $\sigma|_K=\rho(\sigma)=\tau$. Note from Galois theory, $L/K$ is
+    finite and Galois since $L/\mathbb{Q}$ and $K/\mathbb{Q}$ are. Then from
+    the proof of Proposition 8.10, we know that the Galois group $\Gal(L/K)$
+    acts transitively on the places of $L$, so there exists some
+    $\sigma'\in\Gal(L/K)$ such that $\sigma'\sigma w=w$, so $\sigma'\sigma\in
+    D_w(L/\mathbb{Q})$. Moreover, since $\sigma|_K=\tau$ and $\sigma'$ fixes
+    $K$, given $x\in K$, we have that
+    \[
+      \rho(\sigma'\sigma)(x)
+      =\sigma'(\sigma(x))
+      =\sigma'(\tau(x))
+      =\tau(x),
+    \]
+    so $\rho(\sigma'\sigma)=\tau$. Thus we've shown
+    $\rho(D_w(L/\mathbb{Q}))=D_v(K/\mathbb{Q})$, as desired.
+
+    Now we consider the case that $w$ and $v$ are non-archimedean, and we claim that
+    \[
+      \rho(I_w(L/\mathbb{Q}))=I_v(K/\mathbb{Q}).
+    \]
+    First, we adopt some conventions:
+    \begin{itemize}
+      \item Since $w$ and $v$ are non-archimedean, by
+      \autoref{non_archimdean_primes_are_finite}, the sets
+      $\mathfrak{P}:=\{\beta\in\mathcal{O}_L:|\beta|_w<1\}$ and
+      $\mathfrak{p}:=\{\alpha\in\mathcal{O}_K:|\alpha|_v<1\}$ are the prime
+      ideals associated to the finite primes $w$ and $v$, respectively, and
+      $\mathfrak{P}\cap\mathcal{O}_K=\mathfrak{p}$.
+      \item We write $|\cdot|_\mathfrak{P}$ for the normalized
+      $\mathfrak{P}$-adic absolute value on $L$, and $|\cdot|_\mathfrak{p}$ for
+      the normalized $\mathfrak{p}$-adic absolute value on $K$. Since
+      $|\cdot|_\mathfrak{P}\in w$ and $|\cdot|_\mathfrak{p}\in v$, by
+      Proposition 7.8 there exists some $a>0$ such that
+      \[
+        |\alpha|_\mathfrak{P}=|\alpha|_\mathfrak{p}^a
+        \qquad\text{and}\qquad
+        |\alpha|_\mathfrak{P}<1\iff|\alpha|_\mathfrak{p}<1
+        \qquad\text{for all }\alpha\in K.
+      \]
+      \item We also write $|\cdot|_\mathfrak{P}$ and $|\cdot|_\mathfrak{p}$ for
+      the unique extensions of the absolute values to $L_w=L_\mathfrak{P}$ and
+      $K_v=K_\mathfrak{p}$, respectively. It is straightforward to see that
+      $|\cdot|_\mathfrak{P}$ and $|\cdot|_\mathfrak{p}$ remain equivalent on
+      $K_\mathfrak{p}$, so in fact we have
+      \[
+        |\alpha|_\mathfrak{P}=|\alpha|_\mathfrak{p}^a
+        \qquad\text{and}\qquad
+        |\alpha|_\mathfrak{P}<1\iff|\alpha|_\mathfrak{p}<1
+        \qquad\text{for all }\alpha\in K_\mathfrak{p}.
+      \]
+      \item We write $A=\{\alpha\in K_\mathfrak{p}:|\alpha|_\mathfrak{p}\leq
+      1\}$ and $B=\{\beta\in L_\mathfrak{P}:|\beta|_\mathfrak{P}\leq 1\} $ for
+      the valuation rings of $K_v$ and $L_w$, respectively. Recall in HW6 Q2 I
+      proved that $A$ (resp.\ $B$) is the integral closure of $\mathbb{Z}_p$ in
+      $K$ (resp.\ $L$), so that in particular $\mathcal{O}_K\subseteq A$
+      (resp.\ $\mathcal{O}_L\subseteq B$).
+      \item We fix elements $\pi\in\mathcal{O}_K$ and $\Pi\in \mathcal{O}_L$
+      satisfying $\mathfrak{p}=\pi \mathcal{O}_K$ and $\mathfrak{P}=\Pi
+      \mathcal{O}_L$.
+      \item We write $k$ for the ramification index of $\mathfrak{P}$ over
+      $\mathfrak{p}\leq \mathcal{O}_K$, so that $\pi
+      \mathcal{O}_L=\Pi^k\mathcal{O}_L$. In particular, we have that $\pi$ and
+      $\Pi^k$ are associate in $\mathcal{O}_L$, say $\pi=u\Pi^k$ for some $u\in
+      \mathcal{O}_L^\times$. In particular note $u$ remains a unit in $B$, so
+      necessarily $|u|_\mathfrak{P}=1$.\footnote{
+        We claim if $x,y\in A$ are nonzero and $A$ a domain with $xA=yA$, then
+        $x$ is associate to $y$. To see this, fix $a,b\in A$ such that $x=ay$
+        and $y=ba$ (these exist because $xA=yA$). Then we have
+        \[
+          x=ay=abx\implies (1-ab)x=0.
+        \]
+        Since $B$ is a domain and $x\neq 0$, it follows that $1-ab=0$, so
+        $ab=1$, meaning $a$ and $b$ are units, as desired.
+      }
+  \end{itemize}
+
+  Now we prove the claim. To that end, first let $\sigma\in
+  I_\mathfrak{P}(L/\mathbb{Q})$, so $|\sigma\beta-\beta|_\mathfrak{P}<1$ for
+  all $\beta\in L_\mathfrak{P}$ with $|\beta|_\mathfrak{P}\leq 1$. In
+  particular, given $\alpha\in K_\mathfrak{p}$ with $|\alpha|_\mathfrak{p}\leq
+  1$, we have $|\alpha|_\mathfrak{P}=|\alpha|_\mathfrak{p}^a\leq 1$, so that
+  \[
+    |\rho(\sigma)\alpha-\alpha|_\mathfrak{p}=|\sigma\alpha-\alpha|_\mathfrak{P}^{1/a}<1,
+  \]
+  so $\rho(\sigma)=\sigma|_K$ belongs to $I_\mathfrak{p}(K/\mathbb{Q})$ also. On the other hand, let $\tau\in I_\mathfrak{p}(K/\mathbb{Q})$, so $\tau:K\to K$ satisfies
+  \[
+    |\tau\alpha-\alpha|_\mathfrak{p}<1
+  \]
+  for all $\alpha\in K$. Then we wish to show that there exists $\sigma\in
+  I_\mathfrak{P}(L/\mathbb{Q})$ such that $\sigma|_{K_\mathfrak{p}}=\tau$.
+
+  \color{red}I'm out of time just uploading here.
+  \end{proof}
+
+  \pagebreak
+  \item Consider the field $K:=\mathbb{Q}(\sqrt{5},\sqrt{13})$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item Prove that this extension is Galois and
+    $\Gal(K/\mathbb{Q})\cong\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}$.
+    \item Find all the primes of $\mathbb{Q}$ that are ramified in
+    $K/\mathbb{Q}$. Then compute the inertia subgroup of these primes.
+    \item Prove that $K/\mathbb{Q}(\sqrt{5\cdot 13})$ is unramified at every
+    prime.
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

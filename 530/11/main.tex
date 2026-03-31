@@ -1,0 +1,626 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture} Then we have a functor mmF:calC\to\Grp
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{Im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 10}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{lemma}\label{units_of_Qp}
+  Let $p$ be a prime, then the map
+  \[
+    \mathbb{Z}\times\mathbb{Z}_p^\times\to\mathbb{Q}_p^\times
+  \]
+  sending $(n,u)\mapsto p^nu$ is an isomorphism of (abelian) groups.
+\end{lemma}
+\begin{proof}
+  Clearly this map is a homomorphism; it is injective since if $p^nu=1$, then
+  \[
+    1
+    =|p^nu|_p
+    =|p^n|_p|u|_p
+    =p^{-n}
+    \implies
+    n=0
+    \implies
+    1
+    =p^0u
+    =u.
+  \]
+  To see surjectivity, let $\alpha\in\mathbb{Q}_p^\times$, and write
+  $n:=\ord_p(\alpha)$, so we can write $\alpha=p^n\frac{a}{b}$ for some
+  $a,b\in\mathbb{Z}_p\setminus p\mathbb{Z}_p$. Then it follows that
+  $u:=a/b\in\mathbb{Z}_p^\times$, so $\alpha=p^nu$ is in the image of the
+  homomorphism.
+\end{proof}
+
+\begin{lemma}\label{p-1_root_unity}
+  Let $p$ be a prime, then $\mathbb{Q}_p$ admits a primitive
+  ${(p-1)}^\text{th}$ root of unity $\alpha\in\mathbb{Z}_p^\times$. Moreover,
+  the residue $\overline{\alpha}\in\mathbb{Z}_p/p\mathbb{Z}_p=\mathbb{F}_p$ is
+  a generator of the cyclic group $\mathbb{F}_p^\times$.
+\end{lemma}
+\begin{proof}
+  Consider the polynomial $f:=x^{p-1}-1\in\mathbb{Z}_p[x]$, and let $0<\ell<p$ such that $\ell$ generates $\mathbb{F}_p^\times$, i.e., $\ell$ has multiplicative order $p-1$ mod $p$. Define $h_0\in\mathbb{F}_p[x]$ by
+  \[
+    h_0
+    :=\prod_{\substack{1\leq k<p\\k\neq\ell}}(x-k)
+    =\frac{x^{p-1}-1}{x-\ell}
+  \]
+  (where the second equality is Fermat's little theorem), so we have
+  \[
+    f\equiv(x-\ell)\cdot h_0\bmod p.
+  \]
+  Clearly $x-\ell$ and $h_0$ are coprime in $\mathbb{F}_p[x]$, since they share
+  no common factors. Thus by Hensel's Lemma (Theorem 7.33), there exists a
+  monic monic polynomial $g\in\mathbb{Z}_p[x]$ dividing $f$ and satisfying
+  $g\equiv x-\ell\bmod p$. It follows that $g$ is of the form $x-\alpha$ for
+  some $\alpha\in\mathbb{Z}_p$ with $\alpha\equiv\ell\bmod p$, so
+  $\alpha=\ell+p\beta$ for some $\beta\in\mathbb{Z}_p$ and $\alpha$ is a root
+  of $f$. Moreover, $\alpha\in\mathbb{Z}_p^\times$ because
+  \[
+    |\alpha|_p=|\ell+p\beta|_p=\max(|\ell|_p,|p\beta|_p)\leq \max(1,p^{-1})=1,
+  \]
+  where we are using Milne 7.9 and the fact that $0<\ell<p$ is an integer. Thus
+  $\alpha\in\mathbb{Z}_p^\times$ satisfies $\alpha^{p-1}=1$; it remains to show
+  that $\alpha$ does not have order smaller than $p-1$. To that end, let $k\geq
+  1$ and suppose that $\alpha^k=1$. Then by the binomial formula we have
+  \[
+    1
+    =\alpha^k
+    =(\ell+p\beta)^k
+    =\sum_{j=0}^{k}{k\choose j}p^j\beta^j\ell^{k-j}
+    =\ell^k+\sum_{j=1}^{k}{k\choose j}p^j\beta^j\ell^{k-j}
+    \equiv \ell^k\bmod p.
+  \]
+  Since $\ell$ has multiplicative order $p-1$ mod $p$, it follows that $k\geq
+  p-1$, as desired.
+\end{proof}
+
+\begin{lemma}\label{units_in_Zp}
+  Let $p$ be a prime, define $q:=4$ if $p=2$, otherwise set $q:=p$. Let
+  $\mu\leq\mathbb{Z}_p^\times$ denote the torsion subgroup of
+  $\mathbb{Z}_p^\times$. Then $\mu$ is cyclic, and its order is $2$ if $p=2$,
+  otherwise its order is $p-1$. Moreover, we have an isomorphism of abelian
+  groups
+  \[
+    (1+q\mathbb{Z}_p)\times\mu\to\mathbb{Z}_p^\times
+  \]
+  sending $(1+x,\zeta)\mapsto(1+x)\cdot\zeta$. As an abelian group, we have an
+  isomorphism
+  \[
+    1+q\mathbb{Z}_p\cong\mathbb{Z}_p^+,
+  \]
+  so we can further write
+  \[
+    \mathbb{Z}_p^\times\cong \begin{cases}
+      \mathbb{Z}_2^+\times\mathbb{Z}/(2) & p = 2 \\
+      \mathbb{Z}_p^+\times\mathbb{Z}/(p-1) & p\text{ odd}.
+    \end{cases}
+  \]
+\end{lemma}
+\begin{proof}
+  By Lemma 7.25, we have a surjective ring homomorphism
+  $\mathbb{Z}_p\to\mathbb{Z}/(q)$ with kernel $q\mathbb{Z}_p$ sending
+  $\sum_{n=0}^{\infty}a_ip^i$ ($a_i\in\{0,\ldots,p-1\}$) to its residue in
+  $\mathbb{Z}/(q)\cong\mathbb{Z}_p/q\mathbb{Z}_p$. Passing to units, we get a
+  group homomorphism $\mathbb{Z}_p^\times\to(\mathbb{Z}/(q))^\times$ with
+  kernel $1+q\mathbb{Z}_p$. Moreover, it is surjective: When $p$ is odd this is
+  clear as $1,\ldots,p-1\in\mathbb{Z}_p$, and when $p=2$,
+  $(\mathbb{Z}/(q))^\times=\{1,3\}$, and $1,3\in\mathbb{Z}_2^\times$. Thus we
+  have an exact sequence of abelian groups
+  \[
+    1\to 1+q\mathbb{Z}_p\to\mathbb{Z}_p^\times\to(\mathbb{Z}/(q))^\times\to 1.
+  \]
+  We claim this sequence splits. By the splitting lemma, it suffices to show
+  that $\mathbb{Z}_p^\times\to(\mathbb{Z}/(q))^\times$ admits a section.
+
+  \textbf{Case 1.} In the case $p=2$, the map
+  $\{1,3\}=(\mathbb{Z}/(4))^\times\to\mathbb{Z}_2^\times$ sending $1\mapsto 1$
+  and $3\mapsto -1$ is a section.
+
+  \textbf{Case 2.} In the case $p$ is odd, by \autoref{p-1_root_unity}, the map
+  $\mathbb{Z}_p^\times\to\mathbb{F}_p^\times$ admits a section
+  $t:\mathbb{F}_p^\times\to\mathbb{Z}_p^\times$ which embeds
+  $\mathbb{F}_p^\times$ as the subgroup of ${(p-1)}$th roots of unity
+  (explicitly, in the notation of the proof of \autoref{p-1_root_unity}, $t$ is
+  the unique map $\mathbb{F}_p^\times\to\mathbb{Z}_p^\times$ sending
+  $\ell\mapsto\alpha$). 
+
+  Hence, by the splitting lemma we have an isomorphism of groups
+  \begin{align*}
+    (1+q\mathbb{Z}_p)\times V&\xrightarrow{\sim}\mathbb{Z}_p^\times \\
+    (1+x,\zeta)&\mapsto(1+x)\cdot\zeta
+  \end{align*}
+  where $V=\{\pm 1\}$ if $p=2$, otherwise $V\cong\mathbb{Z}/(p-1)$ is the subgroup of $(p-1)$th roots of unity in $\mathbb{Q}_p$. It remains to show that $V=\mu$ and $1+q\mathbb{Z}_p\cong\mathbb{Z}_p^+$. Note that the latter will imply the former, as $\mathbb{Z}_p^+$ is torsion free (it is an additive subgroup of a characteristic zero field). To see this, note that we have isomorphisms of abelian groups
+  \[
+    1+q\mathbb{Z}_p \xrightarrow{\ln}q\mathbb{Z}_p^+ \xrightarrow{\times\frac{1}{q}}\mathbb{Z}_p^+,
+  \]
+  where the first isomorphism is Neukrich Proposition 5.4 \& 5.5.\footnote{
+    Explicitly, the fact I'm citing is that $\ln:1+p^n\mathbb{Z}_p\to
+    p^n\mathbb{Z}_p$ sending
+    $1+x\mapsto\ln(1+x):=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n}$ is an
+    isomorphism of (topological) abelian groups when $n>\frac{1}{p-1}$. Proving
+    this requires a rather involved argument that essentially amounts to
+    verifying that a bunch of facts we know about analysis in $\mathbb{R}$ also
+    hold in $\mathbb{Q}_p$, so I choose to omit it. Note Neukrich only sketches
+    the relevant proof --- it may be found in all its gory detail in
+    \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/infseriespadic.pdf}{these}
+    set of notes I found online, or alternatively, in the book \emph{$p$-adic
+    Numbers} by Fernando Q.\ Gouv\^ea (see pgs.\ 142 -- 149, culminating in
+    Proposition 5.7.8).
+  }
+\end{proof}
+
+\pagebreak
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Determine the group structure of $\mathbb{Q}_p^\times$.
+
+  \begin{solution} $\displaystyle\mathbb{Q}_p^\times\cong \begin{cases}
+        \mathbb{Z}_p^+\times\mathbb{Z}/(p-1)\times\mathbb{Z} & p\text{ odd} \\
+        \mathbb{Z}_2^+\times\mathbb{Z}/(2)\times\mathbb{Z} & p=2.
+      \end{cases}$
+
+    More explicitly, these isomorphisms can be described as follows:
+    \begin{itemize}
+      \item In the case $p$ is odd, we can identify $\mathbb{Z}/(p-1)$ with the
+      group $\mu_{p-1}$ of $(p-1)$th roots of unity of $\mathbb{Q}_p$, and we
+      have a canonical isomorphism $\mathbb{Z}_p^+\cong 1+p\mathbb{Z}_p$, and
+      under these identifications, the isomorphism becomes
+      \begin{align*}
+        (1+p\mathbb{Z}_p)\times\mu_{p-1}\times\mathbb{Z}&\to\mathbb{Q}_p^\times \\
+        (1+x,\zeta,n)&\mapsto(1+x)\zeta p^n.
+      \end{align*}
+      In particular, $\mu_{p-1}$ is the torsion subgroup of
+      $\mathbb{Q}_p^\times$ (and also $\mathbb{Z}_p^\times$).
+      \item In the case $p=2$, we can identify $\mathbb{Z}/(2)$ with the subgroup $\{\pm 1\}\subseteq\mathbb{Z}_2^\times$, and we have a canonical isomorphism $\mathbb{Z}_2^+\cong 1+4\mathbb{Z}_2$, and under these identifications the isomorphism becomes
+      \begin{align*}
+        (1+4\mathbb{Z}_2)\times\{\pm 1\}\times\mathbb{Z}&\to\mathbb{Q}_2^\times \\
+        (1+x,\varepsilon,n)&\mapsto(1+x)\varepsilon 2^n.
+      \end{align*}
+      In particular, $\{\pm 1\}$ is the torsion subgroup of
+      $\mathbb{Q}_2^\times$ (and also $\mathbb{Z}_2^\times$).\qedhere
+    \end{itemize}
+  \end{solution}
+  \begin{proof}
+    This is a consequence of \autoref{units_of_Qp} and \autoref{units_in_Zp}.
+  \end{proof}
+
+  \pagebreak
+  \begin{lemma}\label{square_units_in_Zp}
+    Let $p$ be an odd prime, and let $u\in\mathbb{Z}_p^\times$. Then
+    $u\in\mathbb{Z}_p^{\times 2}$ if and only if $u$ is a quadratic residue
+    modulo $p$.
+  \end{lemma}
+  \begin{proof}
+    If $u$ is a square, so $u=v^2$, then $u\equiv v^2\bmod p$, so  it follows
+    $u$ reduces to a square in the residue field $\mathbb{F}_p$, as desired.
+
+    On the other hand, suppose that $u\in\mathbb{Z}_p^\times$ and $u\equiv
+    k^2\bmod p$ for some $0<k<p$, so we can write $u=k^2+pa$ for some
+    $a\in\mathbb{Z}_p$. Note that since
+    $u=k^2+pa\in\mathbb{Z}_p^\times=\mathbb{Z}_p\setminus p\mathbb{Z}_p$, $p$
+    does not divide $k$, so $|k|_p=1$. 
+
+    Let $f:=x^2-u\in\mathbb{Z}_p[x]$, then since $0<2,k<p$, we have
+    $|2|_p=|k|_p=1$, so that
+    \[
+      |f(k)|_p
+      =|-pa|_p
+      =|m|_p|p|_p
+      \leq p^{-1}
+      <1
+      =|2|_p^2|k|_p^2
+      =|2k|_p^2
+      =|f'(k)|_p^2.
+    \]
+    Thus by Newton's Lemma (Theorem 7.32), $f$ has a root $v\in\mathbb{Z}_p$,
+    so $v^2=u$. In particular,
+    \[
+      |v|_p=\sqrt{|v|_p^2}=\sqrt{|v^2|_p}=\sqrt{|u|_p}=\sqrt{1}=1
+    \]
+    (lol), so $v\in\mathbb{Z}_p^{\times}$. Hence $u=v^2\in\mathbb{Z}_p^{\times
+    2}$, as desired.
+  \end{proof}
+
+  \begin{lemma}
+    Given an odd prime $p$, $\mathbb{Z}_p^\times/\mathbb{Z}_p^{\times 2}\cong
+    \mathbb{Z}/(2)$. In particular, the product of any two non-squares in
+    $\mathbb{Z}_p^\times$ is a square.
+  \end{lemma}
+  \begin{proof}
+    By \autoref{square_units_in_Zp} and the fact that
+    $\mathbb{Z}_p^\times\to\mathbb{F}_p^\times$ is surjective (since
+    $1,\ldots,p-1\in\mathbb{Z}_p^\times$), we have the following exact sequence
+    of abelian groups
+    \[
+      1
+      \to\mathbb{Z}_p^{\times 2}
+      \hookrightarrow\mathbb{Z}_p^\times
+      \to\mathbb{F}_p^\times/\mathbb{F}_p^{\times 2}
+      \to 1,
+    \]
+    so by the first isomorphism theorem
+    $\mathbb{Z}_p^\times/\mathbb{Z}_p^{\times
+    2}\cong\mathbb{F}_p^{\times}/\mathbb{F}_p^{\times 2}$.
+    
+    Note we have a surjective homomorphism $\mathbb{F}_p^\times\to
+    \mathbb{F}_p^{\times 2}$ sending $x\mapsto x^2$; write $K$ for its
+    kernel. Then given $0<k<p$, $k\in K$ if and only if $k^2\equiv 1\bmod p$,
+    i.e., if and only if $(k-1)(k+1)\equiv 0\bmod p$, which in turn holds if
+    and only if $k\equiv\pm 1\bmod p$. Hence $K=\{\pm 1\}$, so we have an exact
+    sequence
+    \[
+      1\to\{\pm 1\}\hookrightarrow\mathbb{F}_p^\times \xrightarrow{x\mapsto x^2}\mathbb{F}_p^{\times 2}\to 1,
+    \]
+    so by the first isomorphism theorem we have
+    $\mathbb{F}_p^{\times 2}\cong\mathbb{F}_p^\times/\{\pm 1\}$. Putting everything together and applying Lagrange's theorem, we have that
+    \[
+      \left|\frac{\mathbb{Z}_p^\times}{\mathbb{Z}_p^{\times 2}}\right|
+      =\left|\frac{\mathbb{F}_p^\times}{\mathbb{F}_p^{\times 2}}\right|
+      %=\frac{|\mathbb{F}_p^\times|}{|\mathbb{F}_p^{\times 2}|}
+      =\frac{|\mathbb{F}_p^\times|}{|\mathbb{F}_p^\times/\{\pm 1\}|}
+      =\frac{|\mathbb{F}_p^\times|}{|\mathbb{F}_p^\times|/|\{\pm 1\}|}
+      =|\{\pm 1\}|
+      =2.
+    \]
+    Thus $\mathbb{Z}_p^\times/\mathbb{Z}_p^{\times 2}$ is a group of order $2$,
+    so it must be isomorphic to $\mathbb{Z}/(2)$, as desired.
+  \end{proof}
+
+  \item \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+    \item Determine the group structure of
+    $\mathbb{Q}_p^\times/\mathbb{Q}_p^{\times 2}$. 
+    \begin{solution}
+      \[
+        \mathbb{Q}_p^\times/\mathbb{Q}_p^{\times 2}\cong \begin{cases}
+          (\mathbb{Z}/(2))^3 & p=2 \\
+          (\mathbb{Z}/(2))^2 & p\text{ odd}.
+        \end{cases}\qedhere
+      \]
+    \end{solution}
+    \begin{proof}
+      In the case $p=2$, by Q1 we have that the multiplicative abelian group
+      $\mathbb{Q}_2^\times$ is isomorphic to the additive abelian group
+      $\mathbb{Z}\oplus\mathbb{Z}/(2)\oplus\mathbb{Z}_2^+$, so that
+      \[
+        \mathbb{Q}_2^{\times 2}
+        \cong 2(\mathbb{Z}\oplus\mathbb{Z}/(2)\oplus\mathbb{Z}_2^+)
+        \cong 2\mathbb{Z}\oplus 0\oplus 2\mathbb{Z}_2^+.
+      \]
+      Then using the fact that quotients commute with direct sums, we have
+      \[
+        \frac{\mathbb{Q}_2^\times}{\mathbb{Q}_2^{\times 2}}
+        \cong\frac{\mathbb{Z}\oplus\mathbb{Z}/(2)\oplus 2\mathbb{Z}_2^+}{2\mathbb{Z}\oplus 2(\mathbb{Z}/(2))\oplus 2\mathbb{Z}_2^+}
+        \cong \mathbb{Z}/(2)\oplus\mathbb{Z}/(2)\oplus\mathbb{Z}_2^+/2\mathbb{Z}_2^+
+        \cong(\mathbb{Z}/(2))^3,
+      \]
+      where the final isomorphism follows by Lemma 7.25. 
+
+      Similarly, in the case $p>2$, by Q1 we have that
+      $\mathbb{Q}_p^\times\cong\mathbb{Z}\oplus\mathbb{Z}/(p-1)\oplus\mathbb{Z}_p^+$,
+      so that
+      \[
+        \frac{\mathbb{Q}_p^\times}{\mathbb{Q}_p^{\times 2}}
+        \cong\frac{\mathbb{Z}\oplus \mathbb{Z}/(p-1)\oplus\mathbb{Z}_p^+}{2\mathbb{Z}\oplus 2(\mathbb{Z}/(p-1))\oplus 2\mathbb{Z}_p^+}
+        \cong \mathbb{Z}/(2)\oplus \mathbb{Z}/(2)\oplus 0,
+        \cong(\mathbb{Z}/(2))^2,
+      \]
+      where the second isomorphism follows because $p-1$ is even, so $2$
+      generates an index $2$ subgroup of $\mathbb{Z}/(p-1)$, and because $2$ is
+      a unit in $\mathbb{Z}_p$ (because $p>2$).
+    \end{proof}
+    \item How many surjections $\mathbb{Q}_p^\times\to\mathbb{Z}/2\mathbb{Z}$
+    are there?
+
+    \bigskip
+    \begin{solution}
+      There are $7$ surjections $\mathbb{Q}_p^\times\to\mathbb{Z}/2\mathbb{Z}$.
+    \end{solution}
+    \begin{proof}
+      By Q1 and the universal property of the coproduct, we have
+      \[
+        \Ab(\mathbb{Q}_p^\times,\mathbb{Z}/(2))
+        \cong\Ab(\mathbb{Z},\mathbb{Z}/(2))\times\Ab(\mathbb{Z}/(2),\mathbb{Z}/(2))\times\Ab(\mathbb{Z}_2^+,\mathbb{Z}/(2)).
+      \]
+      Since $\mathbb{Z}$ is the free abelian group on one generator, it
+      represents the forgetful functor $\Ab\to\Set$, so that
+      $\Ab(\mathbb{Z},\mathbb{Z}/(2))\cong\mathbb{Z}/(2)$ as sets.
+
+      Similarly, $\mathbb{Z}/(2)$ represents the functor sending an abelian
+      group to its set of $2$-torsion elements, and both elements of
+      $\mathbb{Z}/(2)$ are $2$-torsion, so
+      $\Ab(\mathbb{Z}/(2),\mathbb{Z}/(2))\cong\mathbb{Z}/(2)$ as sets also.
+
+      Now, we claim $\Ab(\mathbb{Z}_2^+,\mathbb{Z}/(2))$ has two elements. To
+      that end, let $\phi:\mathbb{Z}_2^+\to\mathbb{Z}/(2)$ be a nontrivial
+      homomorphism, then given $x\in\mathbb{Z}_2^+$, we have
+      $\phi(2x)=2\phi(x)=0$, so that $2\mathbb{Z}_2^+\subseteq\ker\phi$. Since
+      $2\mathbb{Z}_2^+$ is an index $2$-subgroup (by Lemma 7.25) and $\phi$ is
+      nontrivial, we must have $\ker\phi=2\mathbb{Z}_2^+$. Since a homomorphism
+      to $\mathbb{Z}/(2)$ is uniquely determined by its kernel (it either sends
+      an element to $0$ or it doesn't), we are done.
+
+      Hence it follows that $\Ab(\mathbb{Q}_p^\times,\mathbb{Z}/(2))$ contains
+      $8$ elements, so it contains $7$ nontrivial elements, and any nontrivial
+      map to $\mathbb{Z}/(2)$ is surjective. So we are done.
+    \end{proof}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

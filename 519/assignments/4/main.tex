@@ -1,0 +1,1182 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 519 Assignment 4}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{lemma}\label{Christoffel_transform_identities}
+  Let $\nabla$ be a connection on a smooth manifol $M$, and let $(U,\phi)$ and
+  $(V,\psi)$ be charts of $M$. Let $\Gamma^k_{ij}$ and
+  $\overline{\Gamma}_{ij}^k$ denote the Christoffel symbols of $\nabla$ on
+  $(U,\phi)$ and $(V,\psi)$, respectively. Then the following equation holds in
+  $U\cap V$:
+  \[\label{eq1}
+    \overline{\Gamma}_{ij}^k
+    =\sum_{\alpha,\beta,\ell=1}^{n}\Gamma_{\alpha\beta}^\ell\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\frac{\partial y^k}{\partial x^\ell}+\sum_{\beta=1}^{n}\frac{\partial^2x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}
+    \quad
+    \text{for all }1\leq i,j,k\leq n.
+  \]
+\end{lemma}
+\begin{proof}
+  Fix $1\leq i,j\leq n$, then using that
+  \[
+    \nabla\left(\frac{\partial}{\partial x^i},\frac{\partial}{\partial x^j}\right)
+    =\sum_{k=1}^{n}\Gamma^k_{ij}\frac{\partial}{\partial x^k}
+    \text{ on }U
+    \qquad\text{and}\qquad
+    \nabla\left(\frac{\partial}{\partial y^i},\frac{\partial}{\partial y^j}\right)
+    =\sum_{k=1}^{n}\overline{\Gamma}^k_{ij}\frac{\partial}{\partial y^k}
+    \text{ on }V,
+  \]
+  it follows that on $U\cap V$:
+  \begin{align*}
+    \overline{\Gamma}^k_{ij}\frac{\partial}{\partial y^k}
+    &=\nabla\left(\frac{\partial}{\partial y^i},\frac{\partial}{\partial y^j}\right) \\
+    &= \nabla\left(\frac{\partial x^\alpha}{\partial y^i}\frac{\partial}{\partial x^\alpha},\frac{\partial x^\beta}{\partial y^j}\frac{\partial}{\partial x^\beta}\right) \\
+    &=\frac{\partial x^\alpha}{\partial y^i}\left[\frac{\partial x^\beta}{\partial y^j}\nabla\left(\frac{\partial}{\partial x^\alpha},\frac{\partial}{\partial x^\beta}\right)+\frac{\partial}{\partial x^\alpha}\left(\frac{\partial x^\beta}{\partial y^j}\right)\frac{\partial}{\partial x^\beta}\right] \\
+    &=\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\Gamma^\ell_{\alpha\beta}\frac{\partial}{\partial x^\ell}+\frac{\partial x^\alpha}{\partial y^i}\frac{\partial}{\partial x^\alpha}\left(\frac{\partial x^\beta}{\partial y^j}\right)\frac{\partial}{\partial x^\beta} \\
+    &=\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\Gamma^{\ell}_{\alpha\beta}\frac{\partial y^k}{\partial x^\ell}\frac{\partial}{\partial y^k}+\frac{\partial}{\partial y^i}\left(\frac{\partial x^\beta}{\partial y^j}\right)\frac{\partial y^k}{\partial x^\beta}\frac{\partial}{\partial y^k} \\
+    &=\left[\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\frac{\partial y^k}{\partial x^\ell}\Gamma^\ell_{\alpha\beta}+\frac{\partial^2x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}\right]\frac{\partial}{\partial y^k}
+  \end{align*}
+  where each term is summed over all indices that appear in it besides $i$ or
+  $j$. The desired result follows by $\mathscr{C}^\infty$-linear independence
+  of the $\frac{\partial}{\partial y^k}$'s in $\mathfrak{X}(U\cap V)$.
+\end{proof}
+
+\begin{lemma}\label{torsion_free_iff_symmetric_Christoffel}
+  Let $M$ be a smooth manifold with a connection $\nabla$. Then the following
+  are equivalent:
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item $\nabla$ is symmetric/torsion-free (i.e., the torsion tensor
+    $T^\nabla$ vanishes everywhere).
+    \item Given a point $p\in M$, there exists a chart $(U,x^i)$ containing $p$
+    such that the Christoffel symbols of $\nabla$ in $(U,x^i)$ are symmetric
+    (i.e., $\Gamma_{ij}^k=\Gamma_{ji}^k$ for all $1\leq i,j,k\leq n$).
+    \item The Christoffel symbols of $\nabla$ are symmetric in every chart of
+    $M$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  (iii)$\implies$(ii) is obvious. (ii)$\implies$(i) and (i)$\implies$(iii)
+  follows from the coordinate formula for $T^\nabla$ in terms of the
+  Christoffel symbols proven in lecture.
+\end{proof}
+
+\begin{lemma}\label{symmetric_tangent_frame_yields_chart}
+  Let $M$ be a smooth manifold, and let $(E^i)$ be a local frame for $TM$ on a
+  open set $U\subseteq M$. Then if $[E^i,E^j]=0$ for all $1\leq i,j\leq n:=\dim
+  M$, given $p\in U$, there exists a connected open set $V\subseteq U$ with
+  $p\in V$ and functions $x^1,\ldots,x^n:V\to\mathbb{R}$ such that $(V,(x^i))$
+  is a coordinate chart, and $\frac{\partial}{\partial x^i}=E^i$ on $V$.
+\end{lemma}
+\begin{proof}
+  By restricting to a possibly smaller open set containing $p$, we may assume
+  WLOG that $U$ is simply connected. Write $(\theta^i)$ for the dual frame of
+  $T^*M|_U$ induced by the $E^i$'s, so each $\theta^i\in\Omega^1(U)$ satisfies
+  $\theta^i(E^j)=\delta_{ij}$ for all $1\leq i,j,\leq n$. Then by Proposition
+  14.29 in Lee's \emph{Smooth Manifolds}, we have
+  \[
+    (d\theta^i)(E^j,E^k)
+    =E^j(\theta^i(E^k))-E^k(\theta^i(E^j))-\theta^i([E^j,E^k]).
+  \]
+  Since $\theta^i(E^k)$ and $\theta^i(E^j)$ are constant and $[E^j,E^k]=0$, it
+  follows that $d\theta^i(E^j,E^k)=0$. Since $(E^i)$ forms a
+  $\mathscr{C}^\infty$-basis for $\Gamma(TM|_U)$ and
+  $d\theta^i:\Gamma(TM|_U)\to\mathscr{C}^\infty(U)$ is
+  $\mathscr{C}^\infty(U)$-linear, it follows that $d\theta^i\equiv 0$ for all
+  $1\leq i\leq n$. Now, since $U$ is simply connected, the deRham cohomology of
+  $U$ vanishes, so it follows that $\theta^i$ is exact, meaning we can write
+  $\theta^i=dx^i$ for some function $x^i\in\mathscr{C}^\infty(U)$. 
+
+  Now, define $\phi:=(x^1,\ldots,x^n):U\to\mathbb{R}^n$. Note that by the chain
+  rule we have
+  \[
+    d\phi_p(E^j_p)
+    =\sum_{i=1}^{n}E^j_p(x^i)\left.\frac{\partial}{\partial y^i}\right|_{\phi(p)}
+    =\sum_{i=1}^{n}dx^i(E^j)(p)\left.\frac{\partial}{\partial y^i}\right|_{\phi(p)}
+    =\sum_{i=1}^{n}\delta_{ij}\left.\frac{\partial}{\partial y^i}\right|_{\phi(p)}
+    =\left.\frac{\partial}{\partial y^j}\right|_{\phi(p)},
+  \]
+  where $(y^1,\ldots,y^n)$ denotes the standard coordinates on
+  $\mathbb{R}^n$. Hence in terms of the basis $\{E^1_p,\ldots,E^n_p\}$ for
+  $T_pU$, the map $d\phi_p:T_pU\to T_{\phi(p)}\mathbb{R}^n$ is given by the
+  identity matrix. Thus by the inverse function theorem, there exists an open
+  neighborhood $V$ of $p$ contained in $U$ such that $\phi|_V:V\to\mathbb{R}^n$
+  is a diffeomorphism onto its image. By restricting to a possibly smaller
+  subneighborhood, we may further assume WLOG that $V$ is connected. Hence
+  $(V,\phi|_V)$ is a connected neighborhood chart of $p$ contained in $U$.
+
+  It remains to show that $E^i=\frac{\partial}{\partial x^i}$ on $V$. To see
+  this, note that given $1\leq i\leq n$, we have
+  \[
+    dx^j\left(\frac{\partial}{\partial x^i}\right)
+    =\delta_{ij}
+    =\theta^j(E^i)=dx^j(E^i)
+    \quad\text{for all }1\leq j\leq n,
+  \]
+  and the $dx^j$'s form a $\mathscr{C}^\infty(V)$-basis for $\Omega^1(V)$, so
+  by nondegeneracy of the $\mathscr{C}^\infty(V)$-pairing
+  $\langle-,-\rangle:\mathfrak{X}(V)\times\Omega^1(V)\to\mathscr{C}^\infty(V)$,
+  it follows that $\frac{\partial}{\partial x^i}=E^i$, as desired.
+\end{proof}
+
+\begin{lemma}\label{flat_symmetric_implies_Christoffel_zero_cover}
+  Let $\nabla$ be a flat and torsion-free connection on $M$, then every point
+  of $M$ admits a connected neighborhood chart on which the Christoffel symbols
+  of $\nabla$ vanish.
+\end{lemma}
+\begin{proof}
+  Let $x_0\in M$, then by the proof of the corollary from Lecture 28, there
+  exists a chart $(U,(x^i))$ around $x_0$ and a local tangent frame
+  $(E^1,\ldots,E^n)$ for $TM$ over $U$ such that
+  $\nabla_{\frac{\partial}{\partial x^i}}E^j=0$ for all $1\leq i,j,\leq n:=\dim
+  M$. In particular, since $(X,Y)\mapsto\nabla_XY$ is
+  $\mathscr{C}^\infty(U)$-linear in its first argument, it follows that
+  $\nabla_XE^j=0$ for all $X\in\mathfrak{X}(U)$. Then since $\nabla$ is torsion
+  free, we have that
+  \[
+    0=T^\nabla(E^i,E^j)=\nabla_{E^i}E^j-\nabla_{E^j}E^i-[E^i,E^j]=[E^i,E^j]
+    \quad\text{for all }1\leq i,j\leq n.
+  \]
+  Hence by \autoref{symmetric_tangent_frame_yields_chart}, there exists a chart
+  $(V,(y^i))$ contained in $U$ containing $x_0$ such that
+  $E^i=\frac{\partial}{\partial y^i}$ for $1\leq i\leq n$. Moreover, writing
+  $\Gamma^k_{ij}$ for the Christoffel symbols in this chart, we have
+  \[
+    \sum_{k=1}^{n}\Gamma^k_{ij}\frac{\partial}{\partial y^k}
+    =\nabla_{\frac{\partial}{\partial y^i}}\frac{\partial}{\partial y^j}
+    =\nabla_{E^i}E^j
+    =0,
+  \]
+  so the Christoffel symbols of $\nabla$ vanish in the chart $V$, as desired.
+\end{proof}
+
+\begin{lemma}\label{second_vanish}
+  Let $U\subseteq\mathbb{R}^n$ be open and connected, and let
+  $f:U\to\mathbb{R}$ be a smooth function whose second partial derivatives all
+  vanish. Then $f$ is a polynomial of degree $1$. Explicitly, there exists some
+  $b\in \mathbb{R}$ such that
+  \[
+    f(x)=b+\sum_{i=1}^{n}\frac{\partial f}{\partial x^i}(p)x^i.
+  \]
+  for all $p\in U$.
+\end{lemma}
+\begin{proof}
+  Since the second partial derivatives of $f$ vanish, it follows that
+  $\frac{\partial f}{\partial x^i}$ is constant on the connected set $U$ for
+  all $1\leq i\leq n$. Thus fixing $p\in U$ and setting
+  $g(x):=\sum_{i=1}^{n}\frac{\partial f}{\partial x^i}(p)x^i$, we have that
+  $f-g$ is smooth and its partial derivatives all vanish, so $f-g$ is constant
+  on the connected set $U$. Thus $f=b+g$ for some $b\in\mathbb{R}$, as desired.
+\end{proof}
+
+\begin{lemma}\label{zero_christoffel_overlap_implies_affine_transition}
+  Let $(U,\phi)$ and $(V,\psi)$ be overlapping charts on a smooth $n$-manifold
+  $M$ with induced coordinates $(x^i)$ and $(y^i)$, respectively. Further
+  suppose that $U$ and $V$ are connected and
+  \[
+    \sum_{\beta=1}^{n}\frac{\partial^2x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}
+    =0
+    \quad\text{on $U\cap V$ for all }1\leq i,j,k\leq n.
+  \]
+  Then the transition function $\phi\circ\psi^{-1}$ is affine, i.e., it is of
+  the form $x\mapsto Ax+b$ for some $A\in\GL_n\mathbb{R}$ and
+  $b\in\mathbb{R}^n$.
+\end{lemma}
+\begin{proof}
+  In what follows, we write $z^1,\ldots,z^n$ for the standard coordinates on
+  $\mathbb{R}^n$.
+
+  First we claim it suffices to show that $\frac{\partial^2x^\beta}{\partial
+  y^i\partial y^j}\equiv 0$ for all $1\leq i,j,\beta\leq n$. If this held, note
+  that by unravelling definitions we'd have
+  \[
+    \frac{\partial^2x^\beta}{\partial y^i\partial y^j}
+    =\frac{\partial^2(\phi\circ\psi^{-1})^\beta}{\partial z^i\partial z^j}\circ\psi,
+  \]
+  so that the second partial derivatives of $\phi\circ\psi^{-1}:\psi(U\cap
+  V)\to\phi(U\cap V)$ vanish for all $x\in\psi(U\cap V)$. Then by
+  \autoref{second_vanish}, it follows that we could write
+  \[
+    \phi\circ\psi^{-1}(z)=b+Az,
+  \]
+  where $b\in\mathbb{R}^n$ and $A$ is the $n\times n$ real matrix whose
+  $(i,j)^\text{th}$ entry is given by the unique value achieved by the cosntant
+  function $\frac{\partial(\phi\circ\psi^{-1})^i}{\partial y^j}=\frac{\partial
+  x^i}{\partial y^j}$. I.e., $A$ is the Jacobian matrix of $\phi$ in the
+  $y^i$-coordinates, which is invertible since $\phi$ is a diffeomorphism.
+
+  Now, it remains to verify that $\frac{\partial^2x^\beta}{\partial y^i\partial
+  y^j}\equiv 0$. To see this, let $p\in U\cap V$ and $1\leq i,j\leq n$, and
+  write $v$ for the vector $\left(\frac{\partial^2 x^1}{\partial y^i\partial
+  y^j}(p),\ldots,\frac{\partial^2 x^n}{\partial
+  y^iy^j}(p)\right)\in\mathbb{R}^n$. Note it suffices to show $v=0$. To that
+  end, write $B$ for the matrix $\left(\frac{\partial y^i}{\partial
+  x^j}(p)\right)$, which is the Jacobian matrix of $\psi$ at $p$ in the
+  $x^i$-coordinates. Then we have
+  \[
+    (Bv)^k
+    =\sum_{\beta=1}^{n}\frac{\partial^2x^\beta}{\partial y^i\partial y^j}(p)\frac{\partial y^k}{\partial x^\beta}(p)
+    =0
+    \quad\text{for all }1\leq k\leq n,
+  \]
+  where the first equality follows by unravelling definitions, and the second
+  equality follows by assumption. Thus $Bv=0$. Since $\psi$ is a diffeomorphism
+  onto its image, $B$ is invertible, so it further follows that $v=0$, as
+  desired.
+\end{proof}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item An affine manifold is a manifold $M$ equipped with an atlas
+  $(U_i,\phi_i)$ whose transition functions are restrictions of affine maps:
+  \[
+    \phi_j\circ\phi_i^{-1}(x)=Ax+b,\quad A\in\GL_n(\mathbb{R}),\ b\in\mathbb{R}^n.
+  \]
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item Show that an affine manifold has a unique torsion-free flat
+    connection $\nabla$ with the property that $\nabla|_{U_i}$ coincides with
+    the pullback by $\phi_i$ of the canonical flat connection on
+    $\mathbb{R}^n$.
+    \begin{proof}
+      It suffices to prove the following statements for $M$ an affine manifold
+      with affine atlas $(U_\alpha,\phi_\alpha)$:
+      \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+        \item Given a chart $(U,\phi)$ for a manifold $M$ and a connection
+        $\nabla$ on $M$, $\nabla|_U$ coincides with the pullback by $\phi$ of
+        the canonical flat metric on $\mathbb{R}^n$ if and only if the
+        Christoffel symbols of $\nabla$ all vanish in the chart $(U,\phi)$.
+        \item The affine manifold $M$ admits a unique connection $\nabla$ with
+        the property that the Christoffel symbols of $\nabla$ vanish in the
+        $U_\alpha$'s.
+        \item Moreover, this connection $\nabla$ is torsion-free and flat.
+      \end{enumerate}
+
+      The forwards direction of statement (a) is definitionally true, it
+      essentially amounts to unravelling definitions. The backwards direction
+      follows by the uniqueness result in Lemma 2 on my HW2.
+
+      To see statement (b), by Lemma 3 on my HW2, it further suffices to prove
+      the following statement: Let $(U,\phi)$ and $(V,\psi)$ be overlapping
+      charts belonging to the affine atlas of $M$ with induced coordinates
+      $(x^i)$ and $(y^j)$, respectively. Define $\Gamma_{ij}^k:U\to \mathbb{R}$
+      and $\overline{\Gamma}_{ij}^k:V\to\mathbb{R}$ to be the zero functions
+      for all $1\leq i,j,k\leq n:=\dim M$. Then the following equation holds on
+      $U\cap V$:
+      \begin{equation}\label{eq1}
+        \overline{\Gamma}_{ij}^k
+        =\sum_{\alpha,\beta,\ell=1}^{n}\Gamma_{\alpha\beta}^\ell\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\frac{\partial y^k}{\partial x^\ell}+\sum_{\beta=1}^{n}\frac{\partial^2x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}
+        \quad
+        \text{for all }1\leq i,j,k\leq n.
+      \end{equation}
+      In order to see this, note that since the $\Gamma_{ij}^k$'s and
+      $\overline{\Gamma}_{ij}^k$'s are all zero, \eqref{eq1} becomes
+      \[
+        0=\sum_{\beta=1}^{n}\frac{\partial^2 x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}
+        \quad
+        \text{for all }1\leq i,j,k\leq n.
+      \]
+      To see this, note that since $(U,\phi)$ and $(V,\psi)$ belong to the
+      affine atlas, it follows that $\phi\circ\psi^{-1}=Ax+b:\psi(U\cap
+      V)\to\phi(U\cap V)$ for some $A=(a_{ij})\in\GL_n(\mathbb{Z})$ and
+      $b=(b^1,\ldots,b^n)\in\mathbb{R}^n$. Unravelling definitions, it follows
+      that for $1\leq \beta\leq n$, the function $x^\beta:U\cap V\to\mathbb{R}$
+      has $y$-coordinate representation
+      \[
+        x^\beta(y^1,\ldots,y^n)=b^\beta+\sum_{\ell=1}^{n}y^\ell a_{\beta\ell}.
+      \]
+      This function is a polynomial of degree $1$ in the $y^\ell$'s, so
+      $\frac{\partial x^\beta}{\partial y^i\partial y^j}=0$ for all $1\leq
+      i,j\leq n$. Thus \eqref{eq1} holds, as desired.
+
+      To see statement (c), by \autoref{torsion_free_iff_symmetric_Christoffel}
+      and the coordinate formula for the curvature tensor in terms of the
+      Christoffel symbols given in Lecture 28, since every point of $M$ has a
+      (affine) neighborhood chart in which the Christoffel symbols of $\nabla$
+      vanish.
+    \end{proof}
+    \item Conversely, show that a manifold with torsion-free flat connection is
+    an affine manifold.
+    \begin{proof}
+      Let $\mathcal{A}$ be the collection of all connected smooth charts on $M$
+      for which the Christoffel symbols of $\nabla$ vanish. The set
+      $\mathcal{A}$ forms an atlas for $M$ by
+      \autoref{flat_symmetric_implies_Christoffel_zero_cover}. It is an affine
+      atlas for $M$ by \autoref{Christoffel_transform_identities} and
+      \autoref{zero_christoffel_overlap_implies_affine_transition}.
+    \end{proof}
+    \item On the $2$-torus $\mathbb{T}^2$ with coodinates $(\theta^1,\theta^2)$
+    consider the torsion-free flat connection determined by
+    \[
+      \nabla_{\partial_{\theta^1}}\partial_{\theta^1}
+      =\partial_{\theta^2},
+      \quad
+      \nabla_{\partial_{\theta^2}}\partial_{\theta^2}
+      =\nabla_{\partial_{\theta^1}}\partial_{\theta^2}
+      =\nabla_{\partial_{\theta^2}}\partial_{\theta^1}
+      =0.
+    \]
+    Find its holonomy representation relative to a base point of your
+    choice. Is $\nabla$ the Levi-Civita connection of a Riemannian metric?
+    \begin{solution}
+      As a set, we write $\mathbb{T}^2:=(\mathbb{R}/\mathbb{Z})^2$, so two
+      pairs $(\theta_1,\theta_2)$ and $(\theta_1',\theta_2')$ represent the
+      same point of $\mathbb{T}^2$ iff
+      $\theta_1-\theta_1',\theta_2-\theta_2'\in\mathbb{Z}$. Write $x_0$ for the
+      point with coordinates $(0,0)$; recall that we have a canonical
+      isomorphism
+      \begin{align*}
+        \mathbb{Z}\oplus\mathbb{Z}&\to\pi_1(\mathbb{T}^2,x_0) \\
+        (n,m)&\mapsto[\gamma_{n,m}],
+      \end{align*}
+      where $\gamma_{n,m}:([0,1],\{0,1\})\to(\mathbb{T}^2,x_0)$ is the loop
+      given in coordinates by $\gamma_{n,m}(t)=(tn,tm)$.
+
+      Note the Christoffel symbols of $\nabla$ are all $0$ except for
+      $\Gamma_{11}^2$ which is $1$, so given a smooth curve
+      $\gamma=(\gamma^1,\gamma^2):[0,1]\to\mathbb{T}^2$ and a vector field
+      along $\gamma$:
+      \[
+        V(t)
+        =V^1(t)\left.\frac{\partial}{\partial\theta^1}\right|_{\gamma(t)}+V^2(t)\left.\frac{\partial}{\partial\theta^2}\right|_{\gamma(t)}
+      \]
+      $V$ is parallel along $\gamma$ if and only if
+      \[
+        \dot{V}^1=0 
+        \qquad\text{and}\qquad
+        \dot{V}^2+\dot\gamma^1 V^1=0.
+      \]
+      Thus given $(n,m)\in\mathbb{Z}\oplus\mathbb{Z}$ and
+      $v=v^1\frac{\partial}{\partial\theta^1}|_{x_0}+v^2\frac{\partial}{\partial\theta^2}|_{x_0}\in
+      T_{x_0}\mathbb{T}^2$, since $\dot\gamma_{n,m}^1=n$, it follows that
+      $V^1(t)=v_1$ and $V^2(t)=v_2-nv_1t$ satisfy the above differential
+      equations as well as $V^1(0)=v^1$ and $V^2(t)=v^2$, so that
+      \[
+        V(t)=v_1\left.\frac{\partial}{\partial\theta^1}\right|_{\gamma_{n,m}(t)}+(v_2-nv_1t)\left.\frac{\partial}{\partial\theta^2}\right|_{\gamma_{n,m}(t)}
+      \]
+      is parallel along $\gamma_{n,m}$ (since $\dot\gamma^1_{n,m}=n$) and
+      satisfies $V(0)=v$. Hence, in the standard coordinate representation for
+      $T_{x_0}\mathbb{T}^2\cong\mathbb{R}^2$, the parallel transport of
+      $\gamma_{n,m}$ sends $v=(v^1,v^2)\mapsto (v^1,v^2-nv_1)$. Thus the
+      holonomy representation of the connection $\nabla$ on the torus
+      $\mathbb{T}^2$ relative to the basepoint $x_0=(0,0)$ is given by
+      \begin{align*}
+        \mathbb{Z}\oplus\mathbb{Z}&\to\GL_2(\mathbb{R}) \\
+        (n,m)&\mapsto \begin{bmatrix}
+          1 & 0 \\
+          -n & 1
+        \end{bmatrix}.
+      \end{align*}
+      Note these matrices do not belong to the orthogonal group for
+      $n\notin\{0,-2$, so $\nabla$ cannot be a Levi-Civita connection, as if it
+      were then parallel transport would have to preserve the inner product by
+      Q2, and therefore the holonomy representation would need to land in
+      $O(2)$.
+    \end{solution}
+  \end{enumerate}
+
+  \pagebreak
+  \item Let $\xi=(E,\pi,M)$ be a vector bundle with a fiber metric
+  $g:=\langle-,-\rangle$, which can be viewed as a section
+  $g\in\Gamma(\otimes^2\xi^*)$. For a connection $\nabla$ in $\xi$, show that
+  the following are equivalent:
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item $\nabla$ is compatible with the metric: $\nabla g=0$.
+    \item Parallel transport $\tau_t:E_{c(0)}\to E_{c(t)}$ along any curve $c$
+    is an isometry.
+    \item For any local orthonormal frame the connection $1$-form
+    $\omega=[\omega_a^b]$ is a skew-symmetric matrix (i.e., takes values in the
+    Lie algebra $\mathfrak{s}\mathfrak{o}(r)$).
+  \end{enumerate}
+  \begin{proof}
+    Write $\widetilde{\nabla}$ for the induced connection on
+    $(\xi\otimes\xi)^*$, so $\widetilde{\nabla}$ is a map
+    $\mathfrak{X}(M)\times\Gamma((E\otimes E)^*)\to\Gamma((E\otimes
+    E)^*)$. Then unravelling definitions, given $X\in\mathfrak{X}(M)$,
+    $\alpha\in\Gamma((E\otimes E)^*)$, and $s_1,s_2\in\Gamma(E)$, we have
+    \[
+      \langle\widetilde{\nabla}_X\alpha,s_1\otimes s_2\rangle
+      =\langle\alpha,(\nabla_Xs_1)\otimes s_2\rangle+\langle\alpha,s_1\otimes(\nabla_Xs_2)\rangle-X(\langle\alpha,s_1\otimes s_2\rangle),
+    \]
+    where here $\langle-,-\rangle$ denotes the natural
+    $\mathscr{C}^\infty(M)$-pairing $\Gamma((E\otimes
+    E)^*)\times\Gamma(E\otimes E)\to\mathscr{C}^\infty(M)$ which is induced by
+    the evaluation maps on the fibers.
+
+    In particular, if $g$ is a fiber metric on $\xi$, viewed as a section of
+    $(\xi\otimes\xi)^*$, we have that for $s_1,s_2\in\Gamma(E)$, that
+    \[
+      X(g(s_1,s_2))
+      =g(\nabla_Xs_1,s_2)+g(s_1,\nabla_Xs_2)+\langle\widetilde{\nabla}_Xg,s_1\otimes s_2\rangle.
+    \]
+    By nondegeneracy of the evaluation pairing, it follows that (i) holds if
+    and only if
+    \begin{equation}\label{eq2}
+      X(g(s_1,s_2))=g(\nabla_Xs_1,s_2)+g(s_1,\nabla_Xs_2)
+      \quad\text{for all }X\in\mathfrak{X}(M)\text{ and }s_1,s_2\in\Gamma(E).
+    \end{equation}
+    Note that evaluating at a point, this equation becomes
+    \begin{equation}\label{eq3}
+      v(g(s_1,s_2))=g_p(\nabla_vs_1,s_2(p))+g_p(s_1(p),\nabla_vs_2)
+      \quad\text{for all }v\in T_pM\text{ and }s_1,s_2\in\Gamma(E).
+    \end{equation}
+
+    (i)$\implies$(ii). Let $c:[a,b]\to M$ be a smooth map and let
+    $\tau_t:E_{c(a)}\to E_{c(t)}$ denote parallel transport along $c$ at time
+    $t$. Fix $v,w\in E_{c(a)}$ and define $f:[a,b]\to M$ by
+    \[
+      f(t):=g_{c(t)}(\tau_t(v),\tau_t(w)),
+    \]
+    where $\tau_t:E_{c(a)}\to E_{c(t)}$ denotes parallel transport along $c$
+    w.r.t.\ $\nabla$. Then we wish to show that $f$ is constant. To that end,
+    let $s_v,s_w:[a,b]\to E$ denote the unique parallel sections along $c$
+    satisfying $s_v(a)=v$ and $s_w(a)=w$, respectively, so we can further write
+    \[
+      f(t)=g_{c(t)}(s_v(t),s_w(t)).
+    \]
+    Choose time-dependent sections
+    $\widetilde{s}_{v,t},\widetilde{s}_{w,t}\in\Gamma(E)$ such that
+    $\widetilde{s}_{v,t}(c(t))=s_v(t)$ and $\widetilde{s}_{w,t}(c(t))=s_w(t)$
+    for all $t\in[a,b]$, and note we can further write $f=H(t,c(t))$,
+    where $H:[a,b]\times M\to\mathbb{R}$ is the smooth function given by
+    \[
+      H(t,p)=g(\widetilde{s}_{v,t},\widetilde{s}_{w,t})(p).
+    \]
+    Then by the chain rule and the canonical decomposition of $T([a,b]\times
+    M)$ as $T([a,b])\times TM$, it follows that for $t_0\in[a,b]$,
+    \[
+      f'(t_0)
+      =\left.\frac{d}{dt}[t\mapsto g(\widetilde{s}_{v,t},\widetilde{s}_{w,t})(c(t_0))]\right|_{t_0}+(c'(t_0))([p\mapsto g(\widetilde{s}_{v,t_0},\widetilde{s}_{w,t_0})(p)]),
+    \]
+    where $c'(t_0):=dc_{t_0}(\frac{d}{dt}|_{t_0})\in T_{c(t_0)}M$. By
+    unravelling definitions, applying bilinearity of $g$ (specifically using
+    that $g_p(a,b)-g_p(a',b')=g_p(a-a',b)+g_p(a',b-b')$) and \eqref{eq3} above,
+    this becomes
+    \begin{align*}
+      f'(t)
+      &=g_{c(t_0)}\left(\left.\frac{d\widetilde{s}_{v,t}(c(t_0))}{dt}\right|_{t=t_0},\widetilde{s}_{w,t_0}(c(t_0))\right)+g_{c(t_0)}\left(\widetilde{s}_{v,t_0}(c(t_{0})),\left.\frac{d\widetilde{s}_{w,t}(c(t_0))}{dt}\right|_{t=t_0}\right) \\
+      &\color{white}=\color{black}+g_{c(t_0)}(\nabla_{c'(t_0)}\widetilde{s}_{v,t_0},\widetilde{s}_{w,t_0}(c(t_0)))+g_{c(t_0)}(\widetilde{s}_{v,t_0}(c(t_0)),\nabla_{c'(t_0)}\widetilde{s}_{w,t_0}) \\
+      &=g_{c(t_0)}\left(\left.\frac{d\widetilde{s}_{v,t}(c(t_0))}{dt}\right|_{t=t_0},s_w(t_0)\right)+g_{c(t_0)}\left(s_v(t_0),\left.\frac{d\widetilde{s}_{w,t}(c(t_0))}{dt}\right|_{t=t_0}\right) \\
+      &\color{white}=\color{black}+g_{c(t_0)}(\nabla_{c'(t_0)}\widetilde{s}_{v,t_0},s_w(t_0))+g_{c(t_0)}(s_v(t_0),\nabla_{c'(t_0)}\widetilde{s}_{w,t_0}) \\
+      &=g_{c(t_0)}\left(\left.\frac{d\widetilde{s}_{v,t}(c(t_0))}{dt}\right|_{t=t_0}+\nabla_{c'(t_0)}\widetilde{s}_{v,t_0},s_w(t_0)\right)+g_{c(t_0)}\left(s_v(t_0),\left.\frac{d\widetilde{s}_{w,t}(c(t_0))}{dt}\right|_{t=t_0}+\nabla_{c'(t_0)}\widetilde{s}_{w,t_0}\right) \\
+      &\overset{(1)}=g_{c(t_0)}(D_cs_v(t_0),s_w(t_0))+g_{c(t_0)}(s_v(t_0),D_cs_w(t_0)) \\
+      &\overset{(2)}=0+0=0,
+    \end{align*}
+    where $(1)$ follows from the formula for the covariant derivative in term
+    of time-dependent sections given in Lecture 27, and $(2)$ follows because
+    $s_v$ and $s_w$ are parallel along $c$, by definition.
+
+    (ii)$\implies$(i). It suffices to show \eqref{eq3} holds. To that end, let
+    $p\in M$, $v\in T_pM$, and $s_1,s_2\in\Gamma(E)$. Let
+    $c:(-\varepsilon,\varepsilon)\to M$ be a smooth map such that $c(0)=p$ and
+    $c'(0)=v$, and define $f:(-\varepsilon,\varepsilon)\to\mathbb{R}$ by
+    \[
+      f(t)=g(s_1,s_2)\circ c.
+    \]
+    The function $f$ is smooth as it is a composition of smooth
+    functions. Moreover, $f'(0)=(c'(0))(g(s_1,s_2))=v(g(s_1,s_2))$. Thus it
+    further suffices to show that
+    \[
+      f'(0)=g_p(\nabla_vs_1,s_2(p))+g_p(s_1(p),\nabla_vs_2(p)).
+    \]
+    Write $\tau_t:E_p\to E_{c(t)}$ for parallel transport along $c$
+    at time $t$, so $\tau_t$ is an isometry and an isomorphism for all $0\leq
+    t<\varepsilon$ by assumption. Define $u_1(t):=\tau_t^{-1}(s_1(c(t)))$ and
+    $u_2(t):=\tau_t^{-1}(s_2(c(t)))$, so that $u_1$ and $u_2$ are functions
+    $(-\varepsilon,\varepsilon)\to E_p$. Then we have that
+    \[
+      f(t)
+      =g_{c(t)}(\tau_t(u_1(t)),\tau_t(u_2(t)))
+      =g_{p}(u_1(t),u_2(t)),
+    \]
+    where the last equality follows because $\tau_t$ is an isometry. Then $f$
+    is smooth, as it is a composition of smooth functions, and an explicit
+    computation yields that
+    \[
+      f'(0)
+      =g_p(u_1'(0),u_2(0))+g_p(u_1(0),u_2'(0))
+      =g_p(u_1'(0),s_2(p))+g_p(s_1(p),u_2'(0))
+    \]
+    where the derivatives are taken in the vector space $E_p$. Hence it further
+    suffices to show that $u_1'(0)=\nabla_vs_1$ and $u_2'(0)=\nabla_vs_2$. But
+    this is clear by unravelling definitions and applying the formula
+    \[
+      \nabla_vs=\lim_{t\to 0}\frac{1}{t}(\tau_t^{-1}(s(c(t)))-s(c(0)))
+    \]
+    given in class.
+
+    (i)$\implies$(iii). Let $(e^i)_{i=1}^r$ be an orthonormal frame on a
+    trivializing open set $U$ for $E$, and write $[\omega^i_j]$ for its
+    connection $1$-form. Then given $X\in\mathfrak{X}(U)$, we have that the
+    smooth function $g(e^i,e^j)$ is constant, so that
+    \begin{align*}
+      0
+      &=X(g(e^i,e^j)) \\
+      &=g(\nabla_Xe^i,e^j)+g(e^i,\nabla_Xe^j) & \text{\eqref{eq2}} \\
+      &=g\left(\sum_{k=1}^{r}\omega^k_i(X)e^k,e^j\right)+g\left(e^i,\sum_{k=1}^{r}\omega^k_j(X)e^k\right) \\
+      &=\sum_{k=1}^{r}(\omega^k_i(X)g(e^k,e^j)+\omega^k_j(X)g(e^i,e^k)) \\
+      &=\omega^j_i(X)+\omega^i_j(X),
+    \end{align*}
+    so that $\omega^j_i=-\omega^i_j$, meaning $[\omega^i_j]$ is skew-symmetric,
+    as desired.
+
+    (iii)$\implies$(i). Note that \eqref{eq2} is an equality of smooth
+    functions, so in order to show that $\nabla$ is compatible with the metric,
+    it suffices to show that \eqref{eq2} holds locally. To that end, let $U$ be
+    a trivializing open set for $U$ with orthonormal local frame
+    $(e^i)_{i=1}^r$, and let $X\in\mathfrak{X}(U)$ and
+    $s_1,s_2\in\Gamma(U)$. Then we wish to show that
+    \[
+      X(g(s_1,s_2))=g(\nabla_Xs_1,s_2)+g(s_1,\nabla_Xs_2)
+    \]
+    on $U$. Write $s_1=\sum_{k=1}^{r}s_1^ke^k$ and
+    $s_2=\sum_{k=1}^{r}s_2^ke^k$. Write $[\omega^i_j]$ for the $1$-form matrix
+    of the connection on $U$ w.r.t.\ the local frame $(e^i)$. Then we have
+    \begin{align*}
+      g(\nabla_Xs_1,s_2)
+      &=g\left(\nabla_X\left(\sum_{k=1}^{r}s_1^ke^k\right),\sum_{\ell=1}^{r}s_2^\ell e^\ell\right) \\
+      &=\sum_{k,\ell=1}^{r}g\left(\left(s_1^k\nabla_Xe^k+X(s_1^k)e^k\right),s^\ell_2e^\ell\right) \\
+      &=\sum_{k,\ell=1}^{r}\left[s_1^ks^\ell_2g\left(\sum_{b=1}^{r}\omega^b_k(X)e^b,e^\ell\right)+X(s_1^k)s_2^\ell g(e^k,e^\ell)\right] \\
+      &=\sum_{k,\ell=1}^{r}s_1^ks_2^\ell\omega^\ell_k(X)+\sum_{k=1}^{r}X(s_1^k)s_2^k,
+    \end{align*}
+    and by symmetry we have
+    \[
+      g(s_1,\nabla_Xs_2)
+      =\sum_{k,\ell=1}^{r}s_1^ks_2^\ell\omega^k_\ell(X)+\sum_{k=1}^{r}X(s_2^k)s_1^k.
+    \]
+    Note also that by orthonormality, we have
+    \[
+      X(g(s_1,s_2))
+      =X\left(\sum_{k=1}^{r}s_1^ks_2^k\right)
+      =\sum_{k=1}^{r}\left(s_1^kX(s_2^k)+s_2^kX(s_1^k)\right).
+    \]
+    By skew-symmetry of $[\omega^i_j]$ (so $\omega^k_\ell=-\omega^\ell_k$), it
+    folllows that
+    \[
+      g(\nabla_Xs_1,s_2)+g(s_1,\nabla_Xs_2)
+      =\sum_{k=1}^{r}\left(X(s_1^k)s_2^k+X(s_2^k)s_1^k\right)
+      =X(g(s_1,s_2)),
+    \]
+    as desired.
+  \end{proof}
+
+  \pagebreak
+  \item Use the Levi-Civita connection of the Fubini-Study metric to sho w that
+  the $1$st Pontrjagin class of $\mathbb{C}\mathbb{P}^2$ is 
+  \[
+    p_1(T\mathbb{C}\mathbb{P}^2)=3\mu,
+  \]
+  where $\mu$ is the canonical orientation class of $\mathbb{C}\mathbb{P}^2$.
+  \begin{proof}
+    I give up on this problem, and in fact I am not convinced it is true. Here
+    are my notes so far, maybe I can get partial credit for this?
+
+    Let $\xi=(E,\pi,M)$ be a smooth vector bundle, and $\nabla$ a connection on
+    $\xi$. Write $R\in\Omega^2(M;\End E)=\Gamma(\Lambda^2T^*M\otimes\End E)$
+    for the curvature tensor of $\nabla$. Then Professor Fernandes defines the
+    $k^\text{th}$ Pontrjagin class by the formula
+    \[
+      p_k(\xi):=\left[\sigma_{2k}\left(\left(\frac{1}{2\pi}R\right)^{2k}\right)\right]\in H^{4k}(M)
+    \]
+    (note Professor Fernandes has a typo in his handwritten notes, he writes
+    $k$ instead of $2k$ for the exponent of $\frac{1}{2\pi}R$; for degree
+    reasons it needs to be $2k$ not $k$). Let's unravel this definition in all
+    its gory detail.
+
+    The curvature tensor
+    $R\in\Omega^2(M,\End(E)):=\Gamma(\Lambda^2(T^*M)\otimes\End(E))$ can be
+    thought of as a map
+    \begin{align*}
+      \mathfrak{X}(M)\times\mathfrak{X}(M)&\to\Gamma(\End(E))(=\Gamma(E^*\otimes E)) \\
+      (X,Y)&\mapsto R(X,Y)\in\Gamma(\End E)
+    \end{align*}
+    Then given $k\geq 1$, Professor Fernandes defines
+    \[
+      R^k\in\Omega^{2k}(M;\otimes^k\End(E))
+    \]
+    by the formula
+    \[
+      R^k(X_1,\ldots,X_{2k})
+      =\frac{1}{(2k)!}\sum_{\sigma\in S_{2k}}(-1)^\sigma R(X_{\sigma(1)},X_{\sigma(2)})\otimes\cdots\otimes R(X_{\sigma(2k-1)},X_{\sigma(2k)}).
+    \]
+    First of all, note that $R^k=\Alt(R^{\otimes k})$, in a way which I will
+    now make precise: Recall we have a bundle homomorphism
+    \[
+      \Alt:\overbrace{T^{(0,k)}M}^{=(T^*M)^{\otimes k}}\to\Lambda^kT^*M
+    \]
+    sending $\alpha\in T^{(0,k)}_pM$ to the element of $\Lambda^kT^*_pM
+    \subseteq\Hom_\mathbb{R}((T_pM)^{\otimes k},\mathbb{R})$ given by
+    \[
+      \Alt(\alpha)(v_1,\ldots,v_k)
+      =\frac{1}{k!}\sum_{\sigma\in S_k}(-1)^\sigma\alpha(v_{\sigma(1)},\ldots,v_{\sigma(k)}).
+    \]
+    (Note in particular that by definition of the wedge product, for $\omega\in
+    \Lambda^kT^*_pM\subseteq T^{(0,k)}_pM$ and $\eta\in \Lambda^\ell
+    T^*_pM\subseteq T^{(0,\ell)}_pM$, we have
+    $\Alt(\omega\otimes\eta)=\frac{k!\ell!}{(k+\ell)!}\omega\wedge\eta$.) Then
+    given a vector bundle $\xi=(E,\pi,M)$, this map induces a bundle
+    homomorphism
+    \[
+      T^{(0,k)}M\otimes E \xrightarrow{\Alt\otimes\id_E}\Lambda^kT^*M\otimes E,
+    \]
+    so taking sections we get a map
+    \[
+      \Gamma(T^{(0,k)}\otimes E)\to\Omega^k(M;E),
+    \]
+    which we also denote $\Alt$. Now, note we also have maps
+    \[
+      \Omega^\ell(M;E)\to\Gamma(T^{(0,\ell k)}M\otimes E^{\otimes k})
+      \qquad\text{sending}\qquad
+      \omega\mapsto\omega^{\otimes k}
+    \]
+    where tensor product of sections is taken pointwise. Then one can check
+    that we can write Professor Fernandes's definition as  $R^k=\Alt(R^{\otimes
+    k})$, i.e., $R^k$ is the image of $R$ under the composition of these above
+    two maps
+    \[
+      \Omega^2(M,\End(E))\xrightarrow{\omega\mapsto\omega^{\otimes k}}\Gamma(T^{(0,2k)}M\otimes \End(E)^{\otimes k})\xrightarrow{\Alt}\Omega^{2k}(M;\End(E)^{\otimes 2k})).
+    \]
+    Now, we understand what
+    $(\frac{1}{2\pi}R)^{2k}=\frac{1}{(2\pi)^{2k}}\Alt(R^{\otimes k})$ is as an
+    element of $\Omega^{4k}(M;\otimes^{2k}\End E)$. Now let's make sense of
+    what it means to apply $\sigma_{2k}$ to this gadget. 
+
+    Recall that
+    \[
+      I^k(\GL_r)=
+      \left\{
+        \begin{array}{l}
+          k\text{-multilinear symmetric} \\
+          \text{functions }P:(\Mat^{r\times r})^{\times k}\to\mathbb{R}
+        \end{array}
+      \right\}
+    \]
+    Then given $P\in I^k(\GL_r)$, Professor Fernandes defines the Chern-Weil
+    homomorphism to be the induced map
+    \[
+      P:\Omega^\bullet(M;\otimes^k\End E)\to\Omega^\bullet(M),
+    \]
+    which, given $\omega\in\Omega^\ell(M;\otimes^k\End E)$, sends $\omega$ to
+    $P(\omega)\in\Omega^\ell(M)$, which is defined to be the composition
+    \[
+      (\mathfrak{X}(M))^{\times\ell}\xrightarrow{\omega}\Gamma((\End E)^{\otimes k})\xrightarrow{``P"}\mathscr{C}^\infty(M),
+    \]
+    where the second map is defined to be the map induced by the map $(\End
+    E)^{\otimes k}\to\mathbb{R}$ sending $A_1\otimes\cdots\otimes A_k$ to
+    $P(A_1,\ldots,A_k)$ for $A_1,\ldots,A_k\in\End(E_p)$, where we are
+    identifying $A_i$'s as elements of $\mathfrak{gl}_r=\Mat^{r\times r}$ by
+    fixng an isomorphism $\End(E_p)\cong\Mat^{r\times r}$ (equivalently, we are
+    fixing a basis for $E_p$). This definition is independent of choice of
+    isomorphism, by ad-invariance of $P$ (since $P(A_1,\ldots,A_k)$ remains
+    unchanged even if we conjugate the $A_i$'s by a change-of-basis
+    matrix). One can check that this map $P:\Omega^\bullet(M;\otimes^k\End
+    E)\to\Omega^\bullet(M)$ is $\mathscr{C}^\infty(M)$-linear.
+
+    Note the exact same formula works to define an
+    $\mathscr{C}^\infty(M)$-linear map
+    \[
+      P:\Gamma(T^{(0,\bullet)}M\otimes(\End E)^{\otimes k})\to\Gamma(T^{(0,\bullet)}M)
+    \]
+    for each $P\in I^k(\GL_r)$, and one can check that the following diagram
+    commutes by multilinearity of $P$ viewed as a map $(\End E_p)^{\otimes
+    k}\to\mathbb{R}$:
+    \begin{equation}\label{eq4}
+      \begin{tikzcd}
+      {\Gamma(T^{(0,\bullet)}M\otimes(\End E)^{\otimes k})} & {\Gamma(T^{(0,\bullet)}M)} \\
+      {\Omega^\bullet(M;(\End E)^{\otimes k})} & {\Omega^\bullet(M)}
+      \arrow["P", from=1-1, to=1-2]
+      \arrow["\Alt"', from=1-1, to=2-1]
+      \arrow["\Alt", from=1-2, to=2-2]
+      \arrow["P", from=2-1, to=2-2]
+      \end{tikzcd}
+    \end{equation}
+    Thus we understand how to apply an element of $I^{2k}(\GL_r)$ to
+    $(\frac{1}{2\pi}R)^{2k}$. Now we just need to understand what $\sigma_{2k}$
+    is. First, we need to recall the relationship between homogeneous degree
+    $k$ polynomials on $\Mat^{r\times r}$ and elements of $I^{2k}(\GL_r)$:
+
+    Let $V$ be a finite dimensional vector space, then a \emph{polynomial
+    function} $\widetilde{P}:V\to\mathbb{R}$ is a function which, when written
+    in terms of coordinate functions $x^i\in V^*$ associated to a basis of $V$,
+    is a polynomial. One can verify that this definition is independent of
+    choice of basis, and moreover, if $\widetilde{P}$ is ``homogeneous'' in one
+    basis, then it is homogeneous in every basis. Then we have a bijection
+    \[
+      \left\{
+        \begin{array}{l}
+          \text{polynomial functions }\widetilde{P}:V\to\mathbb{R} \\
+          \text{that are homogeneous of degree }k
+        \end{array}
+      \right\}
+      \xrightarrow{\sim}
+      \left\{
+        \begin{array}{l}
+          k\text{-multilinear symmetric} \\
+          \text{functions }P:V^{\otimes k}\to\mathbb{R}
+        \end{array}
+      \right\}
+    \]
+    which sends $\widetilde{P}$ to its ``polarization'', which is the function
+    $P$ defined by
+    \[
+      P(v_1,\ldots,v_k)=\frac{1}{k!}\left.\frac{\partial^k}{\partial t^1\partial t^2\cdots\partial t^k}\widetilde{P}(t_1v_1+\cdots+t_kv_k)\right|_{t_1=\cdots=t_k=0}
+    \]
+    In other words, $P(v_1,\ldots,v_k)$ is equal to $\frac{1}{k!}$ times the
+    coefficient of $t_1t_2\cdots t_k$ in $\widetilde{P}(t_1v_1+\cdots+t_kv_k)$,
+    when expanded out and viewed as a polynomial in the $t_i$'s.
+
+    Now, we consider the case $V=\mathfrak{gl}_r=\Mat^{r\times r}$, then given $A\in\mathfrak{gl}_r$, we define $\widetilde{\sigma}_k(A)$ to be the coefficient of $\lambda^{r-k}$ in the characteristic polynomial of $A$, i.e.,
+    \[
+      \det(\lambda I-A)=\lambda^r+\widetilde{\sigma}_1(A)\lambda^{r-1}+\cdots+\widetilde{\sigma}_r(A).
+    \]
+    Then one can check that $A\mapsto\widetilde{\sigma}_k(A)$ is a degree $k$
+    homogeneous polynomial function $\mathfrak{gl}_r\to\mathbb{R}$. Then we
+    write $\sigma_k\in I^k(\GL_r)$ for its polarization (recall $I^k(\GL_r)$ is
+    precisely the set of symmetric $k$-multilinear maps
+    $(\mathfrak{gl}_r)^{\otimes k}\to\mathbb{R}$).
+
+    \textbf{Warning:} Professor Fernandes uses the same notation to refer to
+    the maps $\widetilde{\sigma}_{k}:\Mat^{r\times r}\to\mathbb{R}$ and
+    $\sigma_k:(\Mat^{r\times r})^{\otimes k}\to\mathbb{R}$.
+
+    Now, finally, putting all of this together, Professor Fernandes defines the
+    $k^\text{th}$ Pontrjagin class of $\xi$ to be the element
+    \[
+      p_k(\xi)
+      :=\left[\sigma_{2k}\left(\left(\frac{1}{2\pi}R\right)^{2k}\right) \right]\in H^{4k}(M).
+    \]
+
+    Let's unravel what this expression is in the case $k=1$. First, we need to
+    compute what $\sigma_{2}\left(\left(\frac{1}{2\pi}R\right)^2\right)$
+    is. Note that
+    $\left(\frac{1}{2\pi}R\right)^{2}=\frac{1}{4\pi^2}\Alt(R\otimes
+    R)\in\Omega^4(M;\otimes^2\End E)$.
+
+    Let's compute $\sigma_2\in I^2(\GL_r)$. By what we described above, given
+    $A,B\in\mathfrak{gl}_r=\Mat^{r\times r}$, $\sigma_2(A,B)$ is the $1/2$
+    times the coefficient of $st$ in the polynomial
+    \[
+      \widetilde{\sigma}_2(sA+tB).
+    \]
+    From lecture, Professor Fernandes tells us that the function
+    $\widetilde{\sigma}_2:\Mat^{r\times r}\to\mathbb{R}$ is given by
+    $\widetilde{\sigma}_2(X)=\frac{1}{2}((\tr X)^2-\tr X^2)$. Thus we have
+    \begin{align*}
+      \widetilde{\sigma}_2(sA+tB)
+      &=\frac{1}{2}((s\tr A+t\tr B)^2-(s^2\tr A^2+2st\tr(AB)+t^2\tr B^2)) \\
+      &=\frac{1}{2}(s^2((\tr A)^2-\tr A^2)+t^2((\tr B)^2-\tr B^2)+2st((\tr A)(\tr B)+\tr(AB))),
+    \end{align*}
+    so the polarization is the half of the coefficient of the $st$ term, which
+    is $\sigma_2(A,B)=\frac{1}{2}((\tr A)(\tr B)-\tr(AB))$. Thus we have
+    $p_1(\xi)$ is the class of the $4$-form
+    \begin{align*}
+      \sigma_2\left(\frac{1}{4\pi^2}\Alt(R\otimes R)\right)
+      =\frac{1}{4\pi^2}\Alt(\sigma_2(R\otimes R)),
+    \end{align*}
+    where the second equality follows since $\Alt$ commutes with $\sigma_{2k}$ (this is commutativity of \eqref{eq4}). Now, let's pick a local frame $(e^1,\ldots,e^r)$ on a trivializing open set $U$ for $E$, and write $\Omega=[\Omega^i_j]$ for the curvature matrix of $R$ relative to this frame, i.e., $\Omega^i_j\in\Omega^2(M)$ is defined by
+    \[
+      R(X,Y)e^j=\sum_{i=1}^{r}\Omega^i_j(X,Y)e^i.
+    \]
+    Then unravelling definitions, $\sigma_2(R\otimes R)$ is the element of
+    $\Omega^4(M)$ which, given $p\in M$ and $v_1,v_2,v_3,v_4\in T_pM$, is given
+    by
+    \begin{align*}
+      \sigma_2(R\otimes R)_p(v_1,v_2,v_3,v_4)
+      &=\sigma_2(R_p(v_1,v_2),R_p(v_3,v_4)) \\
+      &=\sigma_2(\Omega_p(v_1,v_2),\Omega_p(v_3,v_4)) \\
+      &=\frac{1}{2}((\tr\Omega_p(v_1,v_2))(\tr\Omega_p(v_3,v_4))-\tr(\Omega_p(v_1,v_2)\Omega_p(v_3,v_4))),
+    \end{align*}
+    where here $\Omega_p(v_1,v_2)$ and $\Omega_p(v_3,v_4)$ are honest-to-God
+    $r\times r$ real matrices!
+
+    Now, I want to trace through Tu's definition of the Pontrjagin class. First
+    we'll do some formal theory: Let $\widetilde{P}:\Mat^{r\times
+    r}\to\mathbb{R}$ be an any polynomial function. We can think of
+    $\widetilde{P}$ as an element of the $\mathbb{R}$-algebra
+    $\mathbb{R}[x^i_j:1\leq i,j\leq r]$, then the canonical map
+    $\mathbb{R}\to\mathcal{A}$ allows us to consider $\widetilde{P}$ as an
+    element of $\mathcal{A}[x^i_j:1\leq i,j\leq r]$, and therefore as a
+    function $\Mat^{r\times r}\mathcal{A}\to\mathcal{A}$.
+
+    Now, consider the $\mathbb{R}$-algebra
+    $\mathcal{A}:=\bigoplus_{i=0}^\infty\Omega^{i}(M)$ with product given as
+    the wedge product. Then given a connection $\nabla$ on a smooth vector
+    bundle $\xi=(E,\pi,M)$, its curvature tensor $R$ can locally be described
+    via its curvature matrix $\Omega=[\Omega^i_j]$, which belongs to
+    $\mathcal{A}^{r\times r}$. Then Tu defines the $k^\text{th}$ Pontrjagin
+    class of $\xi$ to be
+    \[
+      p_k(\xi)=\widetilde{\sigma}_k\left(\frac{i}{2\pi}\Omega\right).
+    \]
+
+    Let $R\in\Omega^\ell(M;\End E)$. Let $U$ be a
+    trivializing open set for $E$, and fix a local frame $(e^i)_{i=1}^r$ on $U$
+    for $E$. Let $\Omega$ denote the matrix of $R$ w.r.t.\ this frame, i.e.,
+    $\Omega=[\Omega^i_j]\in(\Omega^\ell U)^{r\times r}$ is given by the formula
+    \[
+      R(X_1,\ldots,X_\ell)e^j=\sum_{i=1}^{r}\Omega^i_j(X_1,\ldots,X_\ell)e^i.
+    \]
+    Let $\widetilde{P}\in\mathbb{R}[x^i_j:1\leq i,j\leq r]$ be a homogeneous
+    degree $2$ Ad-invariant polynomial with polarization $P\in
+    I^2(\GL_r)$. Then we claim that the following equality between elements of
+    $\Omega^{2\ell}(U)$ holds:
+    \[
+      P(\Alt(R^{\otimes 2}))=\frac{1}{6}\widetilde{P}(\Omega).
+    \]
+    Using mult-index notation, write
+    \[
+      P=\sum_{|\alpha|=2}p_\alpha x^\alpha,
+    \]
+    so each $x^\alpha$ is a degree $2$ monomial in $\mathbb{R}[x^i_j]$ and $p_\alpha\in\mathbb{R}$. Then unravelling definitions, we have
+    \[
+      \widetilde{P}(\Omega)
+      =\sum_{|\alpha|=k}p_\alpha\Omega^{\wedge\alpha},
+    \]
+    while
+    \begin{align*}
+      P(\Alt(R^{\otimes 2}))
+      &=\Alt(P(R\otimes R)) \\
+      &=\Alt(P(\Omega,\Omega)) \\
+      &=\Alt\left(\sum_{|\alpha|=k}p_\alpha\Omega^{\otimes\alpha}\right) \\
+      &=\sum_{|\alpha|=k}p_\alpha\Alt(\Omega^{\otimes\alpha}) \\
+      &=\sum_{|\alpha|=k}p_\alpha\frac{(2!)(2!)}{(2+2)!}\Omega^{\wedge\alpha} \\
+      &=\frac{1}{6}\sum_{|\alpha|=k}p_\alpha\Omega^{\wedge\alpha} \\
+      &=\frac{1}{6}\widetilde{P}(\Omega).
+    \end{align*}
+    Thus Tu's definition
+    \[
+      \widetilde{\sigma}_2\left(\frac{i}{2\pi}\Omega\right)
+      =6\sigma_2\left(\left(\frac{i}{2\pi}R\right)^2\right)
+      =-6\sigma\left(\left(\frac{1}{2\pi}R\right)^2\right),
+    \]
+    so Tu's and Professor Fernandes' definitions differ by a factor of $-6$. So
+    I am confused here.
+\end{proof}
+
+  \pagebreak
+  \item Let $\gamma_d^1=(E,\pi,\mathbb{C}\mathbb{P}^d)$ be the canonical
+  complex line bundle over $\mathbb{C}\mathbb{P}^d$:
+  \[
+    E:=\{(\gamma,v)\in\mathbb{C}\mathbb{P}^d\times\mathbb{C}^{d+1}:v\in\gamma\},
+    \quad
+    \pi(\gamma,v)=\gamma.
+  \]
+  Show that
+  \[
+    c(\gamma_d^1)=1-a, 
+  \]
+  where $a\in H^2(\mathbb{C}\mathbb{P}^d)$ is an appropriate generator.
+  \begin{proof}
+    Let $\widetilde{\iota}:\mathbb{C}^2\to\mathbb{C}^{d+1}$ denote a complex
+    linear embedding, and write
+    $\iota:\mathbb{C}\mathbb{P}^1\hookrightarrow\mathbb{C}\mathbb{P}^d$ for the
+    inclusion it induces. We claim that
+    $\iota^*\gamma_d^1=\gamma^1_1$. Supposing this were true, then by
+    functoriality of the Chern class and the computation of $c(\gamma_1^1)$
+    given in lecture, we would have
+    \[
+      1-\mu
+      =c(\gamma_1^1)
+      =c(\iota^*\gamma_d^1)
+      =\iota^*c(\gamma_d^1)
+      =\iota^*(1+c_1(\gamma_d^1))
+      =1+\iota^*(c_1(\gamma_d^1)),
+    \]
+    where $\mu\in H^2(\mathbb{C}\mathbb{P}^1)$ denotes the canonical
+    orientation of $\mathbb{C}\mathbb{P}^1$, and the second-to-last equality
+    follows because $\gamma_d^1$ is a complex line bundle, so
+    $c_k(\gamma_d^1)=0$ for $k>1$. From algebraic topology, we know that the
+    restriction map $\iota^*:H^2(\mathbb{C}\mathbb{P}^d)\to
+    H^2(\mathbb{C}\mathbb{P}^1)$ is an isomorphism. Thus by setting $a \in
+    H^2(\mathbb{C}\mathbb{P}^d)$ to be the unique class with $\iota^*(a)=\mu$,
+    the desired result would follow.
+
+    Now, to see that $\iota^*\gamma_d^1=\gamma^1_1$, by the universal property
+    of the pullback (Proposition 29.1 in Professor Fernandes' textbook), it
+    suffices to construct a vector bundle homomorphism
+    $\Phi:\gamma^1_1\to\gamma^1_d$ lying over
+    $\iota:\mathbb{C}\mathbb{P}^1\hookrightarrow\mathbb{C}\mathbb{P}^d$ which
+    induces an isomorphism on all fibers. This is straightforward: Define
+    $\Phi: E_1\to E_d$ by the rule
+    $\Phi(\gamma,v)=(\iota(\gamma),\widetilde{\iota}(v))$. Clearly $\Phi$ lies
+    over $\iota$, is smooth, and induces an isomorphism on all fibers.
+  \end{proof}
+\end{enumerate}
+
+\end{document}

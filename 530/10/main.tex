@@ -1,0 +1,817 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture} Then we have a functor mmF:calC\to\Grp
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{Im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 10}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item 5-1. Fix an $m$ and $M$. Is it necessarily true that the set of
+  algebraic integers $\alpha$ in $\mathbb{C}$ of degree $<m$ and with
+  $|\alpha|<M$ is finite?
+
+  \bigskip
+
+  \textbf{No.}
+
+  \begin{proof}
+    This is false: Consider the case $m=3$ and $M=1$. For each $n>1$, define
+    $f_n:=x^2-2nx+1$. By the quadratic formula, the roots of $f_n$ are
+    $n\pm\sqrt{n^2-1}$. Note that
+    \[
+      \alpha_n:=n-\sqrt{n^2-1}>n-\sqrt{n^2}=0,
+    \]
+    while on the other hand when $n>1$,
+    \[
+      (n-1)^2=n^2-2n+1<n^2-1\implies n-1<\sqrt{n^2-1}\implies \alpha_n<1.
+    \]
+    Note that writing $f(x)=x-\sqrt{x^2-1}$, for $x>1$ we have
+    \[
+      f'(x)=1-\frac{x}{\sqrt{x^2-1}}<1-\frac{x}{\sqrt{x^2}}=0,
+    \]
+    so the function $n\mapsto f(n)=\alpha_n$ is strictly decreasing for
+    $n>1$. Hence we've shown that the collection $\{\alpha_n:n>1\}$ is an
+    infinite collection of distinct algebraic integers of degree $<3$ and norm
+    $<1$.
+  \end{proof}
+
+  \pagebreak
+  \item 5-3. Let $\alpha$ be an element of a number field $K$. Does
+  $\Nm_{K/\mathbb{Q}}(\alpha)=\pm 1$ imply that $\alpha$ is a unit in
+  $\mathcal{O}_K$?
+
+  \bigskip
+
+  \textbf{No.}
+
+  \begin{proof}
+    Let $K=\mathbb{Q}[\sqrt{7}]$, so by Q1 on HW2 we have
+    $\mathcal{O}_K=\mathbb{Z}[\sqrt{7}]$. Then note that
+    \[
+      \Nm_{K/\mathbb{Q}}\left(\tfrac{4}{3}+\tfrac{1}{3}\sqrt{7}\right)
+      =\left(\tfrac{4}{3}\right)^2-7\left(\tfrac{1}{3}\right)^2
+      =\tfrac{16}{9}-\tfrac{7}{9}
+      =1,
+    \]
+    but clearly
+    $\tfrac{4}{3}+\tfrac{1}{3}\sqrt{7}\notin\mathbb{Z}[\sqrt{7}]=\mathcal{O}_K$.
+  \end{proof}
+
+  \pagebreak
+
+  Given a finite extension of number fields $L/K$, let $\mathfrak{d}_{L/K}$
+  denote the ideal of $\mathcal{O}_K$ generated by the set of discriminants
+  $D(\alpha_1,\ldots,\alpha_n)$ of all the bases $\alpha_1,\ldots,\alpha_n$ of
+  $L/K$ which are contained in $\mathcal{O}_K$. In particular, note that if
+  $\mathcal{O}_L$ is free as a $\mathcal{O}_K$-module and
+  $\alpha_1,\ldots,\alpha_n$ is an $\mathcal{O}_K$-basis of $\mathcal{O}_L$,
+  then $\mathfrak{d}_{L/K}$ is the principal ideal of $\mathcal{O}_K$ generated
+  by $\disc(L/K)=D(\alpha_1,\ldots,\alpha_n)$, because by Lemma 2.23, the
+  discriminant of all other bases of $L/K$ contained in $\mathcal{O}_K$ differ
+  from $D(\alpha_1,\ldots,\alpha_n)$ by the square of the determinant of a
+  matrix whose entries are in $\mathcal{O}_K$.
+
+  \begin{lemma}\label{disc_of_tower}
+    Let $M/L/K$ be a tower of finite extensions of number fields, then one has
+    the following equality of ideals in $\mathcal{O}_K$:
+    \[
+      \mathfrak{d}_{M/K}
+      =\mathfrak{d}_{L/K}^{[M:L]}\mathcal{N}_{L/K}(\mathfrak{d}_{M/L}),
+    \]
+    where $\mathcal{N}_{L/K}:\mathrm{Id}(\mathcal{O}_L)\to
+    \mathrm{Id}(\mathcal{O}_K)$ denotes the norm map defined on pg.\ 68. 
+
+    In particular, if $L/K/\mathbb{Q}$ is a finite tower of number fields with
+    $h_K=1$ (so $\mathcal{O}_L$ is free over $\mathcal{O}_K$, because
+    $\mathcal{O}_K$ is a PID), then
+    \[
+      \disc(L/\mathbb{Q})
+      =\disc(K/\mathbb{Q})^{[L:K]}\Nm_{K/\mathbb{Q}}(\disc(L/K))
+    \]
+    (recall the discriminant is really only defined up to multiplication by a
+    unit).
+  \end{lemma}
+  \begin{proof}
+    This is proven as Corollary 2.10 in
+    \href{https://link.springer.com/book/10.1007/978-3-662-03983-0}{Neukrich's
+    \emph{Algebraic Number Theory}} and I'm told it was covered in class. Also
+    I emailed Dr.\ Liu and she told me I could use it without proof.
+  \end{proof}
+
+  \begin{lemma}\label{disc_of_composite}
+    Let $K_1$ and $K_2$ be two number fields, and define $F:=K_1\cdot K_2$ to be their compositum over $\mathbb{Q}$. Assume that $[F:\mathbb{Q}]=[K_1:\mathbb{Q}][K_2:\mathbb{Q}]$ and that $\disc(K_1/\mathbb{Q})$ and $\disc(K_2/\mathbb{Q})$ are coprime. Then
+    \[
+      \disc(F/\mathbb{Q})=\disc(K_1/\mathbb{Q})^{[K_1:\mathbb{Q}]}\disc(K_2/\mathbb{Q})^{[K_2:\mathbb{Q}]}.
+    \]
+  \end{lemma}
+  \begin{proof}
+    \href{https://math.stanford.edu/~conrad/154Page/handouts/disccomposite.pdf}{Here
+    is a proof I found online of this fact}. Dr.\ Liu told me I could use this
+    fact on my homework without proof.
+  \end{proof}
+
+  \item Let $K$ be a number field of degree $n$ over $\mathbb{Q}$ and recall the Minkowkski constant is
+  \[
+    B_K:=\frac{n!}{n^n}\left(\frac{4}{\pi}\right)^{r_2}\sqrt{|\Delta_K|}.
+  \]
+  Let $h_K$ be the class number of $K$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item A prime ideal $\mathfrak{p}$ of $\mathcal{O}_K$ is called
+    \emph{inert} if $\#(\mathcal{O}_K/\mathfrak{p})=p^n$, where $p$ is the
+    prime of $\mathbb{Z}$ lying below $\mathfrak{p}$. Prove that if a prime is
+    inert then it is principal.
+    \begin{proof}
+      We prove the following stronger statement: A prime ideal $\mathfrak{p}$
+      of $\mathcal{O}_K$ is inert if and only if $\mathfrak{p}=p\mathcal{O}_K$,
+      where $(p)=\mathfrak{p}\cap\mathbb{Z}$.
+
+      First, let $\mathfrak{p}$ be an inert prime ideal of $\mathcal{O}_K$
+      lying over $p$, so that the residue class degree
+      $f(\mathfrak{p}/p)=[\mathcal{O}_K/\mathfrak{p}:\mathbb{F}_p]$ of
+      $\mathfrak{p}$ equals $n$. Then by my Lemma 1 on my HW4, we can write
+      $p\mathcal{O}_K=\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_g^{e_g}$ where
+      $\mathfrak{p}_1=\mathfrak{p}$ (so $g\geq 1$ and the $e_j$'s are $\geq
+      1$). Writing $f_i:=[\mathcal{O}_K/\mathfrak{p}_i:\mathbb{F}_p]$, by
+      Theorem 3.34 we have
+      \[
+        n=\sum_{i=1}^{g}e_if_i=e_1n+\sum_{i=2}^{g}e_if_i.
+      \]
+      Since each $f_i,e_i\geq 1$, it follows that necessarily $g=1$ and
+      $e_1=1$, meaning
+      \[
+        \mathfrak{p}=p\mathcal{O}_K.
+      \]
+
+      On the other hand, suppose $\mathfrak{p}\leq\mathcal{O}_K$ is prime and
+      $\mathfrak{p}=p\mathcal{O}_K$. Then by Theorem 3.34 again, we must have
+      that $f(\mathfrak{p}/p)=n$, so $\mathfrak{p}$ is inert.
+    \end{proof}
+
+    \item Prove that if $\mathcal{O}_K$ contains no prime ideals $\mathfrak{p}$
+    of norm $\mathbb{N}\mathfrak{p}\leq B_K$ other than inert primes, then
+    $h_K=1$. Then show that when $K$ is an imaginary quadratic field, the
+    converse also holds.
+    \begin{proof}
+      By Theorem 4.3, the ideal class group of $K$ admits a set of
+      representatives for the ideal class group of $K$ consisting of integral
+      ideals $\mathfrak{a}$ with $\mathbb{N}\mathfrak{a}\leq B_K$. Thus it
+      suffices to show that any such ideal is principal, as then it would
+      follow by definition that $h_K=1$.
+
+      To that end, fix such an $\mathfrak{a}$. Factoring $\mathfrak{a}$ into
+      primes as $\mathfrak{a}=\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_g^{e_g}$,
+      we have
+      \[
+        B_K
+        \geq\mathbb{N}\mathfrak{a}
+        =\mathbb{N}(\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_g^{e_g})
+        =(\mathbb{N}\mathfrak{p}_1)^{e_1}\cdots(\mathbb{N}\mathfrak{p}_g)^{e_g}
+      \]
+      (where the final equality follows by Proposition 4.2(a)). Each
+      $\mathbb{N}\mathfrak{p}_j=(\mathcal{O}_K:\mathfrak{p}_j)\geq 1$ by
+      definition, so it follows that $\mathbb{N}\mathfrak{p}_j\leq B_k$ for
+      each $1\leq j\leq g$. Hence by assumption and part (a), each
+      $\mathfrak{p}_j$ is principal, so that $\mathfrak{a}$ is principal also.
+
+      On the other hand, suppose $K$ is an imaginary quadratic field extension
+      of $\mathbb{Q}$, so we can write $K=\mathbb{Q}[\sqrt{-d}]$ for some
+      squarefree integer $d\geq 1$ (where by convention $1$ is
+      squarefree). Suppose $h_K=1$. We can write
+      $\mathcal{O}_K=\mathbb{Z}[\omega]$, where
+      \[
+        \omega=\begin{cases}
+          \sqrt{-d} & -d\not\equiv 1\bmod 4 \\
+          \frac{1+\sqrt{-d}}{2} & -d\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Let $\mathfrak{p}$ be a prime of $\mathcal{O}_K$ lying over
+      $p\in\mathbb{Z}$ with
+      \[
+        \mathbb{N}\mathfrak{p}
+        \leq B_K
+        =\frac{2!}{2^2}\frac{4}{\pi}\sqrt{|\Delta_K|}
+        =\begin{cases}
+          \frac{4}{\pi}\sqrt{d} & -d\not\equiv 1\bmod 4 \\
+          \frac{2}{\pi}\sqrt{d} & -d\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Then we wish to show that
+      $\mathbb{N}\mathfrak{p}=[\mathcal{O}_K:\mathfrak{p}]=p^2$, or
+      equivalently, that
+      $f(\mathfrak{p}/p)=[\mathcal{O}_K/\mathfrak{p}:\mathbb{F}_p]=2$. Note
+      that by Theorem 3.34 and a straightforward examination of possible cases,
+      we must have that $f(\mathfrak{p}/p)$ is either $1$ or $2$. Thus in what
+      follows, we may suppose for the sake of a contradiction that
+      $f(\mathfrak{p}/p)=1$, so $\mathbb{N}\mathfrak{p}=p$.
+
+      First of all, since $h_K=1$ we know that $\mathcal{O}_K$ is a PID, so we
+      can write $\mathfrak{p}=\alpha\mathcal{O}_K$ for some $\alpha=a+b\omega$
+      with $a,b\in\mathbb{Z}$. Then by Proposition 4.2(a) and the commutativity
+      of the diagram labelled (14) on pg.\ 68, we have that
+      $(\Nm_{K/\mathbb{Q}}(\alpha))=(\mathbb{N}\mathfrak{p})$ as ideals in
+      $\mathbb{Z}$. Note that unravelling definitions, since
+      $\alpha=a+b\omega$, we have
+      \begin{align*}
+        \Nm_{K/\mathbb{Q}}(\alpha)
+        &=\begin{cases}
+          \Nm_{K/\mathbb{Q}}(a+b \sqrt{-d}) & -d\not\equiv 1\bmod 4 \\
+          \Nm_{K/\mathbb{Q}}((a+\tfrac{b}{2})+\tfrac{b}{2}\sqrt{-d}) & -d\equiv 1\bmod 4
+        \end{cases} \\
+        &=\begin{cases}
+          a^2+db^2 & -d\not\equiv 1\bmod 4 \\
+          (a+\tfrac{b}{2})^2+d\frac{b^2}{4} & -d\equiv 1\bmod 4.
+        \end{cases}
+      \end{align*}
+      Note since $\Nm_{K/\mathbb{Q}}(\alpha)$ and $\mathbb{N}\mathfrak{p}=p$
+      are both nonnegative and generate the same ideal of $\mathbb{Z}$, they
+      are necessairly equal.
+
+      \textbf{Case 1.} $-d\not\equiv 1\bmod 4$. If $b=0$, then we get that
+      $p=a^2+db^2=a^2$, a contradiction of primality of $p$. On the other hand,
+      suppose $b\neq 0$, then we have
+      \[
+        d\leq a^2+db^2=\mathbb{N}\mathfrak{p}\leq \frac{4}{\pi}\sqrt{d}
+        \implies \sqrt{d}\leq \frac{4}{\pi}
+        \implies d\leq\left(\frac{4}{\pi}\right)^2<2.
+      \]
+      Thus we must have $d=1$. But when $d=1$, we have
+      $B_K=\frac{4}{\pi}\sqrt{1}\approx 1.273$, so it is impossible that
+      $\mathbb{N}\mathfrak{p}\leq B_K$.
+
+      \textbf{Case 2.} $-d\equiv 1\bmod 4$. If $b=0$, then again we get
+      $p=(a+\tfrac{b}{2})^2+d\tfrac{b^2}{4}=a^2$, a contradiction. If $b\neq
+      0$, then we have
+      \[
+        \frac{d}{4}
+        \leq(a+\tfrac{b}{2})^2+d\tfrac{b^2}{4}
+        =\mathbb{N}\mathfrak{p}
+        \leq\frac{2}{\pi}\sqrt{d}
+        \implies
+        \sqrt{d}
+        \leq\frac{8}{\pi}
+        \implies
+        d
+        \leq \left(\frac{8}{\pi}\right)^2
+        <7.
+      \]
+      The only squarefree integer $d$ with $1\leq d<7$ and $-d\equiv 1\bmod 4$
+      is $d=3$. But then we can directly compute
+      $B_K=\frac{2}{\pi}\sqrt{3}\approx 1.103$, so it is impossible that
+      $\mathbb{N}\mathfrak{p}\leq B_K$.
+    \end{proof}
+    \item Let $K$ be an imaginary quadratic field. Show that if $h_K=1$ then
+    $|\Delta_K|$ is a power of $2$ or is a prime congruent to $3$ mod $4$.
+    \begin{proof}
+      Write $K=\mathbb{Q}(\sqrt{-d})$ for some squarefree $d\geq 1$ (where by
+      convention $1$ is squarefree). Then we claim that $h_K=1$ can only hold
+      provided $d$ is one of the following:
+      \begin{itemize}
+        \item $d=1$.
+        \item $d=2$.
+        \item $-d\equiv 1\bmod 4$ and $d$ is prime.
+      \end{itemize}
+      Note this will give the desired result, as when $d\in\{1,2\}$,
+      $\mathbb{Q}(\sqrt{-d})$ has discriminant $-4d\in\{-4,-8\}$, while when
+      $-d\equiv 1\bmod 4$ and $d$ is prime, $\mathbb{Q}(\sqrt{-d})$ has
+      discriminant $-d$, so $|\Delta_K|=d\equiv 3\bmod 4$.
+
+      To that end, suppose $d$ is squarefree and not of the above form, so
+      $d>2$ and at least one of ($d$ is composite) or ($-d\not\equiv 1\bmod 4$)
+      holds. Then we wish to show $h_K\neq 1$. Let
+      $K=\mathbb{Q}(\sqrt{-d})$. Write $\mathcal{O}_K=\mathbb{Z}[\omega]$,
+      where
+      \[
+        \omega=\begin{cases}
+          \sqrt{-d} & -d\not\equiv 1\bmod 4 \\
+          \frac{1+\sqrt{-d}}{2} & -d\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Write $f$ for the minimal polynomial of $\omega$, so that
+      \[
+        f=\begin{cases}
+          x^2+d & -d\not\equiv 1\bmod 4 \\
+          x^2-x+\frac{d+1}{4} & -d\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Write $B_K$ for the Minkowski bound of $K$, so
+      \[
+        B_K=\begin{cases}
+          \frac{4}{\pi}\sqrt{d} & -d\not\equiv 1\bmod 4 \\
+          \frac{2}{\pi}\sqrt{d} & -d\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      Note that if there exists a prime number $p\leq B_K$ such that $f$ has a root mod $p$, 
+      %Indeed, if $h_K\neq 1$, then by parts (1) and (2), there exists a prime ideal $\mathfrak{p}\leq \mathcal{O}_K$ lying over some prime $p\in\mathbb{Z}$ with $\mathbb{N}\mathfrak{p}\leq B_K$ and $\mathfrak{p}\neq p\mathcal{O}_K$, so that by Theorem 3.41 $f$ has a root mod $p$. Moreover $B_K\geq \mathbb{N}\mathfrak{p}=p^{f(\mathfrak{p}/p)}\geq p$. 
+      then we can factor $f\equiv (x-a)(x-b)\bmod p$, in which case by Theorem
+      3.41 we have $p\mathcal{O}_K$ has prime factorization
+      $(p,\omega-a)(p,\omega-b)$ in $\mathcal{O}_K$, say
+      $\mathfrak{p}:=(p,\omega-a)$. By Theorem 3.41, it follows that
+      $f(\mathfrak{p}/p)=1$, so that $\mathbb{N}\mathfrak{p}=p$, and therefore
+      $\mathfrak{p}$ is not inert, meaning $h_K\neq 1$ by part (2). Hence it
+      suffices to find such a $p$.
+
+      \textbf{Case 1.} First suppose $d$ is squarefree, composite, and
+      $-d\not\equiv 1\bmod 4$. Let $p$ be the smallest prime factor of $d$,
+      then it follows $p^2\leq d$ because $d$ is composite, so that
+      $p\leq\sqrt{d}\leq \frac{4}{\pi}\sqrt{d}=B_K$, and $0$ is a mod $p$ root
+      of $f=x^2+d$, so we would be done.
+
+      \textbf{Case 2.} Suppose $d$ is squarefree, prime, and $-d\not\equiv
+      1\bmod 4$. Note since $d\geq 3$ we have
+      \[
+        B_K
+        =\frac{4}{\pi}\sqrt{d}
+        \geq\frac{4}{\pi}\sqrt{3}
+        \approx 2.2053
+        >2.
+      \]
+      Then since $d\geq 3$ is prime, $d$ is odd, so $1$ is a root of $x^2+d$
+      mod $2$ and $2\leq B_K$, so we're done.
+
+      \textbf{Case 3.} Suppose $d$ is composite, squarefree, and $-d\equiv
+      1\bmod 4$. Note that since $d\equiv 3\bmod 4$, it is a product of odd
+      primes, at least one of which must satisfy $p\equiv 3\bmod 4$. Write
+      $d=pm$ for such a $p$ and $m>0$. Note that necessarily $m$ is squarefree
+      with $m\equiv 1\bmod 4$.
+
+      Suppose for the sake of a contradiction that $h_K=1$. By class field
+      theory, it follows that $K$ is its own Hilbert class field, so in order
+      to reach a contradiction it suffices to show that $K$ admits a nontrivial
+      unramified abelian extension.
+
+      To that end, define
+      $L:=K(\sqrt{-p})=\mathbb{Q}(\sqrt{-p},\sqrt{m})$. Note $x^2+p$ is
+      irreducible over $K=\mathbb{Q}(\sqrt{-d})$: If, for the sake of a
+      contradiction, there existed $x+y\sqrt{-d}\in K$ satisfying this
+      polynomial (so $x,y\in\mathbb{Q}$), then we'd have
+      \[
+        0
+        =x^2+2xy\sqrt{-d}-dy^2+p
+        \implies
+        \begin{cases}
+          2xy = 0 \\
+          dy^2-x^2=p.
+        \end{cases}
+      \]
+      Note the first equation yields either $x=0$ or $y=0$, but then the second
+      equation would yield that $p$ is composite or $p\leq 0$, a
+      contradiction. Thus $L$ is the splitting field of the $K$-irreducible
+      polynomial $x^2+p$ over $K$, so that $L/K$ is an abelian extension of
+      degree $2$.
+
+      Note we can write $L=K_1\cdot K_2$ where $K_1:=\mathbb{Q}(\sqrt{-p})$ and
+      $K_2:=\mathbb{Q}(\sqrt{m})$. Since $-p,m\equiv 1\bmod 4$, it follows that
+      $\disc(K_1/\mathbb{Q})=-p$ and $\disc(K_2/\mathbb{Q})=m$. These are
+      coprime since they are distinct factors of the squarefree number
+      $d$. Moreover note that
+      \[
+        [L:\mathbb{Q}]=[L:K][K:\mathbb{Q}]=4=[K_1:\mathbb{Q}][K_2:\mathbb{Q}].
+      \]
+      Hence by \autoref{disc_of_composite}, we have that
+      $\disc(L/\mathbb{Q})=p^2m^2=d^2$. Since $h_K=1$ by assumption, by
+      \autoref{disc_of_tower} we have
+      \[
+        d^2=d^2\Nm_{K/\mathbb{Q}}(\disc(L/K)),
+      \]
+      so that necessarily $\Nm_{K/\mathbb{Q}}(\disc(L/K))=1$, so by Lemma 5.2,
+      $\disc(L/K)$ is a unit in $\mathcal{O}_K$. Hence $L/K$ is an unramified
+      abelian extension by Theorem 3.35; we get the desired contradiction.
+%
+%      \textbf{Case 3.} Suppose $d$ is composite with at least three prime
+%      factors, squarefree, and $-d\equiv 1\bmod 4$. Let $p$ be the minimal
+%      prime factor of $d$, and note that $p\geq 3$ since $d$ is odd. Then we
+%      have
+%      \[
+%        3p^2
+%        \leq p^3<d
+%        \implies 
+%        p
+%        \leq\frac{1}{\sqrt{3}}\sqrt{d}
+%        <\frac{2}{\pi}\sqrt{d}
+%        =B_K
+%      \]
+%      (where the final inequality follows because $1/\sqrt{3}\approx0.577$ is
+%      less than $2/\pi\approx0.637$). Thus it suffices to show that $f=x^2-x+n$
+%      has a root mod $p$. Since $p$ is odd, $2$ is invertible mod $p$, so there
+%      exists some $k\in\mathbb{Z}$ such that $2k\equiv 1\bmod p$. Then we have
+%      \[
+%        4f(k)
+%        =4\left(k^2-k+\frac{d+1}{4}\right)
+%        =(2k-1)^2+d\equiv 0\bmod p,
+%      \]
+%      since $p$ divides both $2k-1$ and $d$. Since $4$ is invertible mod $p$
+%      (again since $p$ is odd), it follows that $k$ is a root of $f$ mod $p$,
+%      as desired.
+%
+%      \textbf{Case 4.} Suppose $d=pq$ is a product of two distinct primes $p$
+%      and $q$ and $-d\equiv 1\bmod 4$ (so $p$ and $q$ are both odd, and
+%      $\{p,q\}\equiv\{1,3\}\bmod 4$; let $p$ be the prime with $p\equiv 3\bmod
+%      4$, so $q\equiv 1\bmod 4$). Suppose for the sake of a contradiction that
+%      $h_K=1$. By class field theory, it follows that $K$ is its own Hilbert
+%      class field, so in order to reach a contradiction it suffices to show
+%      that $K$ admits a nontrivial unramified abelian extension. 
+%
+%      To that end, define
+%      $L:=K(\sqrt{-p})=\mathbb{Q}(\sqrt{-p},\sqrt{q})$. Note $x^2+p$ is
+%      irreducible over $K=\mathbb{Q}(\sqrt{-pq})$: If, for the sake of a
+%      contradiction, there existed $x+y\sqrt{-pq}\in K$ satisfying this
+%      polynomial for some $x,y\in\mathbb{Q}$, then we'd have
+%      \[
+%        0=x^2+2xy\sqrt{-pq}-pqy^2+p\implies \begin{cases}
+%          2xy = 0 \\
+%          pqy^2-x^2=p.
+%        \end{cases}
+%      \]
+%      Note that $2xy=0$ implies that either $x$ or $y$ is zero, but by the
+%      second condition this would yield that $p$ is composite, a
+%      contradiction. Thus $L$ is the splitting field of $x^2+p$ over $K$, so
+%      $L/K$ is a degree $2$ abelian extension.
+%
+%      Note we can write $L=K_1\cdot K_2$, where $K_1:=\mathbb{Q}(\sqrt{-p})$
+%      and $K_2:=\mathbb{Q}(\sqrt{q})$. Since $-p,q\equiv 1\bmod 4$, we have
+%      $\disc(K_1/\mathbb{Q})=-p$ and $\disc(K_2/\mathbb{Q})=q$ are coprime,
+%      since $p$ and $q$ are distinct. Moreover note we have
+%      $[L:\mathbb{Q}]=[L:K][K:\mathbb{Q}]=4=[K_1:\mathbb{Q}][K_2:\mathbb{Q}]$. Hence
+%      by \autoref{disc_of_composite}, we have
+%      $\disc(L/\mathbb{Q})=p^2q^2$. Note $\mathcal{O}_K$ is a PID since
+%      $h_K=1$, so by \autoref{disc_of_tower}, we have
+%      \[
+%        \disc(L/\mathbb{Q})
+%        =\pm\disc(K/\mathbb{Q})^2\Nm_{K/\mathbb{Q}}(\disc(L/K)).
+%      \]
+%      Plugging in that $\disc(L/\mathbb{Q})=p^2q^2$ and
+%      $\disc(K/\mathbb{Q})=-pq$, we get
+%      \[
+%        p^2q^2=\pm p^2q^2\Nm_{K/\mathbb{Q}}(\disc(L/K)),
+%      \]
+%      so that necessarily $\Nm_{K/\mathbb{Q}}(\disc(L/K))=\pm 1$. By Lemma 5.2,
+%      $\disc(L/K)$ is a unit in $\mathcal{O}_K$. Hence $L/K$ is an unramified
+%      abelian extension by Theorem 3.35; we get the desired contradiction.
+    \end{proof}
+
+    \item Determine all imaginary quadratic fields $K$ of class number $1$ with
+    $|\Delta_K|<200$. (You may use the result from class field theory: $\Cl(K)$
+    is isomorphic to the Galois group of the maximal unramified abelian
+    extension of $K$).
+    
+    \bigskip
+
+    They are $\mathbb{Q}(\sqrt{-d})$ for $d=1,2,3,7,11,19,43,67,163$.
+
+    \begin{proof}
+      Let $d\geq 1$ be squarefree, and let $K=\mathbb{Q}(\sqrt{-d})$ with
+      $h_K=1$ and $|\Delta_K|<200$. By part (3), since $h_K=1$, either $d=1$,
+      $d=2$, or $d$ is prime and $-d\equiv 1\bmod 4$. In the latter case,
+      $\Delta_K=-d$, while $\Delta_K=-4d$ for $d=1$ or $d=2$. Thus the
+      possibilities for $d$ are
+      \[
+        1,2, 3, 7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83, 103, 107, 127,
+        131, 139, 151, 163, 167, 179, 191, 199.
+      \]
+      Write $\mathcal{O}_K=\mathbb{Z}[\omega]$, where
+      $\omega$ has minimal polynomial
+      \[
+        f=\begin{cases}
+          x^2+d & -d\not\equiv 1\bmod 4 \\
+          x^2-x+\frac{d+1}{4} & -d\equiv 1\bmod 4.
+        \end{cases}
+      \]
+      By part (2), we know that $h_K=1$ if and only if every prime ideal
+      $\mathfrak{p}\leq\mathcal{O}_K$ with $\mathbb{N}\mathfrak{p}\leq B_K$ is
+      inert (meaning $f(\mathfrak{p}/p)=2$). By part (1), this holds if and
+      only if $\mathfrak{p}=p\mathcal{O}_K$, which in turn holds if and only if
+      $f$ has no roots modulo $p$, by Theorem 3.41. Thus
+      \[
+        h_K=1\iff\text{there exists a prime }p\leq B_K\text{ such that }f\text{ has a root mod }p.
+      \]
+      In the case $d=1$ or $d=2$, the Minkowski bound is
+      $\frac{4}{\pi}\sqrt{2}<2$, and there are no primes $<2$, so the condition
+      vacuously holds --- $h_K=1$ for $K=\mathbb{Q}(\sqrt{-2})$ and
+      $K=\mathbb{Q}(\sqrt{-1})$.
+
+      Now, for the remaining cases, we have $-d\equiv 1\bmod 4$, so that
+      setting $n:=\frac{d+1}{4}$, we have $f=x^2-x+n$. 
+
+      In the case $d$ is one of $23$, $31$, $47$, $71$, $79$, $103$, $127$,
+      $151$, $167$, $191$, or $199$, $B_K\geq\frac{2}{\pi}\sqrt{23}\approx
+      3.053>2$ and $n$ is even, so $0$ is a mod $2$ root of $f$, meaning
+      $h_K\neq 1$ for any of these $d$'s.
+
+      In the case $d$ is one of $59$, $83$, $107$, $131$, or $179$, $n$ is a
+      multiple of $3$ and $B_K\geq\frac{2}{\pi}\sqrt{59}\approx 4.890>3$, so
+      $h_K\neq 1$ for any of these $d$'s.
+
+      For $d=139$, $n=35$ which is a multiple of $5$, and $B_K\approx 7.506>
+      5$, so $h_K\neq 1$ when $d=139$.
+
+      Thus we've shown $d$ must be one of
+      \[
+        1,2,3,7,11,19,43,67,163.
+      \]
+      We claim that $h_K=1$ for all of these $d$'s. We've already shown this is
+      true when $d=1$ or $d=2$. For the rest, we use manual inspection, and we
+      show that there does not exist any primes $p\leq B_K$ such that $x^2-x+n$
+      has a root mod $p$.
+
+      When $d=3$ or $d=7$, $B_K\leq\frac{2}{\pi}\sqrt{7}\approx 1.684<2$, so
+      we're done.
+
+      Note for $d=11,19,43,67,163$, $n$ is odd, so that $x^2-x+n$ has no roots
+      mod $2$, so for the remaining cases we're looking for $p$ prime with
+      $3\leq p\leq B_K$.
+
+      When $d=11$ or $d=19$, we have
+      $B_K\leq\frac{2}{\pi}\sqrt{19}\approx2.775<3$, so we're done.
+
+      When $d=43$, we have $n=11$ and $B_K\approx 4.175$, so the only
+      possibility is $p=3$. But one can directly check that $x^2-x+11$ has no
+      roots mod $3$.
+
+      When $d=67$, we have $n=17$ and $B_K\approx 5.211$, so the only
+      possibilities are $p=3$ or $p=5$. One can directly check that $x^2-x+17$
+      has no roots modulo $3$ or $5$.
+
+      When $d=163$, we have $n=41$ and $B_K\approx 8.128$, so the only
+      possibilities are $p=3$, $p=5$, or $p=7$. One can directly check that
+      $x^2-x+41$ has no roots modulo $3$, $5$, or $7$.
+  \end{proof}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

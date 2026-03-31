@@ -1,0 +1,728 @@
+\documentclass[openany, amssymb]{amsart}
+\usepackage{mathrsfs,comment}
+\usepackage[margin=1.3333333333in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage[all,arc,2cell]{xy}
+\usepackage{enumerate}
+
+%%%% ADDED
+
+\usepackage{thmtools}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{todonotes}
+\usepackage{tikz-3dplot}
+\usepackage{quiver}
+\usepackage{eucal}[mathcal]
+\usepackage{enumitem}
+\usepackage{subfiles}
+%\usepackage{parskip}
+
+%%%
+
+%%% hyperref stuff is taken from AGT style file
+\usepackage{hyperref}  
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+  
+%\let\fullref\autoref
+%%
+%%  \autoref is very crude.  It uses counters to distinguish environments
+%%  so that if say {lemma} uses the {theorem} counter, then autrorefs
+%%  which should come out Lemma X.Y in fact come out Theorem X.Y.  To
+%%  correct this give each its own counter eg:
+%%                 \newtheorem{theorem}{Theorem}[section]
+%%                 \newtheorem{lemma}{Lemma}[section]
+%%  and then equate the counters by commands like:
+%%                 \makeatletter
+%%                   \let\c@lemma\c@theorem
+%%                  \makeatother
+%%
+%%  To work correctly the environment name must have a corrresponding 
+%%  \XXXautorefname defined.  The following command does the job:
+%%
+%\def\makeautorefname#1#2{\expandafter\def\csname#1autorefname\endcsname{#2}}
+%%
+%%  Some standard autorefnames.  If the environment name for an autoref 
+%%  you need is not listed below, add a similar line to your TeX file:
+%%  
+%%\makeautorefname{equation}{Equation}%
+%\def\equationautorefname~#1\null{(#1)\null}
+%\makeautorefname{footnote}{footnote}%
+%\makeautorefname{item}{item}%
+%\makeautorefname{figure}{Figure}%
+%\makeautorefname{table}{Table}%
+%\makeautorefname{part}{Part}%
+%\makeautorefname{appendix}{Appendix}%
+%\makeautorefname{chapter}{Chapter}%
+%\makeautorefname{section}{Section}%
+%\makeautorefname{subsection}{Section}%
+%\makeautorefname{subsubsection}{Section}%
+%\makeautorefname{theorem}{Theorem}%
+%\makeautorefname{thm}{Theorem}%
+%\makeautorefname{cor}{Corollary}%
+%\makeautorefname{lem}{Lemma}%
+%\makeautorefname{prop}{Proposition}%
+%\makeautorefname{pro}{Property}
+%\makeautorefname{conj}{Conjecture}%
+%\makeautorefname{defn}{Definition}%
+%\makeautorefname{notn}{Notation}
+%\makeautorefname{notns}{Notations}
+%\makeautorefname{rem}{Remark}%
+%\makeautorefname{quest}{Question}%
+%\makeautorefname{exmp}{Example}%
+%\makeautorefname{ax}{Axiom}%
+%\makeautorefname{claim}{Claim}%
+%\makeautorefname{ass}{Assumption}%
+%\makeautorefname{asss}{Assumptions}%
+%\makeautorefname{con}{Construction}%
+%\makeautorefname{prob}{Problem}%
+%\makeautorefname{warn}{Warning}%
+%\makeautorefname{obs}{Observation}%
+%\makeautorefname{conv}{Convention}%
+%
+%
+%%
+%%                  *** End of hyperref stuff ***
+%
+%%theoremstyle{plain} --- default
+%\newtheorem{thm}{Theorem}[section]
+%\newtheorem{cor}{Corollary}[section]
+%\newtheorem{prop}{Proposition}[section]
+%\newtheorem{lem}{Lemma}[section]
+%\newtheorem{prob}{Problem}[section]
+%\newtheorem{conj}{Conjecture}[section]
+%%\newtheorem{ass}{Assumption}[section]
+%%\newtheorem{asses}{Assumptions}[section]
+%
+%\theoremstyle{definition}
+%\newtheorem{defn}{Definition}[section]
+%\newtheorem{ass}{Assumption}[section]
+%\newtheorem{asss}{Assumptions}[section]
+%\newtheorem{ax}{Axiom}[section]
+%\newtheorem{con}{Construction}[section]
+%\newtheorem{exmp}{Example}[section]
+%\newtheorem{notn}{Notation}[section]
+%\newtheorem{notns}{Notations}[section]
+%\newtheorem{pro}{Property}[section]
+%\newtheorem{quest}{Question}[section]
+%\newtheorem{rem}{Remark}[section]
+%\newtheorem{warn}{Warning}[section]
+%\newtheorem{sch}{Scholium}[section]
+%\newtheorem{obs}{Observation}[section]
+%\newtheorem{conv}{Convention}[section]
+%
+%%%%% hack to get fullref working correctly
+%\makeatletter
+%\let\c@obs=\c@thm
+%\let\c@cor=\c@thm
+%\let\c@prop=\c@thm
+%\let\c@lem=\c@thm
+%\let\c@prob=\c@thm
+%\let\c@con=\c@thm
+%\let\c@conj=\c@thm
+%\let\c@defn=\c@thm
+%\let\c@notn=\c@thm
+%\let\c@notns=\c@thm
+%\let\c@exmp=\c@thm
+%\let\c@ax=\c@thm
+%\let\c@pro=\c@thm
+%\let\c@ass=\c@thm
+%\let\c@warn=\c@thm
+%\let\c@rem=\c@thm
+%\let\c@sch=\c@thm
+%\let\c@equation\c@thm
+%\numberwithin{equation}{section}
+%\makeatother
+
+%% theorems in usual style --- italicised text, bold header
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thm*}{Theorem}
+\newcommand{\mf}{\mathfrak}
+
+%% theorems in `definition' style --- regular text, bold header
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{discussion}[theorem]{Discussion}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+\usepackage[nameinlink]{cleveref}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\sk}{sk}
+%\DeclareMathOperator{\Pr}{Pr}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Zero}{Zero}
+\DeclareMathOperator*{\ord}{ord}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator{\length}{length}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{{\mathcal{T}\mathrm{op}}}
+\newcommand{\Cat}{{\mathcal{C}\mathrm{at}}}
+\newcommand{\Set}{{\mathcal{S}\mathrm{et}}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\DeclareMathOperator{\Log}{Log}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\scA}{\mathscr A}
+\newcommand{\scB}{\mathscr B}
+\newcommand{\scC}{\mathscr C}
+\newcommand{\scD}{\mathscr D}
+\newcommand{\scE}{\mathscr E}
+\newcommand{\scF}{\mathscr F}
+\newcommand{\scG}{\mathscr G}
+\newcommand{\scH}{\mathscr H}
+\newcommand{\scI}{\mathscr I}
+\newcommand{\scJ}{\mathscr J}
+\newcommand{\scK}{\mathscr K}
+\newcommand{\scL}{\mathscr L}
+\newcommand{\scM}{\mathscr M}
+\newcommand{\scN}{\mathscr N}
+\newcommand{\scO}{\mathscr O}
+\newcommand{\scP}{\mathscr P}
+\newcommand{\scQ}{\mathscr Q}
+\newcommand{\scR}{\mathscr R}
+\newcommand{\scS}{\mathscr S}
+\newcommand{\scT}{\mathscr T}
+\newcommand{\scU}{\mathscr U}
+\newcommand{\scV}{\mathscr V}
+\newcommand{\scW}{\mathscr W}
+\newcommand{\scX}{\mathscr X}
+\newcommand{\scY}{\mathscr Y}
+\newcommand{\scZ}{\mathscr Z}
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\dz}{\,\mathrm dz}
+\newcommand{\dw}{\,\mathrm dw}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Har}{Har}
+\DeclareMathOperator{\Subhar}{Subhar}
+\DeclareMathOperator{\Suphar}{Suphar}
+\DeclareMathOperator{\Hol}{Hol}
+
+%\bibliographystyle{plain}
+
+%--------Meta Data: Fill in your info------
+\title{MATH 527 Lecture 4}
+\date{Monday January 29, 2024}
+
+\author{Isaiah Dailey}
+
+\begin{document}
+
+\maketitle
+
+\section{The skeletal filtration on the category of simplicial sets}
+
+Recall from last time: Given a simplicial set $X\in\Set_\Delta$, an $n$-cell
+$\sigma\in X_n$ is \emph{degenerate} if it is in the image of a non-bijective
+surjective morphism $\alpha$ in $\Delta$. Otherwise, we say $\sigma$ is
+\emph{nondegenerate}. We write $X^{\mathrm{nd}}_n$ for the set of nondegenerate
+$n$-cells of $X$. Then we have a bijection
+\[
+  \prod_{k\geq 0}\prod_{\substack{\alpha:[n]\twoheadrightarrow[k]\in\Delta\\\text{surjective}}}X^{\mathrm{nd}}_k
+  \xrightarrow{\sim}
+  X_n
+\]
+sending
+\[
+  (k,\alpha,x)\mapsto x\alpha.
+\]
+
+\begin{definition}
+  Given a nonnegative integer $n$ and a simplicial set $X$, its
+  \emph{$n$-skeleton} is the smallest simplicial subcomplex
+  $\mathrm{sk}_n(X)\subseteq X$ containing all cells in dimensions $\leq n$.
+
+  Equivalently, given $k\geq 0$, $(\sk_n(X))_k\subseteq X_k$ is the subset
+  consisting of those $k$-simplices $\sigma:\Delta^k\to X$ which admit a
+  factorization in the category of simplicial sets
+  \[
+    \Delta^k\to\Delta^m\to S
+  \]
+  for some $m \leq n$. If you like,
+  \[
+    (\mathrm{sk}_nX)_k
+    =\left\{x\alpha:x\in X^{\mathrm{nd}}_{m},\ m\leq n,\ \alpha:[k]\twoheadrightarrow[m]\in\Delta\text{ surjective}\right\}.
+  \]
+\end{definition}
+
+\begin{remark}
+  If $k\leq n$, then $(\sk_n(X))_k=X_k$.
+\end{remark}
+
+\begin{definition}
+  We say a simplicial set $X$ has dimension $\leq n$ if $X=\mathrm{sk}_n(X)$.
+\end{definition}
+
+\begin{example}
+  If $X=\sk_0(X)$ is a $0$-dimensional simplicial set (also called a
+  \emph{discrete} simplicial set), then given any $\alpha:[n]\to[0]$ in
+  $\Delta$, the simplicial operator $\alpha^*:X_0 \xrightarrow{\sim}X_n$ is a
+  bijection. In other words, $X$ is isomorphic to $X'$, where $X'_n:=X_0$ and
+  $\alpha^*:X_n'\to X_m'$ is the identity for all $\alpha:[m]\to[n]$ in
+  $\Delta$.
+
+  As a consequence, we have a fully faithful functor
+  \[
+    \Set\to\Set_\Delta
+    \qquad
+    S\mapsto(X_n=S,\ \alpha^*=\mathrm{id}).
+  \]
+  The simplicial sets in the essential image of this functor are precisely the
+  $0$-dimensional simplicial sets. In this way, we may identify $\Set$ with a
+  full subcategory of $\Set_\Delta$.
+\end{example}
+
+\begin{example}
+  If $X=\sk_1(X)$, then $X$ is precisely the data of a directed graph with
+  vertices $V=X_0$, edges $E=X_1$, source map induced under $X$ by $\langle
+  0\rangle:[0]\to[1]$, and target map induced under $X$ by $\langle
+  1\rangle:[0]\to[1]$.
+\end{example}
+
+In this way, we have constructed the \emph{skeletal filtration} on the category
+of simplicial sets. Explicitly, given a simplicial set $X$, we have a chain of
+inclusions
+\[
+  \sk_{-1}(X):=\emptyset
+  \subseteq\sk_0(X)
+  \subseteq\sk_1(X)
+  \subseteq\sk_2(X)
+  \subseteq\cdots
+  \subseteq X,
+\]
+where
+\[
+  X=\bigcup_{n\geq 0}\sk_{n}(X).
+\]
+
+\begin{definition}
+  Given a nonnegative integer $n$, we define the simplicial set
+  $\partial\Delta^n:=\sk_{n-1}(\Delta^n).$ This is the largest simplicial
+  subcomplex of $\Delta^n$ not containing the $n$-cell
+  $\id_{[n]}\in(\Delta^n)_n=\Hom_{\Delta}([n],[n])$.
+\end{definition}
+
+\begin{example}
+  Here is a picture of $\partial\Delta^2$:
+  \[\begin{tikzcd}
+    & 1 \\
+    0 && 2
+    \arrow[from=1-2, to=2-3]
+    \arrow[from=2-1, to=1-2]
+    \arrow[from=2-1, to=2-3]
+  \end{tikzcd}\]
+  It has three nondegenerate $1$-cells, and no nondegenerate $2$-cells.
+\end{example}
+
+\begin{proposition}
+  The following diagram is a pushout diagram in $\Set_\Delta$:
+  \[\begin{tikzcd}
+    {\coprod_{x\in X_n^\mathrm{nd}}\partial\Delta^n} & {\sk_{n-1}(X)} \\
+    {\coprod_{x\in X_n^\mathrm{nd}}\Delta^n} & {\sk_{n}(X)}
+    \arrow[from=1-1, to=1-2]
+    \arrow[hook, from=1-1, to=2-1]
+    \arrow[hook, from=1-2, to=2-2]
+    \arrow["{(x)}", from=2-1, to=2-2]
+  \end{tikzcd}\]
+\end{proposition}
+
+Similarly, if $K\subseteq L$ is an inclusion of simplicial sets, then the
+following diagram is a pushout diagram
+\[\begin{tikzcd}
+	{\coprod_{x\in L^{\mathrm{nd}}_n\setminus K^{\mathrm{nd}}_n}\partial\Delta^n} & {K\cup\sk_{n-1}(L)} \\
+	{\coprod_{x\in L^{\mathrm{nd}}_n\setminus K^{\mathrm{nd}}_n}\Delta^n} & {K\cup\sk_n(L)}
+	\arrow[from=1-1, to=1-2]
+	\arrow[hook, from=1-1, to=2-1]
+	\arrow[hook, from=1-2, to=2-2]
+	\arrow[from=2-1, to=2-2]
+\end{tikzcd}\]
+
+\section{Categories as simplicial sets, and vice-versa}
+
+In what follows, write $\Cat$ for the category whose objects are (small)
+categories and whose morphisms are functors between them. Recall we have a
+functor
+\[
+  N:\mathcal{C}\mathrm{at}\to\Set_\Delta
+\]
+taking a category $\mathcal{C}$ to its \emph{nerve} $N(\mathcal{C})$, which is
+the simplicial set defined by
+\[
+  N(\mathcal{C})_n:=\left\{\text{functors }[n]\to\mathcal{C}\right\}
+\]
+(where $[n]$ is the poset category $\{0\to 1\to\cdots\to n\}$). Moreover, given a morphism $\alpha:[n]\to[m]$ in $\Delta$, the corresponding simplicial operator
+\[
+  \alpha^*:N(\mathcal{C})_m\to N(\mathcal{C})_n
+\]
+sends a functor $f:[m]\to \mathcal{C}$ to the composition
+$f\circ\alpha:[n]\to\mathcal{C}$ (where here we are viewing $\alpha:[n]\to[m]$
+as a functor between poset categories).
+
+\begin{remark}
+  One can fully recover the data of a category $\mathcal{C}$ from its nerve
+  $N(\mathcal{C})$:
+  \begin{itemize}
+    \item The set of objects of $\mathcal{C}$ is in canonical bijection with
+    $N(\mathcal{C})_0$.
+    \item The set of morphisms of $\mathcal{C}$ is in canonical bijection with
+    $N(\mathcal{C})_1$.
+    \item The source and target maps correspond to the simplicial maps
+    $N(\mathcal{C})_1\to N(\mathcal{C})_0$ induced by the morphisms $\langle
+    0\rangle:[0]\to [1]$ and $\langle 1\rangle:[0]\to[1]$ in $\Delta$,
+    respectively.
+    \item The map sending an object to the identity morphism on that object
+    corresponds to the simplicial map $N(\mathcal{C})_0\to N(\mathcal{C})_1$
+    induced by $\langle 0\rangle:[1]\to[0]$.
+    \item A pair of composable morphisms is precisely the data of an element of
+    $N(\mathcal{C})_2$. Explicitly, one can check $N(\mathcal{C})_2$ fits into
+    the following pullback diagram of sets:
+    \[\begin{tikzcd}
+      {N(\mathcal{C})_2} & {N(\mathcal{C})_1} \\
+      {N(\mathcal{C})_1} & {N(\mathcal{C})_0}
+      \arrow["{\langle0,1\rangle^*}", from=1-1, to=1-2]
+      \arrow["{\langle1,2\rangle^*}"', from=1-1, to=2-1]
+      \arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+      \arrow["{\langle 0\rangle^*}", from=1-2, to=2-2]
+      \arrow["{\langle 1\rangle^*}"', from=2-1, to=2-2]
+    \end{tikzcd}\]
+    Under this identification, the composition map corresponds to the
+    simplicial map $N(\mathcal{C})_2\to N(\mathcal{C})_1$ induced by $\langle
+    0,2\rangle:[1]\to[2]$.
+  \end{itemize}
+\end{remark}
+
+\begin{exercise}
+  Prove that the functor $N$ is fully faithful. Explicitly, show that given
+  categories $\mathcal{C}$ and $\mathcal{D}$, the assignment
+  \[
+    \Hom_\Cat(\mathcal{C},\mathcal{D})\to\Hom_{\Set_\Delta}(N(\mathcal{C}),N(\mathcal{D}))
+    \qquad\text{sending}\qquad
+    F\mapsto N(F)
+  \]
+  is a bijection. (Note you will first need to unravel what exactly the
+  functor $N$ should do to morphisms in $\Cat$.)
+\end{exercise}
+
+In this way, we may identify $\Cat$ as a full subcategory of the category
+$\Set_\Delta$. A natural question one might then ask is the following:
+
+\begin{question}
+  What are the simplicial sets in the essential image of the nerve functor
+  $N:\Cat\to\Set_\Delta$? I.e, when is a simplicial set (isomorphic to) the
+  nerve of some category?
+\end{question}
+
+In order to answer this question, we will first need the following definition:
+
+\begin{definition}
+  Given integers $n\geq 1$ and $0\leq i\leq n$, we define the
+  \emph{$i^\text{th}$ simplicial $n$-horn} $\Lambda^n_i$ to be the largest
+  simplicial subcomplex of $\Delta^n$ which does \emph{not} contain
+  $\delta^n_i\in(\Delta^n)_{n-1}=\Hom_{\Delta}([n-1],[n])$.\footnote{
+    Recall that the morphism $\delta^n_i:[n-1]\to[n]$ in $\Delta$ is the
+    simplicial map $\langle 0,1,\ldots,\widehat{i},\ldots,n\rangle$.
+  }
+  To be very explicit, given $m\geq 0$,
+  \[
+    (\Lambda^n_i)_m
+    =\left\{\alpha\in\Hom_\Delta([m],[n]):[n]\not\subseteq\alpha([m])\cup\{i\}\right\}.
+  \]
+  Note that $\Lambda^n_i\subseteq\partial\Delta^n\subseteq\Delta^n$.
+\end{definition}
+
+\begin{definition}
+  A simplicial horn $\Lambda^n_i$ is said to be an \emph{inner horn} if
+  $0<i<n$, otherwise it is an \emph{outer horn}.
+\end{definition}
+
+\begin{example}
+  Here is a picture of the $2$-horns:
+  \[\begin{tikzcd}[column sep=tiny,row sep=small]
+    & 1 &&&& 1 &&&& 1 \\
+    0 && 2 && 0 && 2 && 0 && 2 \\
+    & {\Lambda^2_0} &&&& {\Lambda^2_1} &&&& {\Lambda^2_2}
+    \arrow[from=1-6, to=2-7]
+    \arrow[from=1-10, to=2-11]
+    \arrow[from=2-1, to=1-2]
+    \arrow[from=2-1, to=2-3]
+    \arrow[from=2-5, to=1-6]
+    \arrow[from=2-9, to=2-11]
+  \end{tikzcd}\]
+  They each have three $0$-simplices, two nondegenerate $1$-simplices, and no
+  other nondegenerate simplices. Note that of the $2$-horns, $\Lambda^2_1$ is
+  the only inner horn.
+\end{example}
+
+\begin{remark}
+  For $n\geq 1$ and $0\leq i\neq j\leq n$, $\Lambda^n_i$ and $\Lambda^n_j$ are
+  \textbf{not} isomorphic as simplicial sets (while they ``geometrically''
+  might seem to be the same, the orientations of their arrows are arranged in
+  different configurations).
+\end{remark}
+
+\begin{definition}
+  A simplicial set $X$ is said to have \emph{horn extensions} (resp.\
+  \emph{inner horn extensions}) if, for every simplicial horn (resp.\ inner
+  horn) $\Lambda^n_i$, any simplicial map $f:\Lambda^n_i\to X$ extends to a
+  simplicial map $\Delta^n\to X$. Explicitly, $X$ has horn extensions if, given
+  any solid diagram of the following form, there is a dashed arrow making it
+  commute
+  \[\begin{tikzcd}
+    {\Lambda^n_i} & X \\
+    {\Delta^n}
+    \arrow[from=1-1, to=1-2]
+    \arrow[hook, from=1-1, to=2-1]
+    \arrow[dashed, from=2-1, to=1-2]
+  \end{tikzcd}\]
+
+  If each $f:\Lambda^n_i\to X$ has a \emph{unique} extensions to a map
+  $\Delta^n\to X$, then $X$ is said to have \emph{unique} horn extensions
+  (resp.\ unique inner horn extensions).
+\end{definition}
+
+\begin{remark}
+  Equivalently, a simplicial set $X$ has horn extensions (resp.\ inner horn
+  extensions) if and only if the map of sets
+  \[
+    \Hom_{\Set_\Delta}(\Delta^n,X)\to\Hom_{\Set_\Delta}(\Lambda^n_i,X)
+  \]
+  induced by precomposition with $\Lambda^n_i\hookrightarrow\Delta^n$ is
+  surjective for all horns (resp.\ inner horns) $\Lambda^n_i$.
+\end{remark}
+
+We can now answer the question we posed earlier:
+
+\begin{proposition}
+  A simplicial set $X$ is isomorphic to the nerve $N(\mathcal{C})$ of some
+  category $\mathcal{C}$ if and only if it has unique inner horn extensions.
+\end{proposition}
+
+\begin{example}
+  Let's unravel what the inner horn extension property looks like for
+  $2$-horns. As we remarked above, there is only one inner $2$-horn, namely,
+  $\Lambda^2_1$. It is straightforward to check that the data of a simplicial
+  map $\Lambda^2_1\to N(\mathcal{C})$ is precisely the data of two composable
+  morphisms in $\mathcal{C}$, and an extension of this map to a map
+  $\Delta^2\to N(\mathcal{C})$ is the additional data of the composition of
+  these two morphisms.
+
+  From the definition of a category, we know that any two composable morphisms
+  indeed have a unique composition, so it is believeable that the nerve of a
+  category has the unique extension property with respect to inner $2$-horns.
+\end{example}
+
+%\begin{example}
+%  Let's unravel what the inner horn extension property looks like for $3$-horns. Given a category $\mathcal{C}$, a simplicial map $f:\Lambda^3_1\to N(\mathcal{C})$ {\color{red} FINISH: This encodes associativity}
+%\end{example}
+%
+%In higher dimensions, note that for $n>2$,
+%$\sk_2(\Lambda^n_1)=\sk_2(\Delta^n)$, so the inner horn extension property is
+%trivially satisfied.
+
+\begin{definition}
+  A \emph{$\infty$-category} (or, a \emph{quasicategory}) is a simplicial set
+  $C$ which has (not necessarily unique) inner horn extensions. 
+\end{definition}
+
+\begin{definition}
+  A \emph{Kan complex} is a simplicial set with \emph{all} (not-necessarily
+  unique) horn extensions.
+\end{definition}
+
+(The definition of a Kan complex predates the definition of a quasicategory;
+for this reason quasicategories were originally called \emph{weak Kan
+complexes}.)
+
+\begin{remark}
+  Every Kan complex is an $\infty$-category, and the nerve of any category is
+  an $\infty$-category.
+\end{remark}
+
+\begin{proposition}
+  Given a topological space $T$, the simplicial set $\Sing(T)$ is a Kan
+  complex, and thus an $\infty$-category.
+\end{proposition}
+\begin{proof}[Proof idea]
+  For $2$-horns, one can prove that a simplicial map $f:\Lambda^2_0\to\Sing(T)$
+  is precisely the data of a continuous map $\overline{f}$ from the space
+  $\Lambda^2_\mathrm{top}$ obtained by gluing two intervals at one of their
+  endpoints to $T$. An extension of $f$ to a simplicial map
+  $\Delta^2\to\Sing(T)$ is precisely the data of a continuous map
+  $\Delta^2_\mathrm{top}\to\Sing(T)$ extending $\overline{f}$. Note that
+  $\Lambda^2_\mathrm{top}$ is clearly a retract of $\Delta^2_\mathrm{top}$, so
+  this is easy.
+
+  Proving the statement for $n$-horns for $n>2$ is analagous.
+\end{proof}
+
+\end{document}

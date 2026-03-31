@@ -1,0 +1,561 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 3}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item Milne, Chapter 3, Exercise 3-1. Let $k$ be a field. Is $k[X,Y]$ a
+  Dedekind domain? (Explain).
+
+  \bigskip
+
+  \textbf{No.}
+  \begin{proof}
+    Consider the ideal $I=(X)\leq k[X,Y]$. Note that $k[X,Y]/(X)=k[Y]$ is a
+    domain but not a field, meaning $I$ is prime but not maximal. Hence
+    $k[X,Y]$ cannot be a Dedekind domain.
+  \end{proof}
+  \item Milne, Chapter 3, Exercise 3-2. Show that $\mathbb{Z}[\sqrt{3}]$ is the
+  ring of integers in $\mathbb{Q}[\sqrt{3}]$ and $\mathbb{Z}[\sqrt{7}]$ is the
+  ring of integers in $\mathbb{Q}[\sqrt{7}]$, but that
+  $\mathbb{Z}[\sqrt{3},\sqrt{7}]$ is not the ring of integers in
+  $\mathbb{Q}[\sqrt{3},\sqrt{7}]$. 
+  \begin{proof}
+    We know that $\mathbb{Z}[\sqrt{3}]$ and $\mathbb{Z}[\sqrt{7}]$ are the
+    rings of integers of $\mathbb{Q}[\sqrt{3}]$ and $\mathbb{Q}[\sqrt{7}]$,
+    respectively, from the previous homework.
+
+    Let $K:=\mathbb{Q}[\sqrt{3},\sqrt{7}]$. Direct examination yields that
+    $\alpha:=\frac{1}{2}(\sqrt{3}+\sqrt{7})$ is a root of the monic, integer
+    polynomial $x^4-5x^2+1$, so that $\alpha\in\mathcal{O}_K$. Thus it suffices
+    to show that $\alpha\notin\mathbb{Z}[\sqrt{3},\sqrt{7}]$. 
+
+    Now, we claim that $B:=\{1,\sqrt{3},\sqrt{7},\sqrt{21}\} $ is a
+    $\mathbb{Z}$-basis for $\mathbb{Z}[\sqrt{3},\sqrt{7}]$. First, to see that
+    $B$ is $\mathbb{Q}$-linearly independent, recall that $\{1,\sqrt{3}\}$ is
+    $\mathbb{Q}$-linearly independent because $x^2-3$ is irreducible over
+    $\mathbb{Q}$, so it suffices to show that $\{1,\sqrt{7}\}$ is a
+    $\mathbb{Q}[\sqrt{3}]$-basis for $K$. To see this, note it suffices to show
+    that $x^2-7$ is irreducible over $\mathbb{Q}[\sqrt{3}]$. Suppose for the
+    sake of a contradiction that it were not, so that in particular $x^2-7$
+    would have a root in $\mathbb{Q}[\sqrt{3}]$. Thus there would exist some
+    $a,b\in\mathbb{Q}$ such that $(a+b \sqrt{3})^2=7$, which would in turn
+    imply that
+    \[
+      \frac{a^2+3b^2-7}{-2ab}=\sqrt{3},
+    \]
+    a clear impossibility, as $\sqrt{3}\notin\mathbb{Q}$.
+
+    It is straightforward to see that $B$ generates
+    $\mathbb{Z}[\sqrt{3},\sqrt{7}]$ as an abelian group, because clearly the
+    set $\{(\sqrt{3})^n(\sqrt{7})^m:n,m\geq 0\}$ does, and $(\sqrt{3})^2=3$ and
+    $(\sqrt{7})^2=7$.
+
+    Now, suppose for the sake of a contradiction that
+    $\alpha\in\mathbb{Z}[\sqrt{3},\sqrt{7}]$, so there would exist some
+    $a,b,c,d\in\mathbb{Z}$ such that
+    \[
+      \alpha
+      =a+b \sqrt{3}+c\sqrt{7}+d\sqrt{21}
+      \implies
+      \sqrt{3}+\sqrt{7}
+      =2a+2b \sqrt{3}+2c\sqrt{7}+2d\sqrt{21}
+    \]
+    Since $\{1,\sqrt{3},\sqrt{7},\sqrt{21}\} $ is a $\mathbb{Q}$-linearly
+    independent set, this can only hold if $b=c=1/2$, but by assumption
+    $b,c\in\mathbb{Z}$, so we reach the desired contradiction.
+  \end{proof}
+
+  \pagebreak
+  \begin{lemma}\label{prime_ideals_are_prime}
+    Let $\mathfrak{p}$ be a prime ideal in a ring $A$. Then given ideals
+    $I_1,\ldots,I_n\leq A$ such that $I_1\cdots I_n\subseteq\mathfrak{p}$, at
+    least one of the $I_j$'s is contained in $\mathfrak{p}$.
+  \end{lemma}
+  \begin{proof}
+    We give a proof by induction on $n$. The statement is clear in the case
+    $n=1$. Supposing the statement holds for some $n>0$, let
+    $I_1,\ldots,I_{n+1}\leq A$ be ideals such that $I_1\cdots
+    I_{n+1}\subseteq\mathfrak{p}$. If $I_{n+1}\subseteq \mathfrak{p}$ we are
+    done. On the other hand, suppose that
+    $I_{n+1}\not\subseteq\mathfrak{p}$. Then there exists some $i\in I_{n+1}$
+    such that $i\notin\mathfrak{p}$. Then given $j\in I_1\cdots I_n$, we have
+    by assumption that $ij\in I_1\cdots I_{n+1}\subseteq\mathfrak{p}$, and
+    $\mathfrak{p}$ is prime and $i\notin\mathfrak{p}$, so $j\in
+    \mathfrak{p}$. Since $j\in I_1\cdots I_n$ was arbitrary, we have shown that
+    $I_1\cdots I_n\subseteq\mathfrak{p}$. Thus by the induction hypothesis, one
+    of the $I_j$'s is contained in $\mathfrak{p}$ for $1\leq j\leq n$, as
+    desired.
+  \end{proof}
+
+  \begin{lemma}\label{factorization_of_invertible_ideal_is_invertible}
+    Let $A$ be a domain, and suppose
+    $\mathfrak{a}_1,\ldots,\mathfrak{a}_n,\mathfrak{b}$ are fractional ideals
+    of $A$ such that $\mathfrak{a}_1\cdots\mathfrak{a}_n=\mathfrak{b}$ and
+    $\mathfrak{b}$ is invertible as. Then each $\mathfrak{a}_ j$ is invertible.
+  \end{lemma}
+  \begin{proof}
+    One can directly check that
+    $\mathfrak{a}_j^{-1}
+    =\mathfrak{a}_1\cdots\mathfrak{a}_{j-1}\mathfrak{a}_{j+1}\cdots\mathfrak{a}_n\mathfrak{b}^{-1}$.
+  \end{proof}
+
+  \begin{lemma}\label{invertible_prime_factorizations_are_unique_in_domains}
+    Let $A$ be a domain, and suppose $I\leq A$ is an ideal. Then if $I$ admits
+    a factorization into a product of prime ideals which are invertible as
+    fractional ideals of $A$, said factorization is necessarily unique.
+  \end{lemma}
+  \begin{proof}
+    Suppose that
+    $\mathfrak{p}_1\cdots\mathfrak{p}_n=\mathfrak{q}_1\cdots\mathfrak{q}_m$,
+    where each $\mathfrak{p}_j$ and $\mathfrak{q}_j$ is a prime ideal of $A$
+    that is invertible as a fractional ideal of $A$. WLOG, suppose
+    $\mathfrak{q}$ is minimal w.r.t.\ inclusion amongst the
+    $\mathfrak{q}_j$'s. Then by \autoref{prime_ideals_are_prime}, since
+    $\mathfrak{p}_1\cdots\mathfrak{p}_n\subseteq\mathfrak{q}_1\ldots\mathfrak{q}_m\subseteq\mathfrak{q}_1$,
+    one of the $\mathfrak{p}_j$'s is contained in $\mathfrak{q}_1$, say WLOG
+    $\mathfrak{p}_1\subseteq\mathfrak{q}_1$. By symmetry, one of the
+    $\mathfrak{q}_j$'s is contained in $\mathfrak{p}_1$, so we have
+    $\mathfrak{q}_j\subseteq\mathfrak{p}_1\subseteq\mathfrak{q}_1$. By
+    minimality of $\mathfrak{q}_1$, it follows that
+    $\mathfrak{p}_1=\mathfrak{q}_1$. Thus we have
+    \[
+      \mathfrak{p}_1\mathfrak{p}_2\cdots\mathfrak{p}_n=\mathfrak{q}_1\mathfrak{q}_2\cdots\mathfrak{q}_n.
+    \]
+    Multiplying on the left by $\mathfrak{p}_1^{-1}$, it follows that
+    \[
+      \mathfrak{p}_1=\mathfrak{q}_1
+      \qquad\text{and}\qquad
+      \mathfrak{p}_2\cdots\mathfrak{p}_n=\mathfrak{q}_2\cdots\mathfrak{q}_m.
+    \]
+    Now, if $n=m$, then by repeating this process it becomes clear that the
+    mutlisets $\{\mathfrak{p}_1,\ldots,\mathfrak{p}_n\}$ and
+    $\{\mathfrak{q}_1,\ldots,\mathfrak{q}_m\}$ are equal, as desired. On the
+    other hand, suppose for the sake of a contradiction that $n\neq m$, say
+    WLOG that $n>m$. Then repeating the above construction, we get that
+    \[
+      A=\mathfrak{p}_k\cdots\mathfrak{p}_n
+    \]
+    for some $1<k\leq n$. But then it follows $A\subseteq\mathfrak{p}_k$, a
+    contradiction of primality of $\mathfrak{p}_k$.
+  \end{proof}
+
+  \item For a Noetherian integral domain $R$ that is not a field, prove the
+  following conditions are equivalent:
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item $R$ is a Dedekind domain.
+    \item Every nonzero proper ideal factors into a product of prime ideals.
+    \item For any two ideals $I$ and $J$ in $R$, $I$ is contained in $J$ if and
+    only if there exists an ideal $H$ such that $I=JH$.
+  \end{enumerate}
+  \begin{proof}
+    (1)$\implies$(2). This is a weakened version of Theorem 3.7 in the
+    textbook.
+
+    (2)$\implies$(3). \textbf{For this step, I followed the proof of Theorem
+    16.15 given in Dummit \& Foote.} Suppose $R$ is a ring such that every
+    nonzero proper ideal in $R$ factors into a product of prime ideals. First,
+    we claim that if $\mathfrak{p}\leq R$ is a prime ideal that is invertible
+    as a fractional ideal, then $\mathfrak{p}$ is maximal. To see this, let
+    $a\in R\setminus\mathfrak{p}$, and choose factorizations
+    \[
+      \mathfrak{p}+(a)=\mathfrak{p}_1\cdots\mathfrak{p}_n
+      \qquad\text{and}\qquad
+      \mathfrak{p}+(a^2)=\mathfrak{q}_1\cdots\mathfrak{q}_m,
+    \]
+    where each $\mathfrak{p}_j$ and each $\mathfrak{q}_j$ is prime. Then
+    working in $R/\mathfrak{p}$ (which is a domain since $\mathfrak{p}$ is
+    prime), by the correspondence theorem for prime ideals of a quotient and
+    the fact that clearly $\mathfrak{p}\subseteq\mathfrak{p}_j$ for all $1\leq
+    j\leq n$, we have that $\mathfrak{p}_j/\mathfrak{p}$ is a prime ideal in
+    $A/\mathfrak{p}$ for all $j$, and
+    \[
+      (\overline{a})
+      =(\mathfrak{p}_1/\mathfrak{p})\cdots(\mathfrak{p}_n/\mathfrak{p}).
+    \]
+    Note clearly $(\overline{a})$ is invertible as an
+    $R/\mathfrak{p}$-fractional ideal (it has inverse $(1/\overline{a})$, which
+    is well defined as $a\in R\setminus\mathfrak{p}$ is nonzero), so by
+    \autoref{factorization_of_invertible_ideal_is_invertible} each
+    $\mathfrak{p}_j/\mathfrak{p}$ is also invertible as a
+    $R/\mathfrak{p}$-fractional ideal. Similarly,
+    \[
+      (\overline{a}^2)
+      =(\mathfrak{q}_1/\mathfrak{p})\cdots(\mathfrak{q}_m/\mathfrak{p})
+    \]
+    is a factorization of $(\overline{a}^2)$ into invertible prime ideals. Then
+    by uniqueness of such factorizations
+    (\autoref{invertible_prime_factorizations_are_unique_in_domains}), since
+    \[
+      (\mathfrak{q}_1/\mathfrak{p})\cdots(\mathfrak{q}_m/\mathfrak{p})
+      =(\overline{a}^2)
+      =(\overline{a})^2
+      =(\mathfrak{p}_1/\mathfrak{p})^2\cdots(\mathfrak{p}_n/\mathfrak{p})^2,
+    \]
+    we must have that $m=2n$ and the following equality of multisets holds:
+    \[
+      \{\mathfrak{p}_1/\mathfrak{p},\mathfrak{p}_1/\mathfrak{p},\mathfrak{p}_2/\mathfrak{p},\mathfrak{p}_2/\mathfrak{p},\ldots,\mathfrak{p}_n/\mathfrak{p},\mathfrak{p}_n/\mathfrak{p}\}
+      =\{\mathfrak{q}_1/\mathfrak{p},\ldots,\mathfrak{q}_m/\mathfrak{p}\}.
+    \]
+    In particular, since the correspondence between prime ideals of $R$
+    containing $\mathfrak{p}$ and prime ideals of $R/\mathfrak{p}$ is a
+    bijection, we have that
+    \[
+      \{\mathfrak{q}_1,\ldots,\mathfrak{q}_m\}=\{\mathfrak{p}_1,\mathfrak{p}_1,\mathfrak{p}_2,\mathfrak{p}_2,\ldots,\mathfrak{p}_n,\mathfrak{p}_n\}.
+    \]
+    Thus
+    \[
+      \mathfrak{p}
+      \subseteq\mathfrak{p}+(a^2)
+      =\mathfrak{q}_1\cdots\mathfrak{q}_m
+      =\mathfrak{p}_1^2\cdots\mathfrak{p}_n^2
+      =(\mathfrak{p}+(a))^2
+      \subseteq\mathfrak{p}^2+(a),
+    \]
+    where to see the final inclusion, note that given $x\in(\mathfrak{p}+(a))^2$, we can write
+    \[
+      x
+      =\sum_{i}(p_i+r_ia)(p_i'+r_i'a)
+      =\sum_{i}(p_ip_i'+a(r_i'p_i+r_ip_i'+r_ir_i'a))\in\mathfrak{p}^2+(a).
+    \]
+    Thus given $x\in\mathfrak{p}$, we can write $x=pp'+ra$ for some
+    $p,p'\in\mathfrak{p}$ and some $r\in R$. But then
+    $ra=x-pp'\in\mathfrak{p}$, and by assumption $a\notin\mathfrak{p}$, so by
+    primality we must have $r\in\mathfrak{p}$, so that in fact
+    $x\in\mathfrak{p}^2+\mathfrak{p}a=\mathfrak{p}(\mathfrak{p}+(a))$, so
+    $\mathfrak{p}\subseteq\mathfrak{p}(\mathfrak{p}+a)$. Clearly the opposite
+    inclusion holds, so by invertibility of $\mathfrak{p}$ we have
+    \[
+      R
+      =\mathfrak{p}^{-1}\mathfrak{p}
+      =\mathfrak{p}^{-1}\mathfrak{p}(\mathfrak{p}+(a))
+      =\mathfrak{p}+(a).
+    \]
+    Since $a\in R\setminus\mathfrak{p}$ was arbitrary, it follows that
+    $\mathfrak{p}$ is maximal, as desired.
+
+    Next, we claim that all nonzero prime ideals in $R$ are invertible as
+    fractional ideals. To see this, let $\mathfrak{p}\leq R$ be a nonzero prime
+    ideal, and choose a nonzero element $p\in\mathfrak{p}$. Then by assumption,
+    we can write
+    \[
+      \mathfrak{p}_1\cdots\mathfrak{p}_n=(p),
+    \]
+    where each $\mathfrak{p}_j\leq R$ is prime. Note that since $(p)$ is
+    principal and nonzero, it is clearly invertible as an $R$-fractional ideal
+    (it has inverse $(1/p)$), so each $\mathfrak{p}_j$ is invertible by
+    \autoref{invertible_prime_factorizations_are_unique_in_domains}, and
+    therefore maximal by what we showed above. Moreover, since
+    $\mathfrak{p}_1\cdots\mathfrak{p}_n\subseteq\mathfrak{p}$, we have that one
+    of the $\mathfrak{p}_j$'s is contained in $\mathfrak{p}$ by
+    \autoref{prime_ideals_are_prime}, so by maximality
+    $\mathfrak{p}=\mathfrak{p}_j$ is invertible, as desired.
+
+    Thus we have shown that every ideal in $R$ factors into a product of
+    invertible prime (in fact maximal) ideals. In particular, it directly
+    follows that every ideal in $R$ is invertible as a fractional ideal. Now,
+    we claim (3) holds. Clearly if $I,J,H\leq R$ are ideals with $I=JH$, then
+    $I\subseteq J$. On the other hand, suppose $I,J\leq R$ are ideals with
+    $I\subseteq J$. Set $H=J^{-1}I$, then $H\subseteq J^{-1}J=R$, so that $H$
+    is an ideal of $R$. Moreover, we have
+    \[
+      I=JJ^{-1}I=JH,
+    \]
+    as desired.
+
+    (3)$\implies$(1). By Remark 3.25, it suffices to show that every fractional
+    ideal $\mathfrak{a}$ of $R$ is invertible. To that end, let $K:=\Frac R$,
+    and let $\mathfrak{a}$ be a fractional ideal of $R$, i.e., $\mathfrak{a}$
+    is a nonzero $R$-submodule of $K$, and there exists some nonzero $d\in R$
+    such that $d\mathfrak{a}\subseteq R$. Clearly $d\mathfrak{a}$ is a nonzero
+    ideal in $R$. Choose some nonzero $x\in d\mathfrak{a}$, so $(x)\subseteq
+    d\mathfrak{a}$, meaning there exists some ideal $J\leq R$ such that
+    \[
+      (x)
+      =(d\mathfrak{a})J
+      =(d)\mathfrak{a}J.
+    \]
+    Then since $x\neq 0$, $(x)$ is invertible as a fractional ideal (it has
+    inverse $(1/x)$), so by
+    \autoref{factorization_of_invertible_ideal_is_invertible}, it follows that
+    $\mathfrak{a}$ is invertible as well, as desired.
+  \end{proof}
+\end{enumerate}
+
+\end{document}

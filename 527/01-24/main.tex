@@ -1,0 +1,618 @@
+\documentclass[openany, amssymb]{amsart}
+\usepackage{mathrsfs,comment}
+\usepackage[margin=1.3333333333in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[normalem]{ulem}
+\usepackage{url}
+\usepackage[all,arc,2cell]{xy}
+\usepackage{enumerate}
+
+%%%% ADDED
+
+\usepackage{thmtools}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{todonotes}
+\usepackage{tikz-3dplot}
+\usepackage{quiver}
+\usepackage{eucal}[mathcal]
+\usepackage{enumitem}
+\usepackage{subfiles}
+%\usepackage{parskip}
+
+%%%
+
+%%% hyperref stuff is taken from AGT style file
+\usepackage{hyperref}  
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+  
+%\let\fullref\autoref
+%%
+%%  \autoref is very crude.  It uses counters to distinguish environments
+%%  so that if say {lemma} uses the {theorem} counter, then autrorefs
+%%  which should come out Lemma X.Y in fact come out Theorem X.Y.  To
+%%  correct this give each its own counter eg:
+%%                 \newtheorem{theorem}{Theorem}[section]
+%%                 \newtheorem{lemma}{Lemma}[section]
+%%  and then equate the counters by commands like:
+%%                 \makeatletter
+%%                   \let\c@lemma\c@theorem
+%%                  \makeatother
+%%
+%%  To work correctly the environment name must have a corrresponding 
+%%  \XXXautorefname defined.  The following command does the job:
+%%
+%\def\makeautorefname#1#2{\expandafter\def\csname#1autorefname\endcsname{#2}}
+%%
+%%  Some standard autorefnames.  If the environment name for an autoref 
+%%  you need is not listed below, add a similar line to your TeX file:
+%%  
+%%\makeautorefname{equation}{Equation}%
+%\def\equationautorefname~#1\null{(#1)\null}
+%\makeautorefname{footnote}{footnote}%
+%\makeautorefname{item}{item}%
+%\makeautorefname{figure}{Figure}%
+%\makeautorefname{table}{Table}%
+%\makeautorefname{part}{Part}%
+%\makeautorefname{appendix}{Appendix}%
+%\makeautorefname{chapter}{Chapter}%
+%\makeautorefname{section}{Section}%
+%\makeautorefname{subsection}{Section}%
+%\makeautorefname{subsubsection}{Section}%
+%\makeautorefname{theorem}{Theorem}%
+%\makeautorefname{thm}{Theorem}%
+%\makeautorefname{cor}{Corollary}%
+%\makeautorefname{lem}{Lemma}%
+%\makeautorefname{prop}{Proposition}%
+%\makeautorefname{pro}{Property}
+%\makeautorefname{conj}{Conjecture}%
+%\makeautorefname{defn}{Definition}%
+%\makeautorefname{notn}{Notation}
+%\makeautorefname{notns}{Notations}
+%\makeautorefname{rem}{Remark}%
+%\makeautorefname{quest}{Question}%
+%\makeautorefname{exmp}{Example}%
+%\makeautorefname{ax}{Axiom}%
+%\makeautorefname{claim}{Claim}%
+%\makeautorefname{ass}{Assumption}%
+%\makeautorefname{asss}{Assumptions}%
+%\makeautorefname{con}{Construction}%
+%\makeautorefname{prob}{Problem}%
+%\makeautorefname{warn}{Warning}%
+%\makeautorefname{obs}{Observation}%
+%\makeautorefname{conv}{Convention}%
+%
+%
+%%
+%%                  *** End of hyperref stuff ***
+%
+%%theoremstyle{plain} --- default
+%\newtheorem{thm}{Theorem}[section]
+%\newtheorem{cor}{Corollary}[section]
+%\newtheorem{prop}{Proposition}[section]
+%\newtheorem{lem}{Lemma}[section]
+%\newtheorem{prob}{Problem}[section]
+%\newtheorem{conj}{Conjecture}[section]
+%%\newtheorem{ass}{Assumption}[section]
+%%\newtheorem{asses}{Assumptions}[section]
+%
+%\theoremstyle{definition}
+%\newtheorem{defn}{Definition}[section]
+%\newtheorem{ass}{Assumption}[section]
+%\newtheorem{asss}{Assumptions}[section]
+%\newtheorem{ax}{Axiom}[section]
+%\newtheorem{con}{Construction}[section]
+%\newtheorem{exmp}{Example}[section]
+%\newtheorem{notn}{Notation}[section]
+%\newtheorem{notns}{Notations}[section]
+%\newtheorem{pro}{Property}[section]
+%\newtheorem{quest}{Question}[section]
+%\newtheorem{rem}{Remark}[section]
+%\newtheorem{warn}{Warning}[section]
+%\newtheorem{sch}{Scholium}[section]
+%\newtheorem{obs}{Observation}[section]
+%\newtheorem{conv}{Convention}[section]
+%
+%%%%% hack to get fullref working correctly
+%\makeatletter
+%\let\c@obs=\c@thm
+%\let\c@cor=\c@thm
+%\let\c@prop=\c@thm
+%\let\c@lem=\c@thm
+%\let\c@prob=\c@thm
+%\let\c@con=\c@thm
+%\let\c@conj=\c@thm
+%\let\c@defn=\c@thm
+%\let\c@notn=\c@thm
+%\let\c@notns=\c@thm
+%\let\c@exmp=\c@thm
+%\let\c@ax=\c@thm
+%\let\c@pro=\c@thm
+%\let\c@ass=\c@thm
+%\let\c@warn=\c@thm
+%\let\c@rem=\c@thm
+%\let\c@sch=\c@thm
+%\let\c@equation\c@thm
+%\numberwithin{equation}{section}
+%\makeatother
+
+%% theorems in usual style --- italicised text, bold header
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thm*}{Theorem}
+\newcommand{\mf}{\mathfrak}
+
+%% theorems in `definition' style --- regular text, bold header
+\theoremstyle{definition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{discussion}[theorem]{Discussion}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+
+\usepackage[nameinlink]{cleveref}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+%\DeclareMathOperator{\Pr}{Pr}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Zero}{Zero}
+\DeclareMathOperator*{\ord}{ord}
+\DeclareMathOperator*{\Res}{Res}
+\DeclareMathOperator{\length}{length}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mathcal{T}\mathrm{op}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Fun}{\mathrm{Fun}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\DeclareMathOperator{\Log}{Log}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mathcal{S}\mathrm{et}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\scA}{\mathscr A}
+\newcommand{\scB}{\mathscr B}
+\newcommand{\scC}{\mathscr C}
+\newcommand{\scD}{\mathscr D}
+\newcommand{\scE}{\mathscr E}
+\newcommand{\scF}{\mathscr F}
+\newcommand{\scG}{\mathscr G}
+\newcommand{\scH}{\mathscr H}
+\newcommand{\scI}{\mathscr I}
+\newcommand{\scJ}{\mathscr J}
+\newcommand{\scK}{\mathscr K}
+\newcommand{\scL}{\mathscr L}
+\newcommand{\scM}{\mathscr M}
+\newcommand{\scN}{\mathscr N}
+\newcommand{\scO}{\mathscr O}
+\newcommand{\scP}{\mathscr P}
+\newcommand{\scQ}{\mathscr Q}
+\newcommand{\scR}{\mathscr R}
+\newcommand{\scS}{\mathscr S}
+\newcommand{\scT}{\mathscr T}
+\newcommand{\scU}{\mathscr U}
+\newcommand{\scV}{\mathscr V}
+\newcommand{\scW}{\mathscr W}
+\newcommand{\scX}{\mathscr X}
+\newcommand{\scY}{\mathscr Y}
+\newcommand{\scZ}{\mathscr Z}
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\dz}{\,\mathrm dz}
+\newcommand{\dw}{\,\mathrm dw}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Har}{Har}
+\DeclareMathOperator{\Subhar}{Subhar}
+\DeclareMathOperator{\Suphar}{Suphar}
+\DeclareMathOperator{\Hol}{Hol}
+
+%\bibliographystyle{plain}
+
+%--------Meta Data: Fill in your info------
+\title{MATH 527 Lecture 2}
+\date{Wednesday January 23, 2024}
+
+\author{Isaiah Dailey}
+
+\begin{document}
+
+\maketitle
+
+Recall from last time: A \emph{relative category} is a pair
+$(\mathcal{C},\mathcal{W})$ where $\mathcal{C}$ is a category and $\mathcal{W}$
+is a wide subcategory. In many cases, given a relative category
+$(\mathcal{C},\mathcal{W})$, we can construct a \emph{category of fractions} or
+a \emph{homotopy category} $h(\mathcal{C},\mathcal{W})$, which comes equipped
+with a functor $\mathcal{C}\to h(\mathcal{C},\mathcal{W})$ that is universal
+amongst functors out of $\mathcal{C}$ that send morphisms in $\mathcal{W}$ to
+isomorphisms.
+
+Let $\mathcal{J}$ be a small category. For example, we could have
+$\mathcal{J}=[1]=\{0\to 1\}$. This category is called the \emph{walking
+morphism}, i.e., the category with two objects and a single non-identity
+morphism between them. Or we could have $\mathcal{J}=[1]\times[1]$ be the
+product of the walking morphism with itself. Etc.
+
+Then given another category $\mathcal{C}$, we can form a functor category
+$\Fun(\mathcal{J},\mathcal{C})$, whose objects are functors
+$\mathcal{J}\to\mathcal{C}$, and whose morphisms are natural transformations
+between such functors.
+
+In particular, if $\mathcal{C}$ admits a wide subcategory $\mathcal{W}$,
+then from the relative category $(\mathcal{C},\mathcal{W})$, we may
+associate the relative category
+$(\Fun(\mathcal{J},\mathcal{C}),\mathcal{W}_\mathcal{J})$, where
+$\mathcal{W}_\mathcal{J}\subseteq\Fun(\mathcal{J},\mathcal{C})$ is the wide
+subcategory whose morphisms are those natural transformations whose
+components belong to $\mathcal{W}$.
+
+\begin{example}
+  Consider the category $\Top$, and let $f:A\to X$ be a continuous map, i.e., a
+  morphism in $\Top$. Then let $X/f(A)$ be the pushout of the inclusion $f:A\to
+  X$ along the unique map $f(A)\to\ast$ (here $\ast$ denotes a singleton set
+  with the unique possible topology on it). In other words, $X/f(A)$ fits into
+  the following pushout diagram of spaces:
+  \[\begin{tikzcd}
+    A & X \\
+    \ast & {X/f(A)}
+    \arrow["f", from=1-1, to=1-2]
+    \arrow[from=1-1, to=2-1]
+    \arrow[from=1-2, to=2-2]
+    \arrow[from=2-1, to=2-2]
+    \arrow["\lrcorner"{anchor=center, pos=0.125, rotate=180}, draw=none, from=2-2, to=1-1]
+  \end{tikzcd}\]
+  More concretely, $X/f(A)$ is the topological quotient of the space
+  $X\amalg\ast$ under the equivalence relation $\sim$ generated by
+  $f(a)\sim\ast$ for all $a\in A$.
+\end{example}
+
+\begin{question}
+  Given $f:A\to X$ a continuous map between topological spaces, is there a long exact sequence
+  \[
+    \cdots
+    \to H_nA
+    \xrightarrow{f_*}H_nX
+    \to \widetilde{H}_n(X/f(A))
+    \xrightarrow{?} H_{n-1}A
+    \to\cdots\,?
+  \]
+\end{question}
+In general, the answer is no. But, as Hatcher tells us, the answer is yes if
+$f$ is the inclusion of a subspace $A$ such that $(X,A)$ is a ``good
+pair''. More generally, the answer is true if $f$ has the homotopy extension
+property (HEP).
+
+\begin{question}
+  Is this construction homotopically well behaved? I.e., is it a homotopy
+  invariant?
+
+  To start, let's make this question precise: As before, write $[1]=\{0\to 1\}$
+  for the walking morphism. Consider the category $\Fun([1],\Top)$. Its objects
+  are continuous maps $f:A\to X$ between spaces, and given two objects $f:A\to
+  X$ and $f':A'\to X'$, a morphism between them is the data of dashed arrows
+  which make the following diagram commute
+  \[\begin{tikzcd}
+    A & X \\
+    {A'} & {X'}
+    \arrow["f", from=1-1, to=1-2]
+    \arrow[dashed, from=1-1, to=2-1]
+    \arrow[dashed, from=1-2, to=2-2]
+    \arrow["{f'}", from=2-1, to=2-2]
+  \end{tikzcd}\]
+  Then there is a functor
+  \[
+    \Phi:\Fun([1],\Top)\to\Top,
+  \]
+  which sends a map $f:A\to X$ to the quotient $X/f(A)$ (exercise: What should this functor do to morphisms?). Now, let $\mathcal{W}\subseteq\Top$ be the wide subcategory whose morphisms are either homotopy equivalences or weak homotopy equivalences.
+
+  Then our question can be rephrased as follows: Does $\Phi$ take maps in
+  $\mathcal{W}_{[1]}$ to maps in $\mathcal{W}$?
+\end{question}
+Sadly, the answer to the question is no, in general. However, $\Phi$ \textit{is}
+homotopy invariant on ``nice inclusions'', e.g., those maps $f:A\to X$ with the
+HEP.
+
+\begin{example}
+  Let $X$ be a topological space which can be written as union of two subspaces: $X=A\cup B$. I.e., we have a pushout diagram
+  \[\begin{tikzcd}
+    {A\cap B} & B \\
+    A & X
+    \arrow[hook, from=1-1, to=1-2]
+    \arrow[hook, from=1-1, to=2-1]
+    \arrow[hook, from=1-2, to=2-2]
+    \arrow[hook, from=2-1, to=2-2]
+    \arrow["\lrcorner"{anchor=center, pos=0.125, rotate=180}, draw=none, from=2-2, to=1-1]
+  \end{tikzcd}\]
+\end{example}
+
+\begin{question}
+  In the setup of the above example, by taking homology, can we get a LES?
+\end{question}
+The answer is no, in general, but yes if $X$ can be written as the union of the
+\emph{interiors} of $A$ and $B$ (\'a la Mayer Vietoris).
+
+Considering these ideas might lead one to the notion of a \emph{homotopy
+pushout}, or a \emph{derived pushout}. 
+
+More specifically, given a relative category $(\mathcal{C},\mathcal{W})$, we
+would like a class of objects, called homotopy pushout squares, in
+$\Fun([1]\times[1],\mathcal{C})$ (whose objects are commutative squares in
+$\mathcal{C}$) which satisfies the following:
+\begin{itemize}
+  \item The class is closed under $\mathcal{W}_{[1]\times[1]}$.
+  \item Certain nice pushout squares in $\mathcal{C}$ should be homotopy
+  pushout squares, and
+  \item Any span (a diagram of the form
+  $\bullet\leftarrow\bullet\rightarrow\bullet$) in $\mathcal{C}$ should be
+  weakly equivalent to something which extends to a homotopy pushout square
+\end{itemize}
+However, in practice one usually runs into the following problems: 
+\begin{itemize}
+  \item This class of homotopy pushout squares cannot usually be deduced simply
+  by knowing $h(\mathcal{C},\mathcal{W})$ alone (usually pushout squares in
+  $\mathcal{C}$ are \textbf{not} pushout squares in
+  $h(\mathcal{C},\mathcal{W})$).
+  \item We usually cannot characterize homotopy pushouts in $\mathcal{C}$ via
+  any sort of universal property (and universal properties are the primary tool
+  we have for constructing and working with objects in category theory, so not
+  having them is bad).\footnote{
+    Here, we discussed what a good theory of ``homotopy pushouts'' should look
+    like. However, one might also ask what a good theory of ``homotopy
+    pullbacks'' or ``homotopy limits/colimits'' should look like.
+  }
+\end{itemize}
+
+\begin{example}
+  Consider the pushout diagram exhibiting the sphere as the union of two disks,
+  glued along their equators:
+  \[\begin{tikzcd}
+    {S^1} & {D^2_+} \\
+    {D^2_-} & {S^2}
+    \arrow[hook, from=1-1, to=1-2]
+    \arrow[hook, from=1-1, to=2-1]
+    \arrow[hook, from=1-2, to=2-2]
+    \arrow[hook, from=2-1, to=2-2]
+    \arrow["\lrcorner"{anchor=center, pos=0.125, rotate=180}, draw=none, from=2-2, to=1-1]
+  \end{tikzcd}\]
+  This \textbf{is} a homotopy pushout, but it is \textbf{not} a pushout in the
+  homotopy category $\mathcal{H}=h(\Top,\mathcal{W})$ (where here $\mathcal{W}$
+  is the collection of weak homotopy equivalences). To see this, suppose for
+  the sake of a contradiction that it were, then given any simply
+  connectedspace $W\in\Top$, the following diagram would be a pullback of sets:
+  \[\begin{tikzcd}
+    {\Hom_\mathcal{H}(S^2,W)} & {\Hom_\mathcal{H}(D^2_+,\mathcal W)} \\
+    {\Hom_\mathcal{H}(D^2_-,\mathcal W)} & {\Hom_\mathcal{H}(S^1,\mathcal W)}
+    \arrow[from=1-1, to=1-2]
+    \arrow[from=1-1, to=2-1]
+    \arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+    \arrow[from=1-2, to=2-2]
+    \arrow[from=2-1, to=2-2]
+  \end{tikzcd}\]
+  Note the top right and bottom left objects are in bijection with  $\pi_0(W)$,
+  while the bottom right object is in bijection with $\pi_1(W)$. Thus, since
+  $W$ is simply connected (i.e., $\pi_0(W)$ and $\pi_1(W)$ are both singleton
+  sets), we have that $\pi_2(W)=\Hom_\mathcal{H}(S^2,W)$ must be trivial as
+  well (since the pullback of the diagram of sets
+  $\ast\rightarrow\ast\leftarrow\ast$ is $\ast$). But $S^2$ is a simply
+  connected space with nontrivial $\pi_2$, so we reach a contradiction.
+\end{example}
+
+In other words, the theory we are looking for should live somewhere
+\emph{between} the notion of a relative category $(\mathcal{C},\mathcal{W})$
+and its homotopy category $h(\mathcal{C},\mathcal{W})$ --- neither of these
+objects contain the right information on their own. Infinity categories are
+precisely the setting we are looking for, in the sense that they interpolate
+between these two theories!
+
+Namely, from a relative category $(\mathcal{C},\mathcal{W})$, one can form an
+``$\infty$-homotopy category'' $h_\infty(\mathcal{C},\mathcal{W})$ --- which is
+an $\infty$-category --- where one can naturally define the notion of homotopy
+limits and colimits in terms of a suitably ``$\infty$-categorical'' universal
+property.
+
+\section{Simplicial stuff}
+
+Let $\Delta$ denote the category whose objects are the totally-ordered sets
+\[
+  [n]=\{0<1<2<\cdots<n\}\text{ for }n\in\mathbb{Z}_{\geq 0},
+\]
+and whose morphisms are order preserving functions, i.e., those functions
+$\alpha:[n]\to[m]$ such that $i\leq j\implies\alpha(i)\leq\alpha(j)$.
+
+\begin{remark}\phantom{a}
+  \begin{itemize}
+    \item The only isomorphisms in the category $\Delta$ are the identity maps.
+    \item The category $\Delta$ is a skeleton of the category of nonempty
+    finite totally-ordered sets and order-preserving maps between
+    them.\footnote{
+      A category is said to be \emph{skeletal} if it does not contain any
+      non-equal isomorphic objects. A \emph{skeleton} of a category
+      $\mathcal{C}$ is a skeletal subcategory of $\mathcal{C}$ whose inclusion
+      functor is an equivalence of categories.
+    }
+  \end{itemize}
+\end{remark}
+
+\begin{definition}
+  A \emph{simplicial set} is a functor $X:\Delta^\op\to\Set$. Moreover, we have
+  a \emph{category} of simplicial sets $\Fun(\Delta^\op,\Set)$. Professor Rezk
+  chooses to call this category $\mathrm{s}\mathcal{S}\mathrm{et}$, but
+  following Lurie, I will choose to call this $\Set_\Delta$.\footnote{
+    Given categories $\mathcal{C}$ and $\mathcal{D}$, it is common to write
+    $\mathcal{D}^\mathcal{C}$ to denote the functor category
+    $\Fun(\mathcal{C},\mathcal{D})$, and $\mathcal{D}_\mathcal{C}$ to denote
+    the functor category $\Fun(\mathcal{C}^\op,\mathcal{D})$.
+  }
+\end{definition}
+
+\begin{notation}\phantom a
+  \begin{itemize}
+    \item Given a simplicial set $X$, we write $X_n$ for the set $X([n])$. 
+    \item Given a simplicial set $X$ and a morphism $\alpha:[n]\to[m]$ in
+    $\Delta$, we write $\alpha^*$ for the induced map $X(\alpha):X_m\to X_n$.
+    \item We call elements of $X_n$ \emph{$n$-cells}.
+  \end{itemize}
+\end{notation}
+
+\end{document}

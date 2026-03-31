@@ -1,0 +1,664 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 6}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item State the product formula for the field $\mathbb{F}_q(t)$ and prove
+  it. (That is, prove the analogue of Theorem 7.13 for $\mathbb{F}_q(t)$.)
+
+  \bigskip
+
+  For each prime $\mathfrak{p}\leq A:=\mathbb{F}_q[t]$, recall we have a
+  discrete valuation $v_\mathfrak{p}$ defined on $K:=\mathbb{F}_q(t)$ (pg.\
+  56). Explicitly, $v_\mathfrak{p}(0)=\infty$, and when $x\in K^\times$,
+  $v_\mathfrak{p}(x)$ is the power of $\mathfrak{p}$ in the factorization of
+  the fractional ideal $(x)$ into products of powers of prime ideals of $A$
+  (which exists and is unique by Theorem 3.20). Equivalently, if
+  $\mathfrak{p}=(p)$, then $v_\mathfrak{p}(x)$ is the unique integer $m$
+  satisfying $x=p^m\frac{f}{g}$, where $f,g\in A\setminus\mathfrak{p}$.
+
+  Then by Example 7.1(b), for each prime $\mathfrak{p}\leq A$, the discrete
+  valuation $v_\mathfrak{p}$ on $K$ yields an absolute value
+  $|\cdot|_\mathfrak{p}$ on $K$ by the rule
+  \[
+    |x|_\mathfrak{p}:=\left(1/q^{\deg p}\right)^{v_\mathfrak{p}(x)},
+  \]
+  where $p\in A$ is such that $\mathfrak{p}=(p)$. (Note clearly $\deg p>0$
+  since otherwise $p$ would be a unit, contradicting
+  $\mathfrak{p}=(p)$. Moreover, $|x|_\mathfrak{p}$ is independent of choice of
+  generator $p$: Recall since $A$ is a Euclidean domain with norm function
+  given by degree, every generator of $\mathfrak{p}$ must have the same
+  degree.)
+
+  Finally, remember from the previous homework we also have an absolute value
+  $|\cdot|_\infty$ on $K^\times$ given by $|x|_\infty=q^{\deg f-\deg g}$, where
+  $f,g\in A$ are such that $x=f/g$.
+
+  Then, our claim is: Given $x\in K^\times$, we have
+  \[
+    \prod_{\mathfrak{p}}|x|_\mathfrak{p}
+    =1,
+  \]
+  where $\mathfrak{p}$ ranges over prime ideals of $A$ as well as the symbol
+  $\infty$.
+  \begin{proof}
+    Note that clearly the product $\pi(x):=\prod_{\mathfrak{p}}|x|_\mathfrak{p}$ is finite, as the factorization of the fractional ideal $(x)$ into primes is finite, so $|x|_\mathfrak{p}=1$ for all but finitely many $\mathfrak{p}$. 
+
+    Let $x\in K^\times$, so we can write
+    \[
+      x=up_1^{e_1}\cdots p_n^{e_n}
+    \]
+    for some nonzero integers $e_1,\ldots,e_n$, some unit $u\in A$, and some
+    prime elements $p_1,\ldots,p_n\in A$. Then since
+    $\pi:K^\times\to\mathbb{R}^\times$ is a homomorphism, it suffices to show
+    that $\pi(u)=1$ and $\pi(p)=1$ when $u\in A$ is a unit and when $p\in A$ is
+    prime. 
+
+    The former is obvious, as every absolute value evaluates to $1$ on units, since $\mathbb{R}^\times$ has no torsion.
+
+    Now, suppose $p\in A$ is prime, then we wish to show that $\pi(p)=1$. Let
+    $\mathfrak{p}:=(p)$, so it follows that $v_\mathfrak{p}(p)=1$ and
+    $v_{\mathfrak{q}}(p)=0$ for all prime ideals $\mathfrak{q}\leq A$ not equal
+    to $\mathfrak{p}$. Hence we have
+    \[
+      \pi(p)
+      =|p|_\mathfrak{p}|p|_\infty
+      =(1/q^{\deg p})^1\cdot q^{\deg p-\deg 1}
+      =q^{-\deg p+\deg p}
+      =1.\qedhere
+    \]
+  \end{proof}
+
+  \pagebreak
+  \item Let $L$ be a finite extension of $\mathbb{Q}_p$, and let $B$ be the
+  integral closure of $\mathbb{Z}_p$ in $L$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\arabic*)}]
+    \item Prove that $\mathbb{Z}_p$ is integrally closed.
+    \begin{proof}
+      Recall that $\mathbb{Z}_p$ is both an integral domain (it is contained in
+      a field) and a discrete valuation ring (see the discussion on pg.\ 116),
+      so by Proposition 3.2 it is integrally closed.
+    \end{proof}
+    \item Prove that $B$ is a complete DVR.
+    \begin{proof}
+      Write $K:=\mathbb{Q}_p$ and $A:=\mathbb{Z}_p$.
+
+      Write $|\cdot|$ for the unique extension of the $p$-adic absolute value
+      to $L$ (Theorem 7.38), and recall that $|\cdot|$ is a complete discrete
+      nonarchimedean absolute value on $L$. Let $B':=\{\alpha\in L:|\alpha|\leq
+      1\}$. Clearly $B'$ is complete, as it is a closed subset of $L$, which is
+      complete. Moreover $B$ is a DVR by Proposition 7.6. Thus it suffices to
+      show that $B=B'$.
+
+      First let $\beta\in B$, and let $f=x^n+\sum_{i=1}^{n}a_ix^{n-i}\in A[x]$
+      be the minimal polynomial of $\beta$ over $K$, so $|a_i|\leq 1$ for all
+      $i$. Then we have
+      \[
+        |\beta|^n
+        =\left|\sum_{i=1}^{n}a_i\beta^{n-i}\right|
+        \leq\max_{1\leq i\leq n}\left(|a_i||\beta^{n-i}|\right)
+        \leq\max_{1\leq i\leq n}|\beta|^{n-i}
+        =\max_{1\leq j\leq n-1}|\beta|^{j}.
+      \]
+      If we had $|\beta|>1$, then this inequality would become
+      $|\beta|^n\leq|\beta|^{n-1}$, a clear impossibility. Thus indeed
+      $|\beta|\leq 1$, so $\beta\in B'$, as desired.
+
+      On the other hand, let $\beta\in B'$, so $|\beta|\leq 1$, and let $f\in
+      K[x]$ denote the minimal polynomial of $\beta$ over $K$. Then we wish to
+      show $f\in A[x]$. Let $F/L$ be a finite extenson over which $f$ splits
+      completely, and extend the absolute value $|\cdot|$ from $K$ to $F$. By
+      uniqueness in Theorem 7.38, $|\cdot|_F$ also agrees with
+      $|\cdot|_L$. Then by Vieta's formulas, $f$'s coefficients are sums of
+      products of conjugates of $\beta$, so by multiplicativity and the
+      nonarchimedean inequality for the absolute value, it suffices to show
+      that any conjugate of $\beta$ also belongs to $B'$. To see this, let
+      $\sigma\in\Gal(F/K)$, then by the explicit formula given in Theorem 7.38,
+      we have
+      \[
+        |\sigma(\beta)|_F
+        =|\Nm_{F/K}(\sigma(\beta))|_K^{1/[L:K]}
+        =|\Nm_{F/K}(\beta)|_{K}^{1/[L:K]}
+        =|\beta|_F
+        \leq 1,
+      \]
+      where the second equality follows by Corollary 2.20.
+    \end{proof}
+    \item Prove that: If $k/\mathbb{F}_p$ is a finite extension of finite
+    fields, then $\Nm_{k/\mathbb{F}_p}(k^\times)=\mathbb{F}_p^\times$, i.e.,
+    every nonzero element of $\mathbb{F}_p$ is the norm of some element of $k$.
+    \begin{proof}
+      Write $n:=[k:\mathbb{F}_p]$, so $\Gal(k/\mathbb{F}_p)$ is cyclic of order
+      $n$ generated by the Frobenius morphism $\sigma:k\to k$ sending $x\mapsto
+      x^p$. Since $k$ is a finite field $p^n$, its group of units $k^\times$ is
+      cyclic of order $p^n-1$. Let $x\in k^\times$ be a generator, so the order
+      of $x$ is $p^n-1$. Then the image of
+      $\Nm_{k/\mathbb{F}_p}:k^\times\to\mathbb{F}_p^\times$ is generated by
+      \[
+        \Nm_{k/\mathbb{F}_p}(x)
+        =x\cdot x^p\cdot x^{p^2}\cdots x^{p^{n-1}}
+        =x^{\frac{p^n-1}{p-1}}.
+      \]
+      Note that $x^{\frac{p^n-1}{p-1}}$ has order $p-1$, as the order of $x$ is
+      $p^n-1$. Then it follows that
+      $|\Nm_{k/\mathbb{F}_p}(k^\times)|=p-1=|\mathbb{F}_p^\times|$, so by the
+      pigeonhole principle,
+      $\Nm_{k/\mathbb{F}_p}(k^\times)=\mathbb{F}_p^\times$, as desired.
+    \end{proof}
+    \item Prove that: If $k/\mathbb{F}_p$ is a finite extension of finite
+    fields, then $\Tr_{k/\mathbb{F}_p}(k)=\mathbb{F}_p$, i.e., every element of
+    $\mathbb{F}_p$ is the trace of some element of $k$.
+    \begin{proof}
+      $\Tr_{k/\mathbb{F}_p}:k\to\mathbb{F}_p$ is an $\mathbb{F}_p$-linear map,
+      and its image is nonzero (since by Remark 2.28(a), since $k/\mathbb{F}_p$
+      is separable, the bilinear form determined by the trace map is
+      nondegenerate, so trace map cannot be the zero map). Thus since the
+      dimension of its codomain is $1$; it must be surjective.
+    \end{proof}
+    \item Let $\mathfrak{P}$ be the maximal prime ideal of $B$, and let $k$
+    denote the residue field $B/\mathfrak{P}$. Then $pB=\mathfrak{P}^e$. Assume
+    $e=1$ (that is, $L/\mathbb{Q}_p$ is unramified). Prove that
+    $L/\mathbb{Q}_p$ is Galois with Galois group isomorphic to the Galois group
+    of the residue field extension $k/\mathbb{F}_p$.
+    \begin{proof}
+      Above we proved that $B$ is the valuation ring of $L$. Then this result
+      is Proposition 7.50 in the textbook and the fact that every extension of
+      finite fields is Galois. Explicitly, the isomorphism
+      $\Gal(L/\mathbb{Q}_p)\to\Gal(k/\mathbb{F}_p)$ is constructed as follows:
+      $\Gal(L/\mathbb{Q}_p)$ preserves $B$ and its maximal ideal, and so we get
+      a map $\Gal(L/\mathbb{Q}_p)\to\Gal(k/\mathbb{F}_p)$, which is the desired
+      isomorphism.
+
+      In particular, since $\Gal(k/\mathbb{F}_p)$ is cyclic of order $n$
+      generated by the Frobenius map $x\mapsto x^p$, it follows that
+      $\Gal(L/\mathbb{Q}_p)$ is also cyclic, generated by an element $\sigma$
+      of order $n$ satisfying $\sigma(\beta)\equiv \beta^p\bmod p$ for all
+      $\beta\in B$.
+    \end{proof}
+    \item Assume $L/\mathbb{Q}_p$ is unramified. Prove that for every
+    $u\in\mathbb{Z}_p^\times$, there exists $\alpha_0\in B^\times$ with
+    $\Nm_{L/\mathbb{Q}_p}(\alpha_0)\equiv u\bmod p$. Then construct
+    $\alpha_1\in B^\times$ with $\Nm_{L/\mathbb{Q}_p}(\alpha)=u$. Finally,
+    prove $\Nm_{L/\mathbb{Q}_p}(B^\times)=\mathbb{Z}_p^\times$.
+    \begin{proof}
+      First we make some claims. 
+      \begin{enumerate}[noitemsep,label={(\alph*)}]
+        \item $\Nm_{L/\mathbb{Q}_p}(B^\times)\subseteq\mathbb{Z}_p^\times$.
+        \item $\Nm_{L/\mathbb{Q}_p}:B^\times\to\mathbb{Z}_p^\times$ is
+        surjective modulo $p$.
+        \item $\Tr_{L/\mathbb{Q}_p}(B)\subseteq\mathbb{Z}_p$.
+        \item $\Tr_{L/\mathbb{Q}_p}:B\to\mathbb{Z}_p$ is surjective modulo $p$.
+        \item $\Nm_{L/\mathbb{Q}_p}(1+p^n\beta)\equiv
+        1+p^n\Tr_{L/\mathbb{Q}_p}(\beta)\bmod p^{2n}$ for all $\beta\in B$ and
+        $n\geq 1$.
+        \item $1+pB\subseteq B^\times$.
+        \item $\Nm_{L/\mathbb{Q}_p}:L\to \mathbb{Q}_p$ is continuous.
+      \end{enumerate}
+
+      \textbf{Claim (a).} Let $\beta\in B^\times$; note by the explicit formula
+      for the absolute value on $L$ given in Theorem 7.38, we have
+      \[
+        |\Nm_{L/\mathbb{Q}_p}(\beta)|
+        =|\beta|^{[L:\mathbb{Q}_p]}
+        =1^{[L:\mathbb{Q}_p]}
+        =1,
+      \]
+      so indeed $\Nm_{L/\mathbb{Q}_p}(\beta)\in\mathbb{Z}_p^\times$.
+
+      \textbf{Claim (b).} By the characterization of the isomorphism
+      $\Gal(L/\mathbb{Q}_p)\cong\Gal(k/\mathbb{F}_p)$ we gave in part (5) and
+      the characterization of $\Nm_{L/\mathbb{Q}_p}$ afforded by Corollary 2.20
+      (which we may apply as $\mathbb{F}_p$ is perfect, so $k/\mathbb{F}_p$ is
+      separable), given $\beta\in B$ with residue $\overline{\beta}\in B/pB=k$,
+      it follows that
+      \[
+        \Nm_{L/\mathbb{Q}_p}(\beta)
+        \equiv \Nm_{k/\mathbb{F}_p}(\overline{\beta})\bmod p.
+      \]
+      Now, let $u\in\mathbb{Z}_p^\times$, and write $\overline{u}$ for the residue of $u$ in $\mathbb{Z}_p/(p)=\mathbb{F}_p$. Then by part (4),
+      there exists some $\beta\in B$ such that its residue $\overline{\beta}$
+      in $B/pB=k$ satisfies
+      $\Nm_{k/\mathbb{F}_p}(\beta)=\overline{u}$. Moreover, we can take
+      $\beta\in B^\times$, as $B^\times\to k^\times$ is surjective because $B$
+      is local. Then we have
+      $\Nm_{L/\mathbb{Q}_p}(\beta)\in\mathbb{Z}_p^\times$ by claim (a), and
+      \[
+        \Nm_{L/\mathbb{Q}_p}(\beta)\equiv\Nm_{k/\mathbb{F}_p}(\overline{\beta})=\overline{u}\bmod p\implies\Nm_{L/\mathbb{Q}_p}(\beta)\equiv u\bmod p,
+      \]
+      as desired.
+
+      \textbf{Claim (c).} In part (2), we proved that $B$ is the integral
+      closure of $\mathbb{Z}_p$ in $L$, which is a finite, separable extension
+      of $\mathbb{Q}_p=\Frac\mathbb{Z}_p$. Then the claim follows from
+      Corollary 2.21.
+
+      \textbf{Claim (d).} By the characterization of the isomorphism
+      $\Gal(L/\mathbb{Q}_p)\cong\Gal(k/\mathbb{F}_p)$ we gave in part (5) and
+      the characterization of $\Tr_{L/\mathbb{Q}_p}$ afforded by Corollary 2.20
+      (which we may apply as $\mathbb{F}_p$ is perfect, so $k/\mathbb{F}_p$ is
+      separable), given $\beta\in B$ with residue $\overline{\beta}\in B/pB=k$,
+      it follows that
+      \[
+        \Tr_{L/\mathbb{Q}_p}(\beta)
+        \equiv \Tr_{k/\mathbb{F}_p}(\overline{\beta})\bmod p.
+      \]
+      Now, let $u\in\mathbb{Z}_p$, and write $\overline{u}$ for the residue of
+      $u$ in $\mathbb{Z}_p/(p)=\mathbb{F}_p$. Then by part (4), there exists
+      some $\beta\in B$ such that its residue $\overline{\beta}$ in $B/pB=k$
+      satisfies $\Tr_{k/\mathbb{F}_p}(\beta)=\overline{u}$. Then we have
+      $\Tr_{L/\mathbb{Q}_p}(\beta)\in\mathbb{Z}_p$ by claim (c), and
+      \[
+        \Tr_{L/\mathbb{Q}_p}(\beta)\equiv\Tr_{k/\mathbb{F}_p}(\overline{\beta})=\overline{u}\bmod p\implies\Tr_{L/\mathbb{Q}_p}(\beta)\equiv u\bmod p,
+      \]
+      as desired.
+
+      \textbf{Claim (e)}. Let $\beta\in B$, then we have
+      \[
+        \Nm_{L/\mathbb{Q}_p}(1+p^n\beta)
+        =\prod_{i=0}^{n}\sigma^i(1+p^n\beta )
+        =\prod_{i=0}^{n}(1+p^n\sigma^i(\beta)).
+      \]
+      It follows that $\Nm_{L/\mathbb{Q}_p}(1+p^n\beta)$ is a polynomial in
+      $p^n$ whose $p^n$ coefficient is
+      \[
+        \Tr_{L/\mathbb{Q}_p}(\beta)=\sum_{i=0}^{n-1}\sigma^i(\beta).
+      \]
+      The desired result follows.
+
+      \textbf{Claim (f).} Let $1+p\beta\in 1+pB$. Then note that
+      \[
+        |p\beta|=|p||\beta|\leq \frac{1}{p}\cdot 1=\frac{1}{p}<1,
+      \]
+      so that $|p\beta|\neq |1|$, hence
+      \[
+        |1+p\beta|=\max(|1|,|p\beta|)=1,
+      \]
+      so $1+p\beta\in B^\times$, as desired.
+
+      \textbf{Claim (g).} In part (2), we proved that each
+      $\sigma\in\Gal(L/\mathbb{Q}_p)$ preserves the norm, so by additivity
+      given $x_n\to x$ in $L$, we have
+      \[
+        |\sigma(x_n)-\sigma(x)|
+        =|\sigma(x_n-x)|
+        =|x_n-x|\to 0,
+      \]
+      so each $\sigma\in\Gal(L/\mathbb{Q}_p)$ is continuous. It follows that
+      $\Nm_{L/\mathbb{Q}_p}=\sigma^0\cdot\sigma^1\cdot\sigma^2\cdots\sigma^{n-1}$
+      is continuous, also, since compositions and products of continuous
+      functions are continuous.
+
+      Now that we have proven the claims, let $u\in\mathbb{Z}_p^\times$. Now we
+      claim there exists a sequence $(\alpha_n)_{n=0}^\infty\in B^\times$ such
+      that $\alpha_n\equiv 1\bmod p^n$ in $B$ and $
+      \Nm_{L/\mathbb{Q}_p}(\alpha_0\alpha_1\cdots\alpha_n)\equiv u\bmod
+      p^{n+1}$ in $\mathbb{Z}_p$ for all $n\geq 0$. We construct the
+      $\alpha_n$'s by induction. 
+
+      To start, note first of all by claim (c), there exists some $\alpha_0\in
+      B^\times$ with $\Nm_{L/\mathbb{Q}_p}(\alpha_0)\equiv u\bmod p$ in
+      $\mathbb{Z}_p$. Moreover clearly $\alpha_0\equiv 1\bmod p^0$ vacuously.
+
+      Now, suppose for some $n\geq 0$ that
+      $\alpha_0,\alpha_1,\ldots,\alpha_n\in B^\times$ have been constructed
+      such that each $\alpha_n\equiv 1\bmod p^n$ in $B$ and
+      $P_n:=\alpha_0\alpha_1\cdots\alpha_n\in B^\times$ satisfies
+      $N_{L/\mathbb{Q}_p}(P_n)\equiv u\bmod p^{n+1}$ in $\mathbb{Z}_p$. Note
+      $\Nm_{L/\mathbb{Q}_p}(P_n)\in\mathbb{Z}_p^\times$ by claim (a); it
+      follows that $\Nm_{L/\mathbb{Q}_p}(P_n)^{-1}u\equiv 1\bmod p^{n+1}$ in
+      $\mathbb{Z}_p$, so we can write
+      \[
+        \Nm_{L/\mathbb{Q}_p}(P_n)^{-1}u=1+p^{n+1}\zeta,\quad\zeta\in \mathbb{Z}_p.
+      \]
+      By claim (d), there exists $\beta\in B$ such that
+      $\Tr_{L/\mathbb{Q}_p}(\beta)\equiv\zeta\bmod p$ in $\mathbb{Z}_p$, say
+      \[
+        \Tr_{L/\mathbb{Q}_p}(\beta)=\zeta+px,\quad x\in\mathbb{Z}_p.
+      \]
+      Then define
+      \[
+        \alpha_{n+1}:=1+p^{n+1}\beta.
+      \]
+      Clearly $\alpha_{n+1}\equiv 1\bmod p^{n+1}$ in $B$ by construction, and
+      $\alpha_{n+1}\in B^\times$ by claim (f). To see that
+      $\Nm_{L/\mathbb{Q}_p}(\alpha_0\cdots\alpha_{n+1})\equiv u\bmod p^{n+2}$
+      in $\mathbb{Z}_p$, first note that by claim (e), we have
+      \[
+        \Nm_{L/\mathbb{Q}_p}(\alpha_{n+1})\equiv
+        1+p^{n+1}\Tr_{L/\mathbb{Q}_p}(\beta)\bmod p^{2(n+1)},
+      \]
+      say
+      \[
+        \Nm_{L/\mathbb{Q}_p}(\alpha_{n+1})
+        =1+p^{n+1}\Tr_{L/\mathbb{Q}_p}(\beta)+p^{2(n+1)}y,\quad y\in\mathbb{Z}_p.
+      \]
+      Then putting everything together, we have
+      \begin{align*}
+        \Nm_{L/\mathbb{Q}_p}(\alpha_0\alpha_1\cdots\alpha_{n+1})
+        &=\Nm_{L/\mathbb{Q}_p}(P_n)\Nm_{L/\mathbb{Q}_p}(1+p^{n+1}\beta) \\
+        &=\Nm_{L/\mathbb{Q}_p}(P_n)(1+p^{n+1}\Tr_{L/\mathbb{Q}_p}(\beta)+p^{2(n+1)}y) \\
+        &=\Nm_{L/\mathbb{Q}_p}(P_n)(1+p^{n+1}((\zeta+px)+p^{n+1}y)) 
+        \\
+        &=\Nm_{L/\mathbb{Q}_p}(P_n)(1+p^{n+1}\zeta+p^{n+2}(x+p^ny)) 
+        \\
+        &\equiv\Nm_{L/\mathbb{Q}_p}(P_n)(1+p^{n+1}\zeta)&(\bmod\ p^{n+2}) 
+        \\
+        &=\Nm_{L/\mathbb{Q}_p}(P_n)\Nm_{L/\mathbb{Q}_p}(P_n)^{-1}u  \\
+        &= u,
+      \end{align*}
+      as desired. Now that we have constructed the sequence, consider the
+      infinite product
+      \[
+        \prod_{i=0}^{\infty}\alpha_i.
+      \]
+      Since each $\alpha_n\equiv 1\bmod p^n$, it follows that for each $n\geq
+      0$ we can write $\alpha_n-1=\beta_np^n$ for some $\beta_n\in B$. Now,
+      write $P_n:=\prod_{i=0}^{n}\alpha_i$ for the $n^\text{th}$ partial
+      product. Let $0<n<m$, then we have
+      \[
+        |P_m-P_n|
+        =|P_n|\left|\prod_{i=n+1}^{m}(1+\beta_ip^i)-1\right|
+        =|P_n||p^{n+1}|\left|\beta_{n+1}+\beta_{n+2}p+\cdots\right|
+        \leq 1\cdot\frac{1}{p^{n+1}}\cdot 1
+        =\frac{1}{p^{n+1}}.
+      \]
+      Thus $(P_n)$ is Cauchy. Moreover, since each $\alpha_n\in B^\times$ and
+      $B^\times=\{\beta\in L:|\beta|=1\}$ is closed, it follows that $P_n$
+      converges to some value $\alpha\in B^\times$, as desired. Now, we claim
+      that $\Nm_{L/\mathbb{Q}_p}(\alpha)=u$. To see this, first note that given
+      $n\geq 0$, since $\Nm_{L/\mathbb{Q}_p}(P_n)\equiv u\bmod p^{n+1}$ in
+      $\mathbb{Z}_p$, we can write $\Nm_{L/\mathbb{Q}_p}(P_n)-u=\zeta_np^{n+1}$
+      for some $\zeta_n\in\mathbb{Z}_p$. Then it follows that given $n\geq 0$,
+      we have
+      \begin{align*}
+        |\Nm_{L/\mathbb{Q}_p}(\alpha)-u|
+        &\leq |\Nm_{L/\mathbb{Q}_p}(\alpha)-\Nm_{L/\mathbb{Q}_p}(P_n)|+|\Nm_{L/\mathbb{Q}_p}(P_n)-u| \\
+        &=|\Nm_{L/\mathbb{Q}_p}(\alpha)-\Nm_{L/\mathbb{Q}_p}(P_n)|+|\zeta_np^{n+1}| \\
+        &\leq|\Nm_{L/\mathbb{Q}_p}(\alpha)-\Nm_{L/\mathbb{Q}_p}(P_n)|+\frac{1}{p^{n+1}}.
+      \end{align*}
+      Since $P_n\to\alpha$ and $\Nm_{L/\mathbb{Q}_p}$ is continuous (by claim
+      (g)), it follows that the RHS goes to $0$ as $n\to\infty$, so we must
+      have $\Nm_{L/\mathbb{Q}_p}(\alpha)=u$, as desired.
+    \end{proof}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

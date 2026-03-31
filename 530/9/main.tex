@@ -1,0 +1,801 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture} Then we have a functor mmF:calC\to\Grp
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{Im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\al}{\mathrm{al}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 530 Assignment 9}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*.}]
+  \item 4-4. Show that $\mathbb{Q}[\sqrt{-23}]$ has class number $3$, and that $\mathbb{Q}[\sqrt{-47}]$ has class number $5$.
+  \begin{proof}[Proof 1]
+    Let $K=\mathbb{Q}[\sqrt{-23}]$. From HW2 Q1, we know that
+    $\mathcal{O}_K=\mathbb{Z}[\alpha]$ has integral basis $\{1,\alpha\}$, where
+    $\alpha=\tfrac{1+\sqrt{-23}}{2}$ has minimal polynomial
+    \[
+      f(x)=x^2-x+6,
+    \]
+    and the discriminant $\Delta_K$ of $K/\mathbb{Q}$ is $-23$. Moreover, the
+    data of an embedding $K\hookrightarrow\mathbb{C}$ is the choice of an
+    element $\alpha\in\mathbb{C}$ satisfying $\alpha^2=-23$ (since
+    $K\cong\mathbb{Q}[x]/(x^2+23)$), and there are two such elements, namely
+    $\pm i\sqrt{23}$. Both of these are nonreal, so it follows that $K$ admits
+    precisely two nonreal complex embeddings.
+
+    Then by Theorem 4.3, each element of the ideal class group $\Cl(K)$ admits a representative $\mathfrak{a}$ which is an ideal of $\mathcal{O}_K$ and satisfies
+    \[
+      \mathbb{N}\mathfrak{a}
+      \leq\frac{2!}{2^2}\cdot\frac{4}{\pi}\cdot\sqrt{23}
+      \approx 3.05,
+    \]
+    so $\mathbb{N}\mathfrak{a}\leq 3$. Let $\mathfrak{a}$ be such an ideal of
+    $\mathcal{O}_K=\mathbb{Z}[\alpha]$. We split into cases; in what follows,
+    we freely use Proposition 4.2 and identify the numerical norm with the norm
+    map defined on pg.\ 68.
+
+    \textbf{Case 1.} $\mathbb{N}\mathfrak{a}=2$. In this case, unravelling
+    definitions, it follows that $\mathfrak{a}$ is a prime ideal of
+    $\mathcal{O}_K$ lying over $(2)$. Note that $f$ factors as $x(x-1)$ modulo
+    $2$, so by my Lemma 1 on my HW4, it follows that $\mathfrak{a}$ is either
+    $(2,\alpha)$ or $(2,\alpha-1)$, and $(2)=(2,\alpha)(2,\alpha-1)$.
+
+    \textbf{Case 2.} $\mathbb{N}\mathfrak{a}=3$. In this case, it follows that
+    $\mathfrak{a}$ is a prime ideal of $\mathcal{O}_K$ lying over $(3)$. Since
+    $f$ factors as $x(x-1)$ modulo $3$, by my Lemma 1 on my HW4, we get that
+    $\mathfrak{a}$ is either $(3,\alpha)$ or $(3,\alpha-1)$, and
+    $(3)=(3,\alpha)(3,\alpha-1)$.
+
+    Hence, we've shown every nontrivial element of $\Cl(K)$ is represented by
+    the class of one of $(2,\alpha)$, $(3,\alpha)$, or one of
+    their inverses. In other words, writing $1=[\mathcal{O}_K]$,
+    $c_2=[(2,\alpha)]$ and $c_3=[(3,\alpha)]$, we have
+    \[
+      \Cl(K)=\{1,c_2,c_2^{-1},c_3,c_3^{-1}\}.
+    \]
+    Then we further claim that $c_3=c_2^{-1}$, and that $c_2$ has order at
+    least $3$. Supposing this had been shown, we'd have
+    \[
+      \Cl(K)
+      =\{1,c_2,c_2^{-1},c_2^{-1},c_2\}
+      =\{1,c_2,c_2^{-1}\}\implies|\Cl(K)|\leq 3,
+    \]
+    while on the other hand, since $c_2$ has order at least $3$, we know
+    $|\Cl(K)|\geq 3$. It'd follow that $h_K=|\Cl(K)|=5$, as desired.
+
+    %Hence, we've shown every nontrivial element of $\Cl(K)$ is represented by
+    %the class of one of $(2,\alpha)$, $(3,\alpha)$, or either of their
+    %inverses. Write $1=[\mathcal{O}_K]$, $c_2=[(2,\alpha)]$ and
+    %$c_3=[(3,\alpha)]$. Then we further claim that $c_3=c_2^{-1}$,
+    %$c_2^{-1}\neq c_2$, and $c_2\neq 1$ (the last implies that $c_2^{-1}\neq
+    %1$. Supposing this had been shown, we would have that
+    %\[
+    %  \Cl(K)
+    %  =\{1,c_2,c_2^{-1},c_3,c_3^{-1}\}
+    %  =\{1,c_2,c_2^{-1},c_2^{-1},c_2\}
+    %  =\{1,c_2,c_2^{-1}\},
+    %\]
+    %and these would be distinct elements, yielding that $h_K=|\Cl(K)|=3$, as
+    %desired.
+
+    \textbf{Claim 1.} $c_3=c_2^{-1}$. It suffices to show that $c_3c_2=1$, and
+    it further suffices to show $(3,\alpha)(2,\alpha)$ is principal. To see
+    this, note that since $\alpha^2=\alpha-6$, we have
+    \[
+      (3,\alpha)(2,\alpha)
+      =(6,3\alpha,2\alpha,\alpha^2)
+      =(6,\alpha,2\alpha,\alpha-6)
+      =(6,\alpha)
+      =(\alpha),
+    \]
+    where the last equality follows because
+    $6=-\alpha^2+\alpha=\alpha(1-\alpha)\in(\alpha)$.
+
+    \textbf{Claim 2.} $c_2$ has order at least $3$. Unravelling definitions, it
+    suffices to show that $(2,\alpha)^n$ is not principal for $n\in\{1,2\}$. To
+    that end, fix $n=1,2$, and suppose for the sake of a contradiction that
+    $(2,\alpha)^n=(\beta)$ for some
+    $\beta=a+b\alpha\in\mathbb{Z}[\alpha]=\mathcal{O}_K$ (so
+    $a,b\in\mathbb{Z}$). Recall the following diagram commutes:
+    \[\begin{tikzcd}
+      {K^\times} & {\Id(\mathcal{O}_K)} \\
+      {\mathbb{Q}^\times} & {\Id(\mathbb{Z})}
+      \arrow["{b\mapsto (b)}", from=1-1, to=1-2]
+      \arrow["{\Nm_{K/\mathbb{Q}}}"', from=1-1, to=2-1]
+      \arrow["{\mathfrak{a}\mapsto(\mathbb{N}\mathfrak{a})}", from=1-2, to=2-2]
+      \arrow["{a\mapsto(a)}", from=2-1, to=2-2]
+    \end{tikzcd}\]
+    (see pg.\ 14 and Proposition 4.2). It follows that we must have
+    \[
+      \Nm_{K/\mathbb{Q}}(\beta)=(\mathbb{N}(\alpha,2))^n=2^n.
+    \]
+    Using that the conjugate of $\alpha$ is $1-\alpha$ (this is the other root
+    of $f$) and that $\alpha(1-\alpha)=6$ we get that
+    \[
+      \Nm_{K/\mathbb{Q}}(\beta)
+      =\Nm_{K/\mathbb{Q}}(a+b\alpha)
+      =(a+b\alpha)(a+b(1-\alpha))
+      =a^2+ab+6b^2.
+    \]
+    Hence we must have $2^n=a^2+ab+6b^2$. Multiplying by $4$, this equation is
+    equivalent to
+    \[
+     2^{n+2}=(2a+b)^2+23b^2.
+    \]
+    Note that $2^{n+2}<23$ for $n\leq 2$, so this implies $b=0$. Hence the
+    equation becomes
+    \[
+      2^{n+2}=(2a)^2=4a^2\implies a^2=2^n.
+    \]
+    If $n=1$, this is a clear impossibility, as $a$ is an integer. On the other
+    hand, if $n=2$, then it follows that $a=\pm 2$, in which case we would have
+    that $(\alpha,2)^2=(\beta)=(2)$. Note that $\alpha^2=\alpha-6$ in
+    $(\alpha,2)^2$, so we would further have $\alpha-6\in(2)$, so
+    $\alpha-6=2(a+b\alpha)=2a+2b\alpha$ for some $a,b\in\mathbb{Z}$. Since
+    $\{1,\alpha\}$ forms an integral basis for $\mathcal{O}_K$, it follows that
+    $1=2b$, an impossibility given that $b\in\mathbb{Z}$. Hence $(2,\alpha)^2$
+    cannot have been principal to begin with, as desired.
+  \end{proof}
+
+  \begin{proof}[Proof 2]
+    Let $K=\mathbb{Q}[\sqrt{-47}]$. From HW2 Q1, we know that
+    $\mathcal{O}_K=\mathbb{Z}[\alpha]$ has integral basis $\{1,\alpha\}$ where
+    $\alpha=\tfrac{1+\sqrt{-47}}{2}$ has minimal polynomial
+    \[
+      f(x)=x^2-x+12,
+    \]
+    and the discriminant $\Delta_K$ of $K/\mathbb{Q}$ is $-47$. Moreover, the
+    data of an embedding $K\hookrightarrow\mathbb{C}$ is the choice of an
+    element $\alpha\in\mathbb{C}$ satisfying $\alpha^2=-47$ (since
+    $K\cong\mathbb{Q}[x]/(x^2+47)$), and there are two such elements, namely
+    $\pm i\sqrt{47}$. Both of these are nonreal, so it follows that $K$ admits
+    precisely two nonreal complex embeddings.
+
+    Then by Theorem 4.3, each element of the ideal class group $\Cl(K)$ admits a representative $\mathfrak{a}$ which is an ideal of $\mathcal{O}_K$ and satisfies
+    \[
+      \mathbb{N}\mathfrak{a}
+      \leq\frac{2!}{2^2}\cdot\frac{4}{\pi}\cdot\sqrt{47}
+      \approx 4.36,
+    \]
+    so $\mathbb{N}\mathfrak{a}\leq 4$. Let $\mathfrak{a}$ be such an ideal of
+    $\mathcal{O}_K=\mathbb{Z}[\alpha]$. We split into cases; in what follows,
+    we freely use Proposition 4.2 and identify the numerical norm with the norm
+    map defined on pg.\ 68.
+
+    \textbf{Case 1.} $\mathbb{N}\mathfrak{a}=2$. In this case, unravelling
+    definitions, it follows that $\mathfrak{a}$ is a prime ideal of
+    $\mathcal{O}_K$ lying over $(2)$. Note that $f$ factors as $x(x-1)$ modulo
+    $2$, so by my Lemma 1 on my HW4, it follows that $\mathfrak{a}$ is either
+    $(2,\alpha)$ or $(2,\alpha-1)$, and $(2)=(2,\alpha)(2,\alpha-1)$.
+
+    \textbf{Case 2.} $\mathbb{N}\mathfrak{a}=3$. In this case, it follows that
+    $\mathfrak{a}$ is a prime ideal of $\mathcal{O}_K$ lying over $(3)$. Since
+    $f$ factors as $x(x-1)$ modulo $3$, by my Lemma 1 on my HW4, we get that
+    $\mathfrak{a}$ is either $(3,\alpha)$ or $(3,\alpha-1)$, and
+    $(3)=(3,\alpha)(3,\alpha-1)$.
+
+    \textbf{Case 3.} $\mathbb{N}\mathfrak{a}=4$. In this case, it follows that
+    either $\mathfrak{a}$ is a prime ideal of $\mathcal{O}_K$ lying over $(2)$,
+    or $\mathfrak{a}$ is a product of two prime ideals of $\mathcal{O}_K$ lying
+    over $(2)$. Thus $\mathfrak{a}$ is one of $(\alpha,2)$, $(\alpha-1,2)$,
+    $(\alpha,2)^2$, $(\alpha-1,2)^2$, or $(\alpha-1,2)(\alpha,2)=(2)$.
+
+    Hence, we've shown every nontrivial element of $\Cl(K)$ is represented by
+    the class of one of $(2,\alpha)$, $(2,\alpha)^2$, $(3,\alpha)$, or one of
+    their inverses. In other words, writing $1=[\mathcal{O}_K]$,
+    $c_2=[(2,\alpha)]$ and $c_3=[(3,\alpha)]$, we have
+    \[
+      \Cl(K)=\{1,c_2,c_2^{-1},c_2^2,c_2^{-2},c_3,c_3^{-1}\}.
+    \]
+    Then we further claim that $c_3=c_2^{-2}$, and that $c_2$ has order at
+    least $5$. Supposing this had been shown, we'd have
+    \[
+      \Cl(K)
+      =\{1,c_2,c_2^{-1},c_2^2,c_2^{-2},c_2^{-2},c_2^{2}\}
+      =\{1,c_2,c_2^{-1},c_2^2,c_2^{-2}\}\implies|\Cl(K)|\leq 5,
+    \]
+    while on the other hand since the $c_2$ has order at least $5$, we know
+    $|\Cl(K)|\geq 5$. It'd follow that $h_K=|\Cl(K)|=5$, as desired.
+
+    \textbf{Claim 1.} $c_3=c_2^{-2}$. It suffices to show that $c_3c_2^2=1$, and to that end, it further suffices to show that $(\alpha,3)(\alpha,2)^2$ is principal. To see this, note that since $\alpha^2=\alpha-12$, we have
+    \begin{multline*}
+      (\alpha,3)(\alpha,2)^2
+      =(\alpha,3)(\alpha^2,2\alpha,4)
+      =(\alpha,3)(\alpha-12,2\alpha,4)
+      =(\alpha,3)(\alpha,4) \\
+      =(\alpha^2,4\alpha,3\alpha,12)
+      =(\alpha-12,\alpha,3\alpha,12)
+      =(\alpha,12)
+      =(\alpha),
+    \end{multline*}
+    where the last equality follows because $12=\alpha(1-\alpha)\in(\alpha)$.
+
+    \textbf{Claim 2.} $c_2$ has order at least $5$. It suffices to show that $(\alpha,2)^n$ is not principal for $1\leq n\leq 4$. To that end, fix some $1\leq n\leq 4$, and suppose for the sake of a contradiction that $(\alpha,2)^n=(\beta)$ for some $\beta=a+b\alpha\in\mathbb{Z}[\alpha]=\mathcal{O}_K$ (so $a,b\in\mathbb{Z}$). Then an argument similar to one given in the previous part yields that we must have
+    \[
+      a^2+ab+12b^2
+      =(a+b\alpha)(a+b(1-\alpha))
+      =\Nm_{K/\mathbb{Q}}(\beta)
+      =\mathbb{N}((\alpha,2)^n)
+      =2^n.
+    \]
+    Multiplying by $4$, this equation further implies that
+    \[
+      (2a+b)^2+47b^2=2^{n+2}.
+    \]
+    This implies that $b^2\leq 1$, because $47b^2> 2^{n+2}$ for $n\leq 4$ and
+    $b^2\geq 2$. If $b^2=1$, then we get that $(2a+b)^2=2^{n+2}-47$, but one
+    can check $2^{n+2}-47$ is not a square for $1\leq n\leq 4$, so we must have
+    $b^2=0$, meaning $b=0$. Then the equation becomes $4a^2=2^{n+2}\implies
+    a^2=2^n$. If $n$ is odd, this is an impossibility.
+
+    If $n=2$, then we get $a=\pm 2$, so that
+    $(\alpha,2)^2=(\alpha,2)^n=(\beta)=(2)$. Note that $\alpha^2=\alpha-12$
+    belongs to $(\alpha,2)^2$, so it would follow that there exists some
+    $a+b\alpha\in\mathbb{Z}[\alpha]=\mathcal{O}_K$ such that
+    $\alpha-12=2(a+b\alpha)$. Since $\{1,\alpha\}$ forms an integral basis for
+    $\mathcal{O}_K=\mathbb{Z}[\alpha]$, it follows that $1=2b$, but this is
+    impossible since $b\in\mathbb{Z}$.
+
+    If $n=4$, then we get $a=\pm 2^2=\pm 4$, so that
+    $(\alpha,2)^4=(\alpha,2)^n=(\beta)=(4)$. Note that
+    $2\alpha^3\in(2,\alpha)^4$, so it would follow that there exists some
+    $a+b\alpha\in\mathbb{Z}[\alpha]=\mathcal{O}_K$ such that
+    $4(a+b\alpha)=2\alpha^3$. Then using that $\alpha^2=\alpha-12$, we'd get
+    \[
+      4a+4b\alpha
+      =2\alpha^3
+      =2(\alpha-12)\alpha
+      =2(\alpha-12-12\alpha)
+      =-22\alpha-24.
+    \]
+    It follows that $-22=4b$, but this is an impossibility, as $4$ does not
+    divide $-22$ in $\mathbb{Z}$.
+
+    Thus we've shown that $(\alpha,2)^n$ is not principal for all $1\leq n\leq
+    4$; it follows $c_2$ has order greater than $4$, as desired.
+  \end{proof}
+
+  \pagebreak
+  \item 4-5. Let $K$ be an algebraic number field. Prove that there is a finite
+  extension $L$ of $K$ such that every ideal in $\mathcal{O}_K$ becomes
+  principal in $\mathcal{O}_L$.
+  \begin{proof}
+    Let $\{\mathfrak{a}_1,\ldots,\mathfrak{a}_n\}$ be a set of representatives
+    for the ideal class group of $K$ consisting of integral ideals (such a set
+    exists by Theorem 4.3). By finiteness of the class group, for each $1\leq
+    j\leq n$, there exists some $e_j\geq 1$ and some $\alpha_j\in\mathcal{O}_K$
+    such that $\mathfrak{a}_j^{e_j}=(\alpha_j)$; take the $e_j$'s to be
+    minimal. Define
+    \[
+      L:=K(\alpha_1^{1/e_1},\ldots,\alpha_n^{1/e_n}).
+    \]
+    Clearly this is a finite extension of $K$ ($[L:K]\leq e_1\cdots e_n$), and
+    $\mathcal{O}_L$ contains $\beta_j:=\alpha_j^{1/e_j}$ for all $1\leq j\leq
+    n$ (since $\mathcal{O}_L$ is the integral closure of $\mathcal{O}_K$ in
+    $L$, and $\beta_j$ satisfies the monic polynomial
+    $x^{e_j}-\alpha_j\in\mathcal{O}_K[x]$). Now, note that by the fact that
+    fractional ideals of $L$ form a free abelian group and
+    \[
+      (\mathfrak{a}_j\mathcal{O}_L)^{e_j}
+      =\mathfrak{a}_j^{e_j}\mathcal{O}_L
+      =\alpha_j\mathcal{O}_L
+      =\beta_j^{e_j}\mathcal{O}_L
+      =(\beta_j\mathcal{O}_L)^{e_j}
+    \]
+    with $e_j\geq 1$, it follows that
+    $\mathfrak{a}_j\mathcal{O}_L=\beta_j\mathcal{O}_L$, so $\mathfrak{a}_j$
+    generates a principal ideal in $\mathcal{O}_L$.
+
+    Now, let $\mathfrak{a}\leq\mathcal{O}_K$ be an ideal, then we claim
+    $\mathfrak{a}\mathcal{O}_L$ is principal. Note that since the
+    $\mathfrak{a}_j$'s generate the class group of $K$, it follows that there
+    exists $m_1,\ldots,m_n\in\mathbb{Z}$ such that
+    \[
+      [\mathfrak{a}]=[\mathfrak{a}_1]^{m_1}\cdots[\mathfrak{a}_n]^{m_n}
+      \quad\text{in }\Cl(K)
+    \]
+    Note that by assumption, for each $1\leq j\leq n$, we may write
+    $[\mathfrak{a}_j]^{-1}=[\mathfrak{a}_k]$ for some $1\leq k\leq n$, so WLOG
+    we may assume $m_j\geq 0$ for $1\leq j\leq n$.
+
+    In other words, we can write
+    \[
+      \mathfrak{a}=\mathfrak{a}_1^{m_1}\cdots\mathfrak{a}_n^{m_n}\cdot(a)
+    \]
+    for some $a\in K^\times$. Writing $a=a_1/a_2$ where
+    $a_1,a_2\in\mathcal{O}_K\setminus\{0\}$, it further follows that we have
+    the following equality between products of ideals in $\mathcal{O}_K$:
+    \[
+      (a_2)\cdot\mathfrak{a}
+      =\mathfrak{a}_1^{m_1}\cdots\mathfrak{a}_n^{m_n}\cdot(a_1).
+    \]
+    Extending to $\mathcal{O}_L$, we get
+    \[
+      (a_2\mathfrak{a})\mathcal{O}_L
+      =(a_1\mathfrak{a}_1^{m_1}\cdots\mathfrak{a}_n^{m_n})\mathcal{O}_L,
+      =a_1\mathcal{O}_L\cdot(\mathfrak{a}_1\mathcal{O}_L)^{m_1}\cdots(\mathfrak{a}_n\mathcal{O}_L)^{m_n},
+    \]
+    and the RHS is a product of principal ideals, so the LHS is principal also,
+    say $a_2\mathfrak{a}\mathcal{O}_L=\beta\mathcal{O}_L$ for some
+    $\beta\in\mathcal{O}_L$. Then since the fractional ideals of $L$ form a
+    group, it follows that
+    $\mathfrak{a}\mathcal{O}_L=a_2^{-1}\beta\mathcal{O}_L$ is a principal ideal
+    in $\mathcal{O}_L$ (and in fact $\beta/a_2\in\mathcal{O}_L$), as desired.
+  \end{proof}
+
+  \pagebreak
+  \item 4-7. Let $K=\mathbb{Q}[\sqrt{-1},\sqrt{5}]$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+    \item Show that $\mathcal{O}_K=\mathbb{Z}[\sqrt{-1},\frac{1+\sqrt{5}}{2}]$.
+    \begin{proof}
+      Let $\alpha=\frac{1+\sqrt{5}}{2}$ and $F=\mathbb{Q}[i]$. Note that $K/F$
+      is a degree $2$ extension and $\mathcal{O}_F=\mathbb{Z}[i]$ is a PID (in
+      fact, a Euclidean domain), so by Proposition 2.29, $\mathcal{O}_K$ is a
+      free $\mathbb{Z}[i]$-module of rank $2$. Then by Proposition 2.24, in
+      order to show that $\mathcal{O}_K=\mathbb{Z}[i,\alpha]$, it suffices to
+      show
+      \[
+        (D(1,\alpha))=(\disc(\mathcal{O}_K/\mathbb{Z}[i]))\quad\text{as ideals in $\mathbb{Z}[i]$}.
+      \]
+      To that end, first note that $K=F[\alpha]$, and $\alpha$ has minimal
+      polynomial $f=x^2-x-1=(x-\alpha)(x-(1-\alpha))$ over $F$, so that
+      $\alpha^2=\alpha+1$ and $\Tr_{K/F}(\alpha)=\alpha+(1-\alpha)=1$. Then we
+      have
+      \begin{align*}
+        D(1,\alpha)
+        &=\det\begin{bmatrix}
+          \Tr_{\mathcal{O}_K/\mathbb{Z}[i]}(1) & \Tr_{\mathcal{O}_K/\mathbb{Z}[i]}(\alpha) \\
+          \Tr_{\mathcal{O}_K/\mathbb{Z}[i]}(\alpha) & \Tr_{\mathcal{O}_K/\mathbb{Z}[i]}(\alpha^2)
+        \end{bmatrix} \\
+        &=\Tr_{K/F}(1)\Tr_{K/F}(\alpha^2)-\Tr_{K/F}(\alpha)^2 \\
+        &=2\cdot\Tr_{K/F}(\alpha+1)-\Tr_{K/F}(\alpha)^2 \\
+        &=2(\Tr_{K/F}(\alpha)+\Tr_{K/F}(1))-1 \\
+        &=2\cdot(1+2)-1 \\
+        &=5,
+      \end{align*}
+      where the second equality follows because $\Tr_{K/F}$ and
+      $\Tr_{\mathcal{O}_K/\mathbb{Z}[i]}$ agree on $\mathcal{O}_K$ (since any
+      $\mathbb{Z}[i]$-basis for $\mathcal{O}_K$ is a $F$-basis for $K$, as any
+      $\mathbb{Z}[i]$-linearly independent set remains linearly independent over
+      $\Frac\mathbb{Z}[i]=F$). Now, fix a $\mathbb{Z}[i]$-basis $\{1,\omega\}$
+      for $\mathcal{O}_K$, so we can write $\alpha=a+b\omega$ for some
+      $a,b\in\mathbb{Z}[i]$. Then by Lemma 2.23, we have
+      \[
+        D(1,\alpha)
+        =\det \begin{bmatrix}
+          1 & 0 \\
+          a & b
+        \end{bmatrix}^2 D(1,\omega)
+        =b^2\disc(\mathcal{O}_K/\mathbb{Z}[i]).
+      \]
+      But note $D(1,\alpha)=5=(2-i)(2+i)$ is square-free in $\mathbb{Z}[i]$ and
+      $\disc(\mathcal{O}_K/\mathbb{Z}[i])$ is nonzero, so $b$ must be a unit in
+      $\mathbb{Z}[i]$, meaning $D(1,\alpha)$ and
+      $\disc(\mathcal{O}_K/\mathbb{Z}[i])$ generate the same ideal of
+      $\mathbb{Z}[i]$, as desired.
+    \end{proof}
+    \item Show that the only primes (in $\mathbb{Z}$) that ramify in $K$ are
+    $2$ and $5$, and that their ramification indices are both $2$.
+    \begin{proof}
+      In what follows, $\Tr$ refers to $\Tr_{K/\mathbb{Q}}$ (which agrees with
+      $\Tr_{\mathcal{O}_K/\mathbb{Z}}$ on $\mathcal{O}_K$, since any
+      $\mathbb{Z}$-basis of $\mathcal{O}_K$ is a $\mathbb{Q}$-basis of $K$).
+
+      By Theorem 3.35, in order to show that $2$ and $5$ are the only primes in
+      $\mathbb{Z}$ that ramify in $K$, it suffices to show that $2$ and $5$ are
+      the only primes dividing $\disc(\mathcal{O}_K/\mathbb{Z})$. Note that by
+      our work above, $\{1,i,\alpha,i\alpha\}$ is an integral basis for
+      $\mathcal{O}_K$, and a straightforward computation using that
+      $\Gal(K/\mathbb{Q})\cong C_2\times C_2$ is generated by
+      \[
+        \sigma:i\mapsto -i,\sqrt{5}\mapsto\sqrt{5}
+        \qquad\text{and}\qquad
+        \tau:i\mapsto i,\sqrt{5}\mapsto-\sqrt{5},
+      \]
+      yields that $\Tr(1)=4$, $\Tr(i)=0$, $\Tr(\alpha)=2$, $\Tr(i\alpha)=0$,
+      $\Tr(\alpha^2)=\Tr(1+\alpha)=6$, and $\Tr(i\alpha^2)=0$. Then we have
+      \begin{align*}
+        \disc(\mathcal{O}_K/\mathbb{Z})
+        &=D(1,i,\alpha,i\alpha) \\
+        &=\det \begin{bmatrix}
+          \Tr(1) & \Tr(i) & \Tr(\alpha) & \Tr(i\alpha) \\
+          \Tr(i) & \Tr(-1) & \Tr(i\alpha) & \Tr(-\alpha) \\
+          \Tr(\alpha) & \Tr(i\alpha) & \Tr(\alpha^2) & \Tr(i\alpha^2) \\
+          \Tr(i\alpha) & \Tr(-\alpha) & \Tr(i\alpha^2) & \Tr(-\alpha^2)
+        \end{bmatrix} \\
+        &=\det \begin{bmatrix}
+          4 & 0 & 2 & 0 \\
+          0 & -4 & 0 & -2 \\
+          2 & 0 & 6 & 0 \\
+          0 & -2 & 0 & -6
+        \end{bmatrix}=400=2^4\cdot 5^2.
+      \end{align*}
+
+      Now, it remains to compute the ramification indices of $2$ and $5$. 
+
+      First we'll show $2$ has ramification index $2$. To that end, we first
+      compute the factorizations of $2$ in $\mathcal{O}_F=\mathbb{Z}[i]$ for
+      $F=\mathbb{Q}[i]$. Note that $i$ has minimal polynomial $f=x^2+1$ over
+      $\mathbb{Q}$. Note that $f$ factors as $f\equiv (x+1)^2\bmod 2$ in
+      $\mathbb{F}_2$, so by Theorem 3.41 we have
+      \[
+        2\mathbb{Z}[i]=(2,i+1)^2
+      \]
+      is a prime factorization of $2\mathbb{Z}[i]$ in $\mathbb{Z}[i]$. Now,
+      $\mathcal{O}_K=\mathbb{Z}[i][\alpha]$ and $\alpha$ has minimal polynomial
+      $g=x^2-x-1$ over $F$. Note that
+      $\mathbb{Z}[i]/(2,i+1)=\mathbb{Z}[-1]/(2)=\mathbb{F}_2$, and $g$ remains
+      irreducible in $\mathbb{R}_2$ (it has no roots in $\mathbb{F}_2$), so
+      again by Theorem 3.41 we have that $(2,i+1)$ remains prime in
+      $\mathcal{O}_K$. Thus indeed $(2)$ factors as $(2,i+1)^2$ in
+      $\mathcal{O}_K$, so it has ramification index $2$, as desired.
+
+      Similarly, since $f=x^2+1$ factors as $(x+2)(x+3)$ in $\mathbb{F}_5$, we have that in $\mathbb{Z}[i]$, $5$ has prime factorization
+      \[
+        5\mathbb{Z}[i]=(5,i+2)(5,i+3).
+      \]
+      Further note that in
+      $\mathbb{F}_5=\mathcal{O}_K/(5,i+2)=\mathcal{O}_K/(5,i+3)$, that
+      $g=x^2-x-1$ (the minimal polyomial of $\alpha$) factors as $(x+2)^2$, so
+      again by Theorem 3.41, we have that in $\mathcal{O}_K$, $5$ has prime
+      factorization
+      \[
+        5\mathcal{O}_K=(5,i+2,\alpha+2)^2(5,i+3,\alpha+2)^2.
+      \]
+      Hence it follows $5$ has ramification index $2$ also, as desired.
+    \end{proof}
+    \item Deduce that $K$ is unramified over $\mathbb{Q}[\sqrt{-5}]$. 
+    \begin{proof}
+      Let $L=\mathbb{Q}[\sqrt{-5}]$, so by HW2 we know that
+      $\mathcal{O}_L=\mathbb{Z}[\sqrt{-5}]$. Note that if $\mathfrak{p}\leq
+      \mathcal{O}_L$ ramifies in $\mathcal{O}_K$, then the underlying prime
+      $\mathfrak{p}\cap\mathbb{Z}$ ramifies over $\mathcal{O}_K$ by my Lemma 1
+      on my HW4.
+
+      Hence by the above, the only primes in $\mathcal{O}_L$ that possibly
+      ramify in $K$ are primes of $\mathcal{O}_L$ lying over $2$ or $5$.
+
+      Note that $f=x^2+5$ (the minimal polynomial of $\sqrt{-5}$) factors as
+      $(x+1)^2$ modulo $2$, so by Theorem 3.41 and my Lemma 1 on my HW4, we
+      have that the only prime of $\mathcal{O}_L$ lying over $2$ is
+      $(2,\sqrt{-5}+1)$, and that $(2,\sqrt{-5}+1)$ has ramification index $2$
+      over $2$. Similarly, $f$ is equivalent to $x^2$ modulo $5$, so the only
+      prime of $\mathcal{O}_L$ lying over $5$ is $(5,\sqrt{-5})=(\sqrt{-5})$,
+      and $(\sqrt{-5})$ has ramification index $2$ over $5$.
+
+      Hence it suffices to show that $\mathfrak{p}_1:=(2,\sqrt{-5}+1)$ and
+      $\mathfrak{p}_2:=(\sqrt{-5})$ do not ramify in $\mathcal{O}_K$.
+
+      To see the former, note that by part (b) and my Lemma 1 on my HW4, that
+      $(2,i+1)$ is the unique prime of $\mathcal{O}_K$ lying over
+      $2\in\mathbb{Z}$, so we can write
+      $\mathfrak{p}_1\mathcal{O}_K=(2,i+1)^e\mathcal{O}_K$ for some $e\geq
+      1$. Then we have
+      \[
+        2\mathcal{O}_K=\mathfrak{p}_1^2\mathcal{O}_K=(2,i+1)^{2e}\mathcal{O}_K.
+      \]
+      But we showed in part (b) that $2\mathcal{O}_K=(2,i+1)^2\mathcal{O}_K$,
+      so it follows that $e=1$, as desired.
+
+      On the other hand, note that by part (b) the only primes of $K$ lying
+      over $5$ are $\mathfrak{q}_1:=(5,i+2,\alpha+2)$ and
+      $\mathfrak{q}_2:=(5,i+3,\alpha+2)$, each with ramification index
+      $2$. Hence we can write
+      $\mathfrak{p}_2\mathcal{O}_K=\mathfrak{q}_1^{e_1}\mathfrak{q}_2^{e_2}$
+      for some $e_1,e_2\geq 0$. But then since $\mathfrak{p}_2$ is the only
+      prime of $\mathcal{O}_L$ lying over $5$, and $\mathfrak{p}_2$ has
+      ramification index $2$ over $5$, we have
+      \[
+        5\mathcal{O}_K
+        =\mathfrak{p}_2^2\mathcal{O}_K
+        =\mathfrak{q}_1^{2e_1}\mathfrak{q}_2^{2e_2}.
+      \]
+      Above we showed $5\mathcal{O}_K=\mathfrak{q}_1^2\mathfrak{q}_2^2$, so it
+      follows that $e_1=e_2=1$, meaning $\mathfrak{p}_2$ is unramified in
+      $\mathcal{O}_K$, as desired.
+
+      To see $K$ is unramified over $\mathbb{Q}[\sqrt{-5}]$ at the infinite
+      primes, it suffices to show that every real embedding of
+      $\mathbb{Q}[\sqrt{-5}]$ extends to a real embedding of $L$. But this is
+      vacuously true --- an embedding $\mathbb{Q}[\sqrt{-5}]\to\mathbb{R}$ is
+      the data of an element in $\mathbb{R}$ whose square is $-5$, and there is
+      no such element.
+    \end{proof}
+    \item Prove that $\mathbb{Q}[\sqrt{-5}]$ has class number $2$, and deduce
+    that $K$ is the Hilbert class field of $\mathbb{Q}[\sqrt{-5}]$.
+    \begin{proof}
+      The proof that $\mathbb{Q}[\sqrt{-5}]$ has class number $2$ is Example
+      4.6 in the textbook.
+
+      We know that $K/\mathbb{Q}[\sqrt{-5}]$ is unramified, it remains to show
+      it is abelian. But this is clear since
+      $|\Gal(K/\mathbb{Q}[\sqrt{-5}])=[K:\mathbb{Q}[\sqrt{-5}]=2$, so
+      $\Gal(K/\mathbb{Q}[\sqrt{-5}])$ has prime order, and is therefore
+      abelian.
+
+      Now, note that there cannot be any greater extension of $\mathbb{Q}[\sqrt{-5}]$ that is abelian and unramified, 
+
+      Now, recall that the Hilbert class field of $\mathbb{Q}[\sqrt{-5}]$ has
+      Galois group canonically isomorphic to $\Cl(\mathbb{Q}[\sqrt{-5}])$,
+      which as we've said has class number $2$. Hence $K$ must be maximal, as
+      it is a degree $2$ unramified abelian extension, and therefore $K$ is the
+      Hilbert class field, as desired.
+    \end{proof}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}

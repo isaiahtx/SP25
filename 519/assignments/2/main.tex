@@ -1,0 +1,845 @@
+\documentclass[10pt]{article}
+\usepackage[all,arc,2cell]{xy}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[normalem]{ulem}
+\usepackage{amsfonts}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{cancel}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{eucal}[mathcal]
+\usepackage{fancyhdr}
+\usepackage{hyperref}  
+\usepackage{mathrsfs}
+\usepackage{pdfsync}
+\usepackage{quiver}
+\usepackage{subfiles}
+\usepackage{thmtools}
+\usepackage{tikz-3dplot}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{url}
+
+\newenvironment{solution}
+{\renewcommand\qedsymbol{}\begin{proof}[Solution]}
+{\end{proof}}
+
+\newtheoremstyle{note}% name
+  {3pt}%      Space above
+  {3pt}%      Space below
+  {}%         Body font
+  {}%         Indent amount (empty = no indent, \parindent = para indent)
+  {\bfseries}% Thm head font
+  {.}%        Punctuation after thm head
+  {.5em}%     Space after thm head: " " = normal interword space;
+        %       \newline = linebreak
+  {}%         Thm head spec (can be left empty, meaning `normal')
+
+\theoremstyle{note}
+
+\newtheorem{lemma}{Lemma}
+
+\newenvironment{example}
+{\renewcommand\qedsymbol{}\begin{proof}[Example]}
+{\end{proof}}
+
+% The following are my personal macros, you may not like them, feel free to change as desired.
+
+\hypersetup{%
+	colorlinks,%
+	linkcolor={red!60!black},%
+	citecolor={red!60!black},%
+	urlcolor={red!60!black}%
+}
+
+%\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+%\newtheorem{proposition}[theorem]{Proposition}
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem*{thm*}{Theorem}
+%\newcommand{\n}{\mbf{n}}
+%\newcommand{\m}{\mbf{m}}
+%
+%%% theorems in `definition' style --- regular text, bold header
+%\theoremstyle{definition}
+%\newtheorem{claim}[theorem]{Claim}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{warning}[theorem]{Warning}
+%\newtheorem{definition}[theorem]{Definition}
+%\newtheorem{exercise}[theorem]{Exercise}
+%\newtheorem{condition}[theorem]{Condition}
+%\newtheorem{discussion}[theorem]{Discussion}
+%\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{convention}[theorem]{Convention}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+%\newtheorem{example}[theorem]{Example}
+
+\tikzcdset{scale cd/.style={every label/.append style={scale=#1},
+    cells={nodes={scale=#1}}}}
+\newcommand{\ol}{\overline}
+\newcommand{\bDelta}{\mathbf{\Delta}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\wh}{\widehat}
+
+%% scale a tikz diagram with [sep=small]
+
+\DeclareMathOperator*{\Rlim}{Rlim}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Cl}{Cl}
+
+%% indent subsections in table of contents
+\makeatletter 
+%%\def\l@subsection{\@tocline{2}{0pt}{1pc}{5pc}{}} 
+\def\l@subsection{\@tocline{2}{0pt}{2pc}{6pc}{}} \makeatother
+\DeclareMathOperator{\Ch}{Ch}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\imm}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\chr}{char}
+\newcommand{\Mod}{\mbf{Mod}}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\Cell}{\mbf{Cell}}
+\newcommand{\CoMod}{\mbf{CoMod}}
+\newcommand{\Mon}{\mbf{Mon}}
+\newcommand{\CMon}{\mbf{CMon}}
+\newcommand{\Gr}{\mbf{Gr}}
+\newcommand{\GrMod}{\mbf{GrMod}}
+\newcommand{\cSH}{\mathcal{SH}}
+\newcommand{\Top}{\mbf{Top}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\aast}{{\ast\ast}}
+\newcommand{\acast}{{\ast,\ast}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ab}{\mbf{Ab}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\bgCRing}{\mbf{bgCRing}}
+\newcommand{\CRing}{\mbf{CRing}}
+\newcommand{\AGrCRing}{A\mbf{GrCRing}}
+\newcommand{\GrCAlg}{\mbf{GrCAlg}}
+\newcommand{\GCA}{\mbf{GCA}}
+\newcommand{\AGrCAlg}{A\mbf{GrCAlg}}
+\newcommand{\GrCRing}{\mbf{GrCRing}}
+\newcommand{\CStabRing}[1]{\mbf{CStabRing}_{#1}}
+\newcommand{\GrAb}{\mbf{GrAb}}
+\newcommand{\hoTop}{\mbf{hoTop}}
+\newcommand{\hoCW}{\mbf{hoCW}}
+\newcommand{\CW}{\mbf{CW}}
+\newcommand{\SSet}{\mbf{SSet}}
+\newcommand{\xr}{\xrightarrow}
+\newcommand{\Sp}{\mbf{Sp}}
+\newcommand{\hoSp}{\mbf{hoSp}}
+\newcommand{\ho}{\mbf{ho}}
+\newcommand{\SH}[1]{\mbf{SH}_{#1}}
+\newcommand{\Ha}[1]{\mbf{H}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Sms}[1]{{\mbf{Sm}\boldsymbol{/}{#1}}}
+\newcommand{\Spt}[1]{\mbf{Spt}_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\SptSig}[1]{\mbf{Spt}^\Sigma_T\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Spc}[1]{{\mbf{Spc}\boldsymbol{(}{#1}\boldsymbol{)}}}
+\newcommand{\Spca}[1]{\mbf{Spc}_\ast\boldsymbol{(}{#1}\boldsymbol{)}}
+\newcommand{\Set}{\mbf{Set}}
+\newcommand{\Map}{\mathrm{Map}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Grp}{\mbf{Grp}}
+\newcommand{\Ord}{\mbf{Ord}}
+\newcommand{\RMod}{R-\mbf{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\makeatletter
+\newcommand\xleftrightarrow[2][]{%
+  \ext@arrow 9999{\longleftrightarrowfill@}{#1}{#2}}
+\newcommand\longleftrightarrowfill@{%
+  \arrowfill@\leftarrow\relbar\rightarrow}
+\makeatother
+
+\makeatletter
+\newcommand{\xRightarrow}[2][]{\ext@arrow 0359\Rightarrowfill@{#1}{#2}}
+\makeatother
+
+\newcommand{\from}{\colon}
+\newcommand{\sseq}{\subseteq}
+\newcommand{\wt}{\widetilde}
+\newcommand{\spseq}{\supseteq}
+\newcommand{\brn}{\mathbb R^n}
+\newcommand{\bRn}{\mathbb R^n}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\bS}{\mathbb S}
+\newcommand{\bA}{\mathbb A}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\sk}{\mathrm{sk}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\p}{{_\perp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\mono}{\rightarrowtail}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\renewcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\scS}{\mathscr{S}}
+\newcommand{\scX}{\mathscr{X}}
+\newcommand{\scU}{\mathscr{U}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\bN}{\mathbb{N}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\vare}{\varepsilon}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\newcommand\defeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny def}}}{=}}}
+\newcommand{\phantomreplace}[2]{\makebox[0pt][l]{#1}\hphantom{#2}}
+\newcommand{\phantommathreplace}[2]{\makebox[0pt][l]{$\displaystyle #1$}\hphantom{#2}}
+\makeatletter
+\newcommand{\skipitems}[1]{%
+  \addtocounter{\@enumctr}{#1}%
+}
+\makeatother
+\newcommand{\Cof}{\mathcal C\mathrm{of}}
+\newcommand{\Fib}{\mathcal F\mathrm{ib}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\inj}{\text-\mathrm{inj}}
+\newcommand{\proj}{\text-\mathrm{proj}}
+\newcommand{\fib}{\text-\mathrm{fib}}
+\newcommand{\cell}{\text-\mathrm{cell}}
+\renewcommand{\1}{\mbf{1}}
+\newcommand{\cof}{\text-\mathrm{cof}}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Emb}{Emb}
+\DeclareMathOperator{\Irred}{Irred}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator*{\holim}{holim}
+\DeclareMathOperator{\Mor}{Mor}
+
+\pagestyle{fancy}
+
+\raggedbottom{}
+
+\lhead{Isaiah Dailey}
+\chead{MATH 519 Assignment 2}
+\rhead{667772514}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{lemma}\label{homogeneous_smooth_implies_polynomial}
+  Suppose $f:\mathbb{R}^n\to\mathbb{R}$ is smooth and homogeneous of degree
+  $2$, in the sense that $f(tx)=t^2f(x)$ for all $t\in\mathbb{R}$. Then
+  \[
+    f(x)
+    =\frac{1}{2}\sum_{i,j=1}^{n}\frac{\partial^2 f}{\partial x^i\partial x^j}(0)x^ix^j
+  \]
+  is a degree $2$ homogeneous polynomial in the $x^i$'s.
+\end{lemma}
+\begin{proof}
+  Fix some $x\in\mathbb{R}^n$, and let $h:\mathbb{R}\to\mathbb{R}$ send
+  $t\mapsto f(tx)$. Then from the formula $t^2f(x)=h(t)$, we get that $h''$ is
+  constant:
+  \[
+    h''(t)=2f(x).
+  \]
+  In particular,
+  \[
+    h''(0)=2f(x).
+  \]
+  On the other hand, two applications of the chain rule yield
+  \[
+    h''(t)
+    =\sum_{i,j=1}^{n}x^ix^j\frac{\partial f}{\partial x^i\partial x^j}(tx).
+  \]
+  Putting everything together, we get
+  \[
+    f(x)
+    =\frac{1}{2}h''(0)
+    =\frac{1}{2}\sum_{i,j=1}^{n}x^ix^j\frac{\partial f}{\partial x^i\partial x^j}(0).\qedhere
+  \]
+\end{proof}
+
+\begin{lemma}\label{any_christoffel_yields_connection}
+  Supoose $M$ is an $n$-dimensional smooth manifold, $(U,x^i)$ is a smooth
+  coordinate chart on $M$, and $\Gamma^k_{ij}\in\mathscr{C}^\infty(M)$ are
+  smooth functions for $1\leq i,j,k\leq n$. Then there is a unique connection
+  $\nabla$ on $U$ satisfying
+  \[
+    \nabla_{\partial_i}\partial_j
+    =\Gamma^k_{ij}\partial_k,
+  \]
+  where $\partial_i$ is shorthand for $\frac{\partial}{\partial x^i}$.
+\end{lemma}
+\begin{proof}
+  Uniqueness is clear: By the axioms for a connection, given
+  $X,Y\in\mathfrak{X}(U)$ with $X=X^i\partial_i$ and $Y=Y^i\partial_i$, we must
+  define
+  \[
+    \nabla_XY
+    =\sum_{k=1}^{n}\left(\sum_{j=1}^{n}X^j\partial_j(Y^k)+\sum_{i,j=1}^{n}\Gamma^k_{ij}X^iY^j\right)\partial_k.
+  \]
+  It is straightforward to check that this formula defines a connection on $U$.
+\end{proof}
+
+\begin{lemma}\label{Christoffel_overlaps}
+  Let $M$ be a smooth $n$-manifold, and suppose $\mathcal{U}=\{(U,x^i)\}$ is an
+  open cover of $M$ by smooth charts. Further suppose that we have a rule
+  associating a family of functions $(\Gamma^k_{ij})_{1\leq i,j,k\leq n}$ in
+  $\mathscr{C}^\infty(U)$ to each $U\in\mathcal{U}$ satisfying the following
+  property: Given charts $(U,x^i)$ and $(V,y^i)$ in $\mathcal{U}$ with
+  associated families $(\Gamma^k_{ij})$ and $(\overline{\Gamma}^k_{ij})$, for
+  all $1\leq i,j,k\leq n$, the following equation holds on $U\cap V$:
+  \[
+    \overline{\Gamma}^k_{ij}
+    =\sum_{\alpha,\beta,\ell=1}^{n}\Gamma^\ell_{\alpha\beta}\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\frac{\partial y^k}{\partial x^\ell}+
+    \sum_{\beta=1}^{n}\frac{\partial^2x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}
+  \]
+  Then there exists a unique connection $\nabla$ on $M$ such that given a chart
+  $(U,x^i)$ in $\mathcal{U}$, the family $(\Gamma^k_{ij})$ associated to $U$ is
+  precisely the collection of Christoffel symbols for $\nabla$ on $U$.
+\end{lemma}
+\begin{proof}
+  Let $X,Y\in\mathfrak{X}(M)$, define $\nabla_XY$ to be the rough vector field
+  defined as follows: Given a smooth chart $(U,x^i)\in\mathcal{U}$ with
+  associated family $\Gamma^k_{ij}$, write $\widetilde{\nabla}$ for the
+  connection on $U$ whose Christoffel symbols are given by the
+  $\Gamma^k_{ij}$'s (\autoref{any_christoffel_yields_connection}). Then given $p\in U$, define
+  \[
+    (\nabla_XY)_p:=(\widetilde{\nabla}_{X|_U}V|_U)_p
+  \]
+  Clearly this construction is smooth provided it is well-defined, as locally
+  $(\nabla_XY)|_U=\widetilde{\nabla}_{X|_U}Y|_U$. To see it is well-defined,
+  suppose we are given two charts $(U,x^i),(V,y^i)$ in $\mathcal{U}$ with
+  associated families $(\Gamma_{ij}^k)$ and $(\overline{\Gamma}^k_{ij})$, if we
+  write $\nabla$ and $\overline{\nabla}$ for the induced connections on $U$ and
+  $V$, respectively, then for all $X,Y\in\mathfrak{X}(M)$, we claim that
+  \[
+    \nabla_{X|_U}(Y|_U)|_{U\cap V}=\overline{\nabla}_{X|_V}(Y|_V)|_{U\cap V}.
+  \]
+  This will show well-definededness. To that end, by the connection axioms it
+  further suffices to consider the case that $X=\frac{\partial}{\partial y^i}$
+  an $Y=\frac{\partial}{\partial y^j}$ for some $1\leq i,j\leq n$. In what
+  follows, we will write $\nabla(X,Y)$ instead of $\nabla_XY$. Then it further
+  suffices to show that
+  \[
+    \nabla\left(\frac{\partial}{\partial y^i},\frac{\partial}{\partial y^j}\right)=\sum_{k=1}^{n}\overline{\Gamma}^k_{ij}\frac{\partial}{\partial y^k}\ \text{ on $U\cap V$ for all }1\leq i,j\leq n.
+  \]
+  Recall the following equations in $\mathfrak{X}(U\cap V)$:
+  \[
+    \frac{\partial}{\partial y^i}
+    =\sum_{j=1}^{n}\frac{\partial x^j}{\partial y^i}\frac{\partial}{\partial x^j}
+    \qquad\text{and}\qquad
+    \frac{\partial}{\partial x^i}
+    =\sum_{j=1}^{n}\frac{\partial y^j}{\partial x^i}\frac{\partial}{\partial y^j},
+  \]
+  we will use these freely in what follows. Moreover, in what follows, all
+  terms are summed over all indices other than $i$, $j$, or $k$ that appear in
+  them. Now, by the definition of a connection, given $1\leq i,j,\leq n$, we
+  have (each term summed over all indices that appear in it besides $i$ or $j$)
+  \begin{align*}
+    \nabla\left(\frac{\partial}{\partial y^i},\frac{\partial}{\partial y^j}\right)
+    &= \nabla\left(\frac{\partial x^\alpha}{\partial y^i}\frac{\partial}{\partial x^\alpha},\frac{\partial x^\beta}{\partial y^j}\frac{\partial}{\partial x^\beta}\right) \\
+    &=\frac{\partial x^\alpha}{\partial y^i}\left[\frac{\partial x^\beta}{\partial y^j}\nabla\left(\frac{\partial}{\partial x^\alpha},\frac{\partial}{\partial x^\beta}\right)+\frac{\partial}{\partial x^\alpha}\left(\frac{\partial x^\beta}{\partial y^j}\right)\frac{\partial}{\partial x^\beta}\right] \\
+    &=\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\Gamma^\ell_{\alpha\beta}\frac{\partial}{\partial x^\ell}+\frac{\partial x^\alpha}{\partial y^i}\frac{\partial}{\partial x^\alpha}\left(\frac{\partial x^\beta}{\partial y^j}\right)\frac{\partial}{\partial x^\beta} \\
+    &=\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\Gamma^{\ell}_{\alpha\beta}\frac{\partial y^k}{\partial x^\ell}\frac{\partial}{\partial y^k}+\frac{\partial}{\partial y^i}\left(\frac{\partial x^\beta}{\partial y^j}\right)\frac{\partial y^k}{\partial x^\beta}\frac{\partial}{\partial y^k} \\
+    &=\left[\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\frac{\partial y^k}{\partial x^\ell}\Gamma^\ell_{\alpha\beta}+\frac{\partial^2x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}\right]\frac{\partial}{\partial y^k} \\
+    &=\overline{\Gamma}^k_{ij}\frac{\partial}{\partial y^k}.\qedhere
+  \end{align*}
+\end{proof}
+
+\begin{enumerate}[listparindent=\parindent,parsep=5pt,label={\arabic*)}]
+  \item Let $\nabla$ be a connection on a manifold $M$. Given a local chart
+  $(U,x^i)$, let $(TU,x^i,v^j)$ be the induced local chart for $TM$, and let
+  $X^\nabla\in\mathfrak{X}(TM)$ be the spray of $\nabla$:
+  \[
+    X^\nabla:=v^i\frac{\partial}{\partial x^i}-\Gamma^k_{ij}v^iv^j\frac{\partial}{\partial v^k},
+  \]
+  where $\Gamma^k_{ij}$ are the Christoffel symbols for $\nabla$ in the
+  chart $(U,x^i)$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item Show that $X^\nabla$ satisfies
+    \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\alph*)}]
+      \item $d_v\mathrm{pr}(X^\nabla)=v$, for all $v\in TM$, where
+      $\mathrm{pr}:TM\to M$ is the bundle projection;
+      \begin{proof}
+        This simply amounts to unravelling definitions, as in standard basis
+        $\left\{\frac{\partial}{\partial x^i},\frac{\partial}{\partial
+        v^j}\right\}$ on $T_vTM$ and $\left\{\frac{\partial}{\partial
+        x^i}\right\}$ on $T_{\mathrm{pr}(v)}M$, $d_v\mathrm{pr}:T_vTM\to
+        T_{\mathrm{pr}(v)}M$ is the canonical projection, so
+        \[
+          d_v\mathrm{pr}(X^\nabla_v)
+          =v^i\frac{\partial}{\partial x^i}
+          =v.\qedhere
+        \]
+      \end{proof}
+      \item $(m_t)_*X^\nabla=\frac{1}{t}X^\nabla$, for all $t>0$, where
+      $m_t:TM\to TM$, $v\mapsto tv$.
+      \begin{proof}
+        Unravelling definitions, one can check that $(dm_t)_v$ is determined by
+        \[
+          (dm_t)_v\left(\frac{\partial}{\partial x^i}\right)=\frac{\partial}{\partial x^i}
+          \qquad\text{and}\qquad
+          (dm_t)_v\left(\frac{\partial}{\partial v^j}\right)=t\frac{\partial}{\partial v^j}.
+        \]
+        Now let $v\in TM$, then since $m_t^{-1}(v)=\frac{1}{t}v$, we have that
+        \begin{align*}
+          ((m_t)_*X^\nabla)_v
+          &=(dm_t)_{\frac{1}{t}v}((X^\nabla)_{\frac{1}{t}v}) \\
+          &=(dm_t)_{\frac{1}{t}v}\left(\frac{1}{t}v^i\frac{\partial}{\partial v^i}-\frac{1}{t^2}\Gamma^k_{ij}v^iv^j\frac{\partial}{\partial v^k}\right) \\
+          &=\frac{1}{t}v^i\frac{\partial}{\partial v^i}-\frac{1}{t^2}\Gamma^k_{ij}v^iv^jt\frac{\partial}{\partial v^k} \\
+          &=\frac{1}{t}\left(v^i\frac{\partial}{\partial v^i}-\Gamma^k_{ij}v^iv^j\frac{\partial}{\partial v^k}\right) \\
+          &=\frac{1}{t}(X^\nabla)_v,
+        \end{align*}
+        as desired.
+      \end{proof}
+    \end{enumerate}
+    \item Show that any vector field $X\in\mathfrak{X}(TM)$ that satisfies (a)
+    and (b) is the spray of some connection.
+    \begin{proof}
+      We claim the stronger statement that any vector field
+      $X\in\mathfrak{X}(TM)$ which satisfies (a) and (b) is the spray of a
+      \emph{unique symmetric} connection on $M$.
+
+      Let $n=\dim M$. Fix a local chart $(U,x^i)$ on $M$; let $(TU,x^i,v^j)$
+      denote the induced local chart on $TM$ (so $TU\cong
+      U\times\mathbb{R}^n$), so we can write
+      \[
+        X=A^i(x,v)\frac{\partial}{\partial x^i}+B^k(x,v)\frac{\partial}{\partial v^k},
+      \]
+      where $A^i(x,v)$ and $B^k(x,v)$ are smooth functions on $TM$. Then since $d_v\mathrm{pr}X=v$, it follows that
+      \[
+        A^i(x,v)\frac{\partial}{\partial x^i}=d_v\mathrm{pr}(X)=v^i\frac{\partial}{\partial x^i},
+      \]
+      so $A^i(x,v)=v^i$ for all $i$. Moreover, we have
+      \begin{align*}
+        \frac{v^i}{t}\frac{\partial}{\partial x^i}+\frac{1}{t}B^k(x,v)\frac{\partial}{\partial x^k}
+        &=\frac{1}{t}X \\
+        &=(m_t)_*X \\
+        &=dm_t\left(\frac{v^i}{t}\frac{\partial}{\partial x^i}+B^k\left(x,\frac{v}{t}\right)\frac{\partial}{\partial x^k}\right) \\
+        &=\frac{v^i}{t}\frac{\partial}{\partial x^i}+B^k\left(x,\frac{v}{t}\right)t\frac{\partial}{\partial x^k};
+      \end{align*}
+      it follows that
+      \[
+        B^k\left(x,\frac{v}{t}\right)=\frac{1}{t^2}B^k(x,v)
+        \implies B^k(x,tv)=t^2B^k(x,v).
+      \]
+      Note for each $x\in U$, the function $v\mapsto B^k(x,v)$ is smooth and
+      homogeneous of degree $2$, so by
+      \autoref{homogeneous_smooth_implies_polynomial}, if we set
+      \[
+        \Gamma^k_{ij}(x)
+        :=-\frac{1}{2}\frac{\partial^2 B^k}{\partial v^i\partial v^j}(x,0),
+      \]
+      then
+      \[
+        B^k(x,v)=-\sum_{i,j=1}^{n}\Gamma^k_{ij}v^iv^j.
+      \]
+      Thus it follows that
+      \[
+        X
+        =v^i\frac{\partial}{\partial x^i}-\Gamma^k_{ij}v^iv^j\frac{\partial}{\partial v^k}.
+      \]
+      Note by Schwarz's theorem we have that $\Gamma_{ij}^k=\Gamma_{ji}^k$.
+
+      Now, suppose $(U,x^i)$ and $(V,y^i)$ are two coordinate charts on $M$ such that $U\cap V\neq\emptyset$. Let $(x^i,v^j)$ be the induced coordinates on $TU:=\mathrm{pr}^{-1}(U)$ and $(y^i,w^j)$ be the induced coordinates on $TV:=\mathrm{pr}^{-1}(V)$, so by what we have shown we can write
+      \begin{equation}\label{eq0}
+        X
+        =v^i\frac{\partial}{\partial x^i}-\Gamma^k_{ij}v^iv^j\frac{\partial}{\partial v^k}
+        \text{ on }U
+        \qquad\text{and}\qquad
+        X
+        =w^i\frac{\partial}{\partial y^i}-\overline{\Gamma}^k_{ij}w^iw^j\frac{\partial}{\partial w^k}
+        \text{ on }V,
+      \end{equation}
+      for some $\Gamma^k_{ij}$'s belonging to $\mathscr{C}^\infty(U)$ and some
+      $\overline{\Gamma}^k_{ij}$'s belonging to $\mathscr{C}^\infty(V)$, where
+      $\Gamma^k_{ij}=\Gamma^k_{ji}$ and
+      $\overline{\Gamma}^k_{ij}=\overline{\Gamma}^k_{ji}$ for all
+      $i,j,k$. Writing $y^j=y^j(x^1,\ldots,x^n)$ and $x^i=x^i(y^1,\ldots,y^n)$,
+      recall the following identity in $\mathfrak{X}(U\cap V)$:
+      \begin{equation}\label{eq1}
+        \frac{\partial}{\partial x^i}
+        =\sum_{j=1}^{n}\frac{\partial y^j}{\partial x^i}\frac{\partial}{\partial y^j}
+        \qquad\text{and}\qquad
+        \frac{\partial}{\partial y^i}=\sum_{j=1}^{n}\frac{\partial x^j}{\partial y^i}\frac{\partial}{\partial x^j}.
+      \end{equation}
+      It follows that the following identity for coordinates on $TU\cap TV$
+      holds (i.e., this is an equation in $\mathscr{C}^\infty(M)$):
+      \begin{equation}\label{eq2}
+        v^i
+        =\sum_{j=1}^{n}w^j\frac{\partial x^i}{\partial y^j},
+        \qquad\text{and}\qquad
+        w^i=\sum_{j=1}^{n}v^j\frac{\partial y^i}{\partial x^j}.
+      \end{equation}
+      Note that in the coordinates $(x^i,v^j)$, the $y^i$'s do not depend on the $v^j$'s. Hence differentiating the second equation in \eqref{eq2} w.r.t.\ $v^j$ yields
+      \[
+        \frac{\partial w^i}{\partial v^j}=\frac{\partial y^i}{\partial x^j}
+      \]
+      so that in particular the following holds in $\mathfrak{X}(TU\cap TV)$:
+      \begin{equation}\label{eq3}
+        \frac{\partial}{\partial v^i}
+        =\sum_{j=1}^{n}\left(\frac{\partial y^j}{\partial v^i}\frac{\partial}{\partial y^j}+\frac{\partial w^j}{\partial v^i}\frac{\partial}{\partial w^j}\right)
+        =\sum_{j=1}^{n}\frac{\partial y^j}{\partial x^i}\frac{\partial}{\partial w^j}.
+      \end{equation}
+      Further note that by applying $\frac{\partial}{\partial x^i}$ to Equation \eqref{eq2} we have
+      \[
+        \frac{\partial w^j}{\partial x^i}
+        =\sum_{k=1}^{n}v^k\frac{\partial^2 y^j}{\partial x^i\partial x^k}
+        =\sum_{k,\ell=1}^{n}w^\ell\frac{\partial x^k}{\partial y^\ell}\frac{\partial^2 y^j}{\partial x^i\partial x^k}
+      \]
+      Hence it follows that, in $\mathfrak{X}(TU\cap TV)$, we have
+      \begin{equation}\label{eq4}
+        \frac{\partial}{\partial x^i}
+        =\sum_{j=1}^{n}\frac{\partial y^j}{\partial x^i}\frac{\partial}{\partial y^j}+\sum_{j,k=1}^{n}v^j\frac{\partial^2 y^k}{\partial x^i\partial x^j}\frac{\partial}{\partial w^k}.
+      \end{equation}
+      Then from the Equation \eqref{eq0}, in $\mathfrak{X}(TU\cap TV)$ we have
+      \begin{align*}
+        w^i\frac{\partial}{\partial y^i}-\overline{\Gamma}^k_{ij}w^iw^j\frac{\partial}{\partial w^k}
+        &=v^i\frac{\partial}{\partial x^i}-\Gamma^\ell_{ij}v^iv^j\frac{\partial}{\partial v^\ell} \\
+        &=v^i\frac{\partial y^j}{\partial x^i}\frac{\partial}{\partial y^j}+
+        v^iv^j\frac{\partial^2y^k}{\partial x^i\partial x^k}\frac{\partial}{\partial w^k}
+        -\Gamma^\ell_{ij}v^iv^j\frac{\partial y^k}{\partial x^\ell}\frac{\partial}{\partial w^k} \\
+        &=v^i\frac{\partial y^j}{\partial x^i}\frac{\partial}{\partial y^j}+v^iv^j\left[\frac{\partial^2y^k}{\partial x^i\partial x^j}-\Gamma^\ell_{ij}\frac{\partial y^k}{\partial x^\ell}\right]\frac{\partial}{\partial w^k}.
+      \end{align*}
+      (here every term is summed over all indices that appear in it), where the
+      second equality is Equations \eqref{eq4} and \eqref{eq3}. It follows
+      that, for all $1\leq k\leq n$, we have
+      \[
+        \sum_{i,j=1}^{n}w^iw^j\overline{\Gamma}^k_{ij}
+        =\sum_{i,j=1}^{n}v^iv^j\left(\sum_{\ell=1}^{n}\Gamma^\ell_{ij}\frac{\partial y^k}{\partial x^\ell}-\frac{\partial^2y^k}{\partial x^i\partial x^j}\right).
+      \]
+      Then applying Equation \eqref{eq2} for the $v^j$'s, we get that for
+      $1\leq k\leq n$,
+      \begin{align*}
+        \sum_{i,j=1}^{n}w^iw^j\overline{\Gamma}^k_{ij}
+        &=\sum_{\alpha,\beta =1}^{n}v^\alpha v^\beta \left(\sum_{\ell=1}^{n}\Gamma^\ell_{\alpha \beta }\frac{\partial y^k}{\partial x^\ell}-\frac{\partial^2y^k}{\partial x^\alpha \partial x^\beta }\right) \\
+        &=\sum_{i,j,\alpha,\beta=1}^{n}w^iw^j\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\left(\sum_{\ell=1}^{n}\Gamma^\ell_{\alpha \beta }\frac{\partial y^k}{\partial x^\ell}-\frac{\partial^2y^k}{\partial x^\alpha \partial x^\beta }\right)
+      \end{align*}
+      Now, note that
+      \[
+        \frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\left(\sum_{\ell=1}^{n}\Gamma^\ell_{\alpha \beta }\frac{\partial y^k}{\partial x^\ell}-\frac{\partial^2y^k}{\partial x^\alpha \partial x^\beta }\right)
+      \]
+      is a function only of the $y^j$'s, not of the $w^j$'s. Thus, viewing $y$
+      as fixed, the above equation is an equality between homogeneous degree
+      $2$ polynomials in the $w^j$'s, so their coefficients are equal. Thus,
+      using symmetry of the $\overline{\Gamma}^k_{ij}$'s and the
+      $\Gamma^k_{ij}$'s, it follows that for all $1\leq i,j,k\leq n$, we have
+      \begin{equation}\label{eqq1}
+        \overline{\Gamma}^k_{ij}
+        =\sum_{\alpha,\beta,\ell=1}^{n}\Gamma^\ell_{\alpha\beta}\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\frac{\partial y^k}{\partial x^\ell}-\sum_{\alpha,\beta=1}^{n}\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\frac{\partial^2y^k}{\partial x^\alpha\partial x^\beta}.
+      \end{equation}
+      Recall the identity
+      \[
+        \delta^k_j
+        =\sum_{\beta=1}^{n}\frac{\partial x^\beta}{\partial y^j}\frac{\partial y^k}{\partial x^\beta}
+      \]
+      (since $\frac{\partial x^\beta}{\partial y^j}$ is the inverse matrix to
+      $\frac{\partial y^k}{\partial x^\beta}$). Then applying
+      $\frac{\partial}{\partial y^i}$ to both sides and using the product rule,
+      we get
+      \begin{multline}\label{eqq2}
+        0
+        =\sum_{\beta=1}^{n}\frac{\partial^2 x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}+\sum_{\beta=1}^{n}\frac{\partial x^\beta}{\partial y^j}\frac{\partial}{\partial y^i}\left(\frac{\partial y^k}{\partial x^\beta}\right) \\
+        \implies\sum_{\beta=1}^{n}\frac{\partial^2 x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}
+        =-\sum_{\alpha,\beta=1}^{n}\frac{\partial x^\beta}{\partial y^j}\frac{\partial x^\alpha}{\partial y^i}\frac{\partial}{\partial x^\alpha}\left(\frac{\partial y^k}{\partial x^\beta}\right)
+        =-\sum_{\alpha,\beta=1}^{n}\frac{\partial x^\beta}{\partial y^j}\frac{\partial x^\alpha}{\partial y^i}\frac{\partial^2 y^k}{\partial x^\alpha\partial x^\beta}
+      \end{multline}
+      Combining Equations \eqref{eqq1} and \eqref{eqq2} we get
+      \[
+        \overline{\Gamma}^k_{ij}
+        =\sum_{\alpha,\beta,\ell=1}^{n}\Gamma^\ell_{\alpha\beta}\frac{\partial x^\alpha}{\partial y^i}\frac{\partial x^\beta}{\partial y^j}\frac{\partial y^k}{\partial x^\ell}+\sum_{\beta=1}^{n}\frac{\partial^2x^\beta}{\partial y^i\partial y^j}\frac{\partial y^k}{\partial x^\beta}.
+      \]
+      Thus by \autoref{Christoffel_overlaps}, it follows that $X$ is indeed the
+      spray of some unique global connection whose Christoffel symbols are
+      prescribed as above, and in fact this connection is symmetric because its
+      Christoffel symbols are.
+    \end{proof}
+  \end{enumerate}
+
+  \pagebreak
+  \item Give an example of a closed immersed submanifold
+  $i:N\hookrightarrow\mathbb{R}^2$, such that the induced metric $g_N:=i^*g_0$
+  from the flat metric on $\mathbb{R}^n$ is not complete.
+  \begin{solution}
+    Let $N:=(0,2\pi)$ and let $\iota:N\to\mathbb{R}^2$ be given by
+    $\iota(t)=(\sin 2t,\sin t)$. Note that the differential of $\iota$ at a
+    point $t$ is given in coordinates by the matrix $\begin{bmatrix} 2\cos 2t
+    \\ \cos t \end{bmatrix}$; this vanishes if and only if $t,2t\in
+    \frac{\pi}{2}+\pi\mathbb{Z}$, which is not possible. Thus $\iota$ is a
+    submersion. To see it is closed, note that $j:[0,2\pi]\to\mathbb{R}^2$
+    sending $t\mapsto(\sin 2t,\sin t)$ is clearly continuous and has compact
+    domain, so its image is compact, and therefore the image of $j$ is closed
+    and bounded, by Heine-Borel. Thus it suffices to show that
+    $\iota(N)=j([0,2\pi])$. Clearly the inclusion $\subseteq$ holds, on the
+    other hand, note that given $t\in\{0,2\pi\}$, we have $j(t)=(0,0)=(\sin
+    2\pi,\sin\pi)=\iota(\pi)\in\iota(N)$, so that indeed $\iota$ is a closed
+    submersion.
+
+    Note unravelling definitions, we have $g_N=(d\sin 2t)^2+(d\sin
+    t)^2=(4\cos^22t+\cos^2t)\,dt$, and in particular the Christoffel symbol is
+    given by
+    \[
+      \Gamma(t)
+      =\frac{1}{2}\frac{-16\cos 2t\sin 2t-2\cos t\sin t}{4\cos^22t+\cos^2t}
+      =-\frac{8\cos 2t\sin 2t+\cos t\sin t}{4\cos^22t+\cos^2t}.
+    \]
+
+    Now, we wish to show that $g_N:=\iota^*g_0$ is not complete. In fact, we
+    make the stronger claim that there does not exist any geodesic in $N$ whose
+    domain is the entirety of $\mathbb{R}$. Suppose for the sake of a
+    contradiction that there were, so by the Euler-Lagrange equations we would
+    have
+    \[
+      \ddot\gamma
+      =\frac{8\cos 2\gamma\sin 2\gamma+\cos \gamma\sin \gamma}{4\cos^22\gamma+\cos^2\gamma}(\dot\gamma)^2.
+    \]
+    In terms of differentials, this yields
+    \[
+      \frac{d\dot\gamma}{\dot \gamma}
+      =\frac{d(4\cos^22\gamma+\cos^2\gamma)}{4\cos^22\gamma+\cos^2\gamma}.
+    \]
+    Integrating both sides yields
+    \[
+      \ln|\dot\gamma|=\ln|4\cos^22\gamma+\cos^2\gamma|+C
+    \]
+    for some constant $C$. Exponentiating both sides further yields
+    \[
+      |\dot\gamma|=c|4\cos^22\gamma+\cos^2\gamma|,
+    \]
+    where $c:=e^C>0$. One can directly check that $f(t)=4\cos^22t+\cos^22t$ is
+    uniformly bounded below on $\mathbb{R}$ by $31/64$.\footnote{
+      Using the identities $2\sin t\cos t=\sin 2t$ and $\cos^2t=\frac{1}{2}\cos
+      2t+\frac{1}{2}$, it is straightforward that the critical points of $f$
+      are when $t\in\frac{\pi}{2}\mathbb{Z}$ or when $\cos 2t=-\frac{1}{16}$;
+      Direct examination yields that $f$ achieves its minimum only in the
+      latter case, with a value of
+      \[
+        4\left(-\frac{1}{16}\right)^2+\frac{1}{2}\left(-\frac{1}{16}\right)+\frac{1}{2}=\frac{31}{64}.
+      \]
+    } 
+    Thus it follows that $|\dot\gamma|$ is bounded below by some positive
+    constant, say $|\dot\gamma|\geq M>0$. Then by the mean value theorem,
+    given $t\geq \frac{2\pi}{M}$, we have that
+    \[
+      |\gamma(t)-\gamma(0)|\geq M|t|\geq 2\pi,
+    \]
+    so that $\gamma(0)$ and $\gamma(t)$ cannot both lie in $(0,2\pi)$, a
+    contradiction of the fact that $\gamma:\mathbb{R}\to(0,2\pi)$.
+  \end{solution}
+
+  \pagebreak
+  \item Let $(M,g)$ be a Riemannian manifold of dimension $n$ with constant
+  sectional curvature $K$ (as in, $K$ is globally constant). Show that $(M,g)$
+  is an Einstein manifold and find its scalar curvature.
+  \begin{proof}
+    Recall from lecture, working in coordinates, if we write
+    \[
+      \Ric=R_{ij}\,dx^i\otimes dx^j,
+      \quad
+      R^\nabla=R_{ijk}^\ell\, dx^i\otimes dx^j\otimes dx^k\otimes\frac{\partial}{\partial x^k},
+      \quad\text{and}\quad
+      R=R_{ijk\ell} dx^i\otimes dx^j\otimes dx^k\otimes dx^\ell,
+    \]
+    then
+    \[
+      R_{ijk\ell}=\sum_{m=1}^{n}R^m_{ijk}g_{m\ell}
+      \qquad\text{and}\qquad
+      R_{ij}=\sum_{m=1}^{n}R_{mij}^m.
+    \]
+    Applying $\sum_{\ell=1}^{n}g^{\ell p}$ to the first formula and simplifying
+    yields
+    \[
+      R_{ijk}^p=\sum_{\ell=1}^{n}g^{\ell p}R_{ijk\ell},
+    \]
+    so that we can further write
+    \begin{equation}\label{eeqq1}
+      R_{ij}
+      =\sum_{m=1}^{n}R^m_{mij}
+      =\sum_{m,\ell=1}^{n}g^{\ell m}R_{mij\ell}
+    \end{equation}
+    Moreover, from the formula
+    \[
+      R(X,Y,Z,W)=-K(g(X,Z)g(Y,W)-g(X,W)g(Y,Z))
+    \]
+    for isotropic Riemannian manifolds, it follows that
+    \begin{equation}\label{eeqq2}
+      R_{mij\ell}=K(g_{m\ell}g_{ij}-g_{mj}g_{i\ell}).
+    \end{equation}
+    Combining Equations \eqref{eeqq1} and \eqref{eeqq2}, we get
+    \begin{align*}
+      R_{ij}
+      &=K\sum_{\ell,m=1}^{n}g^{\ell m}(g_{m\ell}g_{ij}-g_{mj}g_{i\ell}) \\
+      &=K\left(g_{ij}\sum_{\ell,m=1}^{n}g^{\ell m}g_{m\ell}-\sum_{\ell=1}^{n}g_{i\ell}\sum_{m=1}^{n}g_{mj}g^{\ell m}\right) \\
+      &=K\left(ng_{ij}-\sum_{\ell=1}^{n}g_{i\ell}\delta^\ell_j\right) \\
+      &=K(ng_{ij}-g_{ij}) \\
+      &=K(n-1)g_{ij}.\qedhere
+    \end{align*}
+    It follows that $(M,g)$ is an Einsten manifold with cosmological constant
+    $K(n-1)$, and its scalar curvature is given by
+    \[
+      S
+      =\sum_{i,j=1}^{n}g^{ij}R_{ij}
+      =K(n-1)\sum_{i,j=1}^{n}g^{ij}g_{ij}
+      =\boxed{Kn(n-1).}
+    \]
+  \end{proof}
+
+  \pagebreak
+  \begin{lemma}\label{isometry_lie_group_algebra}
+    Let $(M,g)$ be a Riemannian manifold. There is a canonical bijection
+    between the Lie group of $I(M,g)$ and the set of global flows on $M$ by
+    isometries. Moreover, under this identification, the infinitesimal
+    generator of the action of $I(M,g)$ on $M$ is the map
+    \[
+      \{\text{global flows on $M$ acting by isometries}\}\to\mathfrak{X}(M,g)
+    \]
+    sending a flow $\theta$ to its infinitesimal generator $X$.
+  \end{lemma}
+  \begin{proof}
+    In the proof that follows, I will assume the following fact about the
+    smooth manifold structure on $I(M,g)$: Given a smooth manifold $N$, a map
+    $N\to I(M,g)$ is smooth if and only if its adjoint $N\times M\to M$ is
+    smooth. Morally, this should be true --- and in fact it is a standard
+    result in any algebraic topology textbook if you replace the word
+    ``smooth'' with ``continuous''. Since we did not emphasize the smooth
+    manifold structure on $I(M,g)$ in class (in fact, we did not even define
+    it), I will assume this statement.
+
+    First of all, writing $\mathcal{O}_g$ for the set of global flows on $M$
+    acting by isometries, by unravelling definitions and applying the above
+    smoothness characterization, it follows that the adjoint assignment
+    \begin{align*}
+      \mathcal{O}_g\to&\Hom_{\mathrm{Lie}}(\mathbb{R},I(M,g)) \\
+      \theta&\mapsto[t\mapsto\theta_t].
+    \end{align*}
+    is a bijection. Now, recall from Lee's \emph{Smooth Manifolds}: Given a Lie
+    group $G$, there is a bijection
+    \[
+      \Hom_{\mathrm{Lie}}(\mathbb{R},G)\cong\Lie(G)
+    \]
+    sending a one-parameter subgroup $\gamma$ to the unique left-invariant
+    vector field $X$ satisfying $X_e=\gamma'(0)$ (Theorem 20.1), and the
+    inverse of this map sends $X\in\Lie(G)$ to the map $t\mapsto\exp tX$
+    (Proposition 20.5). Moreover, under this identification, it becomes clear
+    that the infinitesimal generator of a left action of $G$ on a smooth
+    manifold $M$ is given by
+    \begin{align*}
+      \Hom_\mathrm{Lie}(\mathbb{R},G)&\to\mathfrak{X}(M) \\
+      \gamma&\mapsto X,\text{ where }X_p=\left.\frac{d}{dt}\right|_{t=0}(\gamma(t)\cdot p).
+    \end{align*}
+    Thus, applying this in the case $G=I(M,g)$ acts on $M$, we have that
+    \[
+      \mathcal{O}_g\cong \Hom_{\mathrm{Lie}}(\mathbb{R},I(M,g))\cong\Lie(I(M,g)),
+    \]
+    and given an element $\theta\in\mathcal{O}_g$, the infinitesimal generator
+    of the action sends $\theta$ to the vector field $X$ defined by
+    \[
+      X_p
+      =\left.\frac{d}{dt}\right|_{t=0}\theta(t,p)
+      =(\theta^{(p)})'(0).
+    \]
+    This is precisely the infinitesimal generator of $\theta$.
+  \end{proof}
+
+  \item Consider the unit sphere $S^n$ with the round metric $g_{S^n}$. Also
+  let $M:=S^n\setminus\{(1,0,\ldots,0)\}$.
+  \begin{enumerate}[listparindent=\parindent,parsep=5pt,label={(\roman*)}]
+    \item Find $\mathfrak{X}(M,g)$, the Lie algebra of Killing vector fields of
+    $M$;
+    \begin{solution}
+      Recall from HW1 that in the stereographic coordinates on $M$, the round
+      metric is given as
+      \[
+        g=\frac{4}{(|x|^2+1)^2}\sum_{i=1}^{n}(dx^i)^2.
+      \]
+      Using some standard results on computing the Lie derivative (see Example
+      12.35 in Lee's \emph{Smooth Manifolds}), we get that for
+      $X=X^k\frac{\partial}{\partial x^k}\in\mathfrak{X}(M)$ that $A:=L_Xg$ is
+      the covariant $2$-tensor field whose $(i,j)^\text{th}$ component is given
+      by
+      \[
+        A_{ij}
+        =\delta^i_j\frac{-16 x\cdot X}{(|x|^2+1)^3}+\frac{4}{(|x|^2+1)^2}\left(\frac{\partial X^i}{\partial x^j}+\frac{\partial X^j}{\partial x^i}\right).
+      \]
+      Thus $X$ is a Killing vector field if and only if these $A_{ij}$'s are
+      zero for all $1\leq i,j\leq n$.
+    \end{solution}
+    \item Show that the group of isometries $I(M,g)$ has Lie algebra strictly
+    smaller than $\mathfrak{X}(M,g)$.
+    \begin{proof}
+      By \autoref{isometry_lie_group_algebra}, it suffices to show that there
+      exists a vector field $X\in\mathfrak{X}(M,g)$ that is not complete. To
+      that end, it suffices to pick any Killing vector field $X$ on $S^n$ which
+      does not vanish at $P:=(1,0,\ldots,0)$,\footnote{
+        For example, the infinitesimal generator of the flow which rotates the
+        sphere around the $(0,1,0,\ldots,0)$-axis in $\mathbb{R}^{n+1}$.
+      }
+      then it follows that the integral curve of $X$ passing through $P$ is not
+      constant, and therefore there is some other point in $S^n\setminus\{P\}$
+      whose integral curve passes through $P$.
+
+      Now, write $\widetilde{X}$ for the vector field on $M$ obtained by
+      restricting $X$. Clearly $\widetilde{X}$ remains Killing in $M$ (being
+      Killing amounts to satisfying certain PDEs in any chart, and any chart
+      for $M$ is a chart for $S^n$), and the integral curves of
+      $\widetilde{X}$, wherever they are defined, agree with the integral
+      curves of $X$. Since $X$ has an integral curve which starts in $M$ and
+      reaches $P\notin M$ in finite time, it follows that $\widetilde{X}$ has
+      non-global flow, as desired.
+    \end{proof}
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}
